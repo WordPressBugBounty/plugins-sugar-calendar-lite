@@ -4,6 +4,8 @@ namespace Sugar_Calendar\Admin\Events;
 
 use Sugar_Calendar\Admin\Events\Metaboxes\Details;
 use Sugar_Calendar\Admin\Events\Metaboxes\Event;
+use Sugar_Calendar\Admin\Events\Metaboxes\OrganizersEducationSection;
+use Sugar_Calendar\Admin\Events\Metaboxes\SpeakersEducationSection;
 use Sugar_Calendar\Admin\Events\Metaboxes\WalkerCategoryCheckbox;
 use Sugar_Calendar\Common\Editor;
 use Sugar_Calendar\Features\RegistrationForm\Admin\LiteEducationSection;
@@ -416,15 +418,10 @@ class Metaboxes {
 		);
 
 		// Speakers.
-		$box->add_section(
-			[
-				'id'       => 'speakers',
-				'label'    => esc_html__( 'Speakers', 'sugar-calendar-lite' ),
-				'icon'     => 'admin-users',
-				'order'    => 65,
-				'callback' => [ $this, 'event_metabox_speakers_education' ],
-			]
-		);
+		( new SpeakersEducationSection() )->register_section( $box );
+
+		// Organizers.
+		( new OrganizersEducationSection() )->register_section( $box );
 
 		// RSVP.
 		$box->add_section(
@@ -725,75 +722,6 @@ class Metaboxes {
 						),
 						esc_html__( 'Upgrade to Sugar Calendar Pro', 'sugar-calendar-lite' ),
 						esc_html__( 'to access a complete guest list management!', 'sugar-calendar-lite' )
-					),
-					[
-						'a' => [
-							'href'   => [],
-							'rel'    => [],
-							'target' => [],
-						],
-					]
-				);
-				?>
-			</p>
-		</div>
-		<?php
-	}
-
-	/**
-	 * Event metabox venue section education.
-	 *
-	 * @since 3.7.0
-	 *
-	 * @return void
-	 */
-	public function event_metabox_speakers_education() {
-
-		?>
-		<div class="sugar-calendar-metabox__field-row sugar-calendar-metabox__field-row--speaker sugar-calendar-metabox__field-row--education">
-			<label for="speakers"><?php esc_html_e( 'Speakers', 'sugar-calendar-lite' ); ?></label>
-			<div class="sugar-calendar-metabox__field sugar-calendar-event-speaker-selection">
-
-				<div id="sugar-calendar-setting-row-speakers" class="sugar-calendar-setting-row sugar-calendar-clear sugar-calendar-field--event-speaker-selection sugar-calendar-setting-row-select">
-					<span class="sugar-calendar-setting-field">
-						<span class="choicesjs-select-wrap">
-							<div class="choices" data-type="select-multiple" role="combobox" aria-autocomplete="list" aria-haspopup="true" aria-expanded="false">
-								<div class="choices__inner">
-									<select id="sugar-calendar-setting-speakers" class="sugar-calendar-field--event-speaker-selection choices__input" multiple hidden tabindex="-1" data-choice="active">
-										<option>Mia Harper</option>
-									</select>
-									<div class="choices__list choices__list--multiple">
-										<div class="choices__item choices__item--selectable" aria-selected="true" data-deletable="">
-											Mia Harper
-											<button type="button" class="choices__button" data-button=""></button>
-										</div>
-									</div>
-								</div>
-							</div>
-						</span>
-						<p class="desc"><?php esc_html_e( 'Search an existing speaker or create a new one.', 'sugar-calendar-lite' ); ?></p>
-					</span>
-				</div>
-			</div>
-			<span id="speaker-add-new" class="sce-lite-education-modal-link" data-feat-id="<?php echo esc_attr( 'event-speakers' ); ?>" data-feat-name="<?php esc_attr_e( 'Event Speakers', 'sugar-calendar-lite' ); ?>"><?php esc_html_e( 'Add New Speaker', 'sugar-calendar-lite' ); ?></span>
-		</div>
-
-		<div class="sugar-calendar-metabox__field-row sugar-calendar-metabox__field-row--upgrade">
-			<p class="desc">
-				<?php
-				echo wp_kses(
-					sprintf( /* translators: %1$s - SugarCalendar.com documentation URL; %2$s - link text; %2$3 - paragraph text. */
-						'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a> %3$s',
-						esc_url(
-							Helpers::get_upgrade_link(
-								[
-									'medium'  => 'lite-event-speakers',
-									'content' => 'Upgrade to Sugar Calendar Pro',
-								]
-							)
-						),
-						esc_html__( 'Upgrade to Sugar Calendar Pro', 'sugar-calendar-lite' ),
-						esc_html__( 'to create reusable speaker & performer profiles with full details!', 'sugar-calendar-lite' )
 					),
 					[
 						'a' => [

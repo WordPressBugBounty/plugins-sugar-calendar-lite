@@ -118,9 +118,10 @@ abstract class TermStep extends TecStep {
 	}
 
 	/**
-	 * Give the events this run migrated the terms their TEC events had.
+	 * Give the events this run migrated the terms their TEC events had, and earlier events the terms this run migrated.
 	 *
 	 * @since 3.18.0
+	 * @since 3.19.0 Earlier events get the terms this run migrated.
 	 */
 	protected function link_to_events() {
 
@@ -132,6 +133,26 @@ abstract class TermStep extends TecStep {
 			if ( ! empty( $sc_term_ids ) ) {
 				wp_set_object_terms( $event->sc_event_post_id, $sc_term_ids, $this->get_taxonomy() );
 			}
+		}
+
+		$this->link_new_terms_to_earlier_events();
+	}
+
+	/**
+	 * Add the terms this run migrated to the events earlier runs migrated, keeping the terms those events have.
+	 *
+	 * @since 3.19.0
+	 */
+	private function link_new_terms_to_earlier_events() {
+
+		$new_terms = $this->lookup->get_new_items( $this->get_entity() );
+		$taxonomy  = TecReader::TERMS[ $this->get_entity() ]['taxonomy'];
+
+		foreach ( $this->lookup->get_earlier_events_with_terms( $taxonomy, array_keys( $new_terms ) ) as $event ) {
+			$tec_term_ids = array_intersect( $this->items->get_post_term_ids( (int) $event->tec_event_post_id, $taxonomy ), array_keys( $new_terms ) );
+			$sc_term_ids  = array_values( array_intersect_key( $new_terms, array_flip( $tec_term_ids ) ) );
+
+			wp_set_object_terms( (int) $event->sc_event_post_id, $sc_term_ids, $this->get_taxonomy(), true );
 		}
 	}
 

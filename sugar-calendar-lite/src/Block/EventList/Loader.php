@@ -2,6 +2,7 @@
 
 namespace Sugar_Calendar\Block\EventList;
 
+use Sugar_Calendar\Block\Common\AccentColor;
 use Sugar_Calendar\Block\EventList\EventListView\Block;
 use Sugar_Calendar\Block\EventList\EventListView\GridView;
 use Sugar_Calendar\Block\EventList\EventListView\ListView;
@@ -63,6 +64,7 @@ class Loader {
 	 * Render the Block.
 	 *
 	 * @since 3.1.0
+	 * @since 3.19.0 Check the accent colour.
 	 *
 	 * @param array $block_attributes Block attributes.
 	 *
@@ -99,6 +101,8 @@ class Loader {
 		];
 
 		$attr = wp_parse_args( $block_attributes, $default_attr );
+
+		$attr['accentColor'] = AccentColor::sanitize( $attr['accentColor'], $default_attr['accentColor'] );
 
 		$block = new Block( $attr );
 

@@ -236,11 +236,16 @@ class EventView {
 			Options::get( 'time_format', 'g:i a' )
 		);
 
+		// An end equal to the start means the event has no end time.
+		$end_time = $this->event->end === $this->event->start
+			? ''
+			: ' - <span class="sc-frontend-single-event__details__val-time">' . Helpers::get_event_time_output( $this->event, $time_format, 'end' ) . '</span>';
+
 		/*
 		 * translators: 1: start date, 2. at, 3: start time, 4: end time
 		 */
 		$output = sprintf(
-			'%1$s <span>%2$s</span> %3$s - %4$s',
+			'%1$s <span>%2$s</span> %3$s%4$s',
 			'<span class="sc-frontend-single-event__details__val-date">' . $event_date . '</span>',
 			esc_html__( 'at', 'sugar-calendar-lite' ),
 			'<span class="sc-frontend-single-event__details__val-time">' .
@@ -252,7 +257,7 @@ class EventView {
 					( ! Helpers::event_has_multiple_timezones( $this->event ) ) // Hide the conversion timezone if the event has same timezone.
 				) .
 			'</span>',
-			'<span class="sc-frontend-single-event__details__val-time">' . Helpers::get_event_time_output( $this->event, $time_format, 'end' ) . '</span>'
+			$end_time
 		);
 
 		/**

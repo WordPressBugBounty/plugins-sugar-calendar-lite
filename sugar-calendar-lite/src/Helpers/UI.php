@@ -1131,6 +1131,7 @@ class UI {
 				'description' => '',
 				'required'    => false,
 				'preserved'   => false,
+				'disabled'    => false,
 			]
 		);
 
@@ -1164,6 +1165,7 @@ class UI {
 			   id="<?php echo esc_attr( $id ); ?>"
 			   placeholder="<?php echo esc_attr( $placeholder ); ?>"
 			<?php echo( $args['required'] ? esc_attr( 'required' ) : '' ); ?>
+			<?php disabled( (bool) $args['disabled'] ); ?>
 			<?php // The asterisk is decorative; without the HTML attribute this is what carries "required" to assistive tech. ?>
 			<?php echo( ! empty( $args['required_marker'] ) ? ' aria-required="true"' : '' ); ?>
 		/>

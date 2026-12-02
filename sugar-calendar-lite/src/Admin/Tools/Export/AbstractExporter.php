@@ -67,6 +67,15 @@ abstract class AbstractExporter {
 	protected $date_range = [];
 
 	/**
+	 * Download name slug, `export` by default.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @var string
+	 */
+	protected $name = 'export';
+
+	/**
 	 * Working store for the shared nested build.
 	 *
 	 * @since 3.13.0
@@ -99,6 +108,8 @@ abstract class AbstractExporter {
 			'start' => (string) ( $args['date_start'] ?? '' ),
 			'end'   => (string) ( $args['date_end'] ?? '' ),
 		];
+
+		$this->name = sanitize_key( (string) ( $args['name'] ?? 'export' ) );
 	}
 
 	/**
@@ -1086,7 +1097,7 @@ abstract class AbstractExporter {
 	 */
 	protected function base_filename(): string {
 
-		return 'sugar-calendar-export-' . current_time( 'm-d-Y' );
+		return 'sugar-calendar-' . $this->name . '-' . current_time( 'm-d-Y' );
 	}
 
 	/**

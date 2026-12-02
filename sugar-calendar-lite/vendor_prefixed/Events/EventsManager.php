@@ -77,7 +77,7 @@ class EventsManager
         $this->options = $options;
         $this->client = $client;
         $auth_strategy = new EventsAuthStrategy($this->context, $this->options, $this->client);
-        $this->tracker = new EventTracker($this->context, $this->options, $this->client->auth_strategy($auth_strategy));
+        $this->tracker = new EventTracker($this->context, $this->options, $this->client->auth_strategy($auth_strategy), $this->config->get_client_side_events_rate_limit());
         $this->client_side_events_provider = new ClientSideEventsProvider($this->config, $this->context, $this->tracker);
     }
     /**

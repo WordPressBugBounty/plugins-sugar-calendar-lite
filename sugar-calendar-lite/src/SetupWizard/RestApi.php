@@ -162,8 +162,8 @@ class RestApi {
 			$this->announced_requests = new SplObjectStorage();
 		}
 
-		if ( ! $this->announced_requests->contains( $request ) ) {
-			$this->announced_requests->attach( $request );
+		if ( ! $this->announced_requests->offsetExists( $request ) ) {
+			$this->announced_requests->offsetSet( $request );
 
 			/**
 			 * Fires after a setup wizard request is bound to an authorized administrator.

@@ -33,13 +33,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 			// If `$event` is string, then it's a spacer.
 			if ( is_string( $event ) ) {
-				$spacer = explode( '-', $event );
+				$spacer = explode( '-', $event, 2 );
 
 				echo wp_kses(
 					sprintf(
-						'<div class="sugar-calendar-block__calendar-month__body__day__events-container__spacer_%1$s sugar-calendar-block__calendar-month__spacer-eventid-%2$d"></div>',
+						'<div class="sugar-calendar-block__calendar-month__body__day__events-container__spacer_%1$s sugar-calendar-block__calendar-month__spacer-eventid-%2$s"></div>',
 						esc_attr( $spacer[0] ), // spacer type.
-						absint( $spacer[1] ) // event object id.
+						esc_attr( $spacer[1] ) // event cell key.
 					),
 					[
 						'div' => [

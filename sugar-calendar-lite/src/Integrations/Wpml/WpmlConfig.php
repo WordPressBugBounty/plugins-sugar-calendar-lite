@@ -93,6 +93,7 @@ class WpmlConfig {
 				'sc_recurring_event',
 				'sugarcalendar_venue',
 				'sc_speakers',
+				'sc_organizers',
 			],
 			(array) apply_filters( // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
 				'sugar_calendar_integrations_wpml_custom_post_types',

@@ -5,6 +5,7 @@ namespace Sugar_Calendar\Admin\Pages;
 use Sugar_Calendar\Admin\PageAbstract;
 use Sugar_Calendar\Admin\Pages\VenuesAbstract;
 use Sugar_Calendar\Admin\Pages\SpeakersAbstract;
+use Sugar_Calendar\Admin\Pages\Organizers;
 use Sugar_Calendar\Common\Editor;
 use Sugar_Calendar\Helpers\WP;
 use Sugar_Calendar\Helpers;
@@ -332,6 +333,9 @@ abstract class EventAbstract extends PageAbstract {
 
 		// Enqueue speakers styles.
 		SpeakersAbstract::enqueue_assets();
+
+		// Enqueue organizers styles.
+		Organizers::enqueue_assets();
 
 		wp_enqueue_script(
 			'sugar-calendar-admin-event',

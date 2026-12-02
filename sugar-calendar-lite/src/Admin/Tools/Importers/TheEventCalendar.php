@@ -203,20 +203,21 @@ class TheEventCalendar extends Importer {
 			return true;
 		}
 
-		return self::has_unmigrated_tec_events();
+		return self::has_unmigrated_tec_items();
 	}
 
 	/**
-	 * Check if a completed migration left TEC events behind, such as ones added since.
+	 * Check if a completed migration left TEC items behind, such as events added since or organizers it had no step for.
 	 *
 	 * A site migrated before the mapping table was kept has no table, or only an empty one.
 	 * Nothing there tells old events from new, so a re-run would duplicate them all, and the tab stays closed for it.
 	 *
 	 * @since 3.18.0
+	 * @since 3.19.0 Count every step's items, not only events.
 	 *
 	 * @return bool
 	 */
-	private static function has_unmigrated_tec_events() {
+	private static function has_unmigrated_tec_items() {
 
 		global $wpdb;
 
@@ -226,9 +227,13 @@ class TheEventCalendar extends Importer {
 			return false;
 		}
 
-		$count = ( new TecReader() )->get_unmigrated_events( true, 0 );
+		foreach ( ( new self() )->get_source()->get_steps() as $step ) {
+			if ( $step->count_pending() > 0 ) {
+				return true;
+			}
+		}
 
-		return ! empty( $count[0]->context_to_import_count );
+		return false;
 	}
 
 	/**
@@ -417,111 +422,80 @@ class TheEventCalendar extends Importer {
 	 * @since 3.3.0
 	 * @since 3.6.0 Add tec category to sc calendar import.
 	 * @since 3.7.0 Add tec tag to sc import.
+	 * @since 3.19.0 Join the items with WordPress's list format, so any item can come first, and count RSVPs.
 	 *
 	 * @return string
 	 */
-	private function get_number_of_items_per_context_string() { // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh
+	private function get_number_of_items_per_context_string() {
 
 		$source           = $this->get_source();
 		$events_count     = $this->get_number_of_tec_events_to_import();
 		$venues_count     = $source->count_pending( 'venues' );
+		$organizers_count = $source->count_pending( 'organizers' );
 		$orders_count     = $source->count_pending( 'orders' );
 		$tickets_count    = $source->count_pending( 'attendees' );
 		$attendees_count  = ( new TecReader() )->count_people_to_migrate();
 		$categories_count = $source->count_pending( 'categories' );
 		$tags_count       = $source->count_pending( 'tags' );
+		$rsvps_count      = $source->count_pending( 'rsvps' );
+
+		$labels = [
+			[
+				$events_count,
+				/* translators: %d - number of events to migrate. */
+				_n( '%d event', '%d events', $events_count, 'sugar-calendar-lite' ),
+			],
+			[
+				$venues_count,
+				/* translators: %d - number of venues to migrate. */
+				_n( '%d venue', '%d venues', $venues_count, 'sugar-calendar-lite' ),
+			],
+			[
+				$organizers_count,
+				/* translators: %d - number of organizers to migrate. */
+				_n( '%d organizer', '%d organizers', $organizers_count, 'sugar-calendar-lite' ),
+			],
+			[
+				$categories_count,
+				/* translators: %s: Number of TEC categories to import. */
+				_n( '%s category', '%s categories', $categories_count, 'sugar-calendar-lite' ),
+			],
+			[
+				$tags_count,
+				/* translators: %s: Number of TEC tags to import. */
+				_n( '%s tag', '%s tags', $tags_count, 'sugar-calendar-lite' ),
+			],
+			[
+				$orders_count,
+				/* translators: %s: Number of TEC orders to import. */
+				_n( '%s order', '%s orders', $orders_count, 'sugar-calendar-lite' ),
+			],
+			[
+				$tickets_count,
+				/* translators: %s: Number of TEC tickets to import. */
+				_n( '%s ticket', '%s tickets', $tickets_count, 'sugar-calendar-lite' ),
+			],
+			[
+				$attendees_count,
+				/* translators: %s: Number of TEC attendees to import. */
+				_n( '%s attendee', '%s attendees', $attendees_count, 'sugar-calendar-lite' ),
+			],
+			[
+				$rsvps_count,
+				/* translators: %d: Number of TEC RSVPs to import. */
+				_n( '%d RSVP', '%d RSVPs', $rsvps_count, 'sugar-calendar-lite' ),
+			],
+		];
 
 		$items_per_context = [];
 
-		if ( $events_count > 0 ) {
-			$items_per_context[] = sprintf(
-				/* translators: %d - number of events to migrate. */
-				_n( '%d event', '%d events', $events_count, 'sugar-calendar-lite' ),
-				$events_count
-			);
-		}
-
-		if ( $venues_count > 0 ) {
-			$items_per_context[] = sprintf(
-				/* translators: %d - number of venues to migrate. */
-				_n( ', %d venue', ', %d venues', $venues_count, 'sugar-calendar-lite' ),
-				$venues_count
-			);
-		}
-
-		if ( ! empty( $categories_count ) ) {
-			if ( ! empty( $items_per_context ) ) {
-				$items_per_context[] = ', and ';
+		foreach ( $labels as [ $count, $label ] ) {
+			if ( $count > 0 ) {
+				$items_per_context[] = sprintf( $label, $count );
 			}
-
-			$items_per_context[] = sprintf(
-				/* translators: %s: Number of TEC categories to import. */
-				_n( '%s category', '%s categories', $categories_count, 'sugar-calendar-lite' ),
-				$categories_count
-			);
 		}
 
-		if ( ! empty( $tags_count ) ) {
-			if ( ! empty( $items_per_context ) ) {
-				$items_per_context[] = ', ';
-
-				if ( empty( $orders_count ) && empty( $tickets_count ) && empty( $attendees_count ) ) {
-					$items_per_context[] = 'and ';
-				}
-			}
-
-			$items_per_context[] = sprintf(
-				/* translators: %s: Number of TEC tags to import. */
-				_n( '%s tag', '%s tags', $tags_count, 'sugar-calendar-lite' ),
-				$tags_count
-			);
-		}
-
-		if ( ! empty( $orders_count ) ) {
-			if ( ! empty( $items_per_context ) ) {
-				$items_per_context[] = ', ';
-
-				if ( empty( $tickets_count ) && empty( $attendees_count ) ) {
-					$items_per_context[] = 'and ';
-				}
-			}
-
-			$items_per_context[] = sprintf(
-				/* translators: %s: Number of TEC orders to import. */
-				_n( '%s order', '%s orders', $orders_count, 'sugar-calendar-lite' ),
-				$orders_count
-			);
-		}
-
-		if ( ! empty( $tickets_count ) ) {
-			if ( ! empty( $items_per_context ) ) {
-				$items_per_context[] = ', ';
-
-				if ( empty( $attendees_count ) ) {
-					$items_per_context[] = 'and ';
-				}
-			}
-
-			$items_per_context[] = sprintf(
-				/* translators: %s: Number of TEC tickets to import. */
-				_n( '%s ticket', '%s tickets', $tickets_count, 'sugar-calendar-lite' ),
-				$tickets_count
-			);
-		}
-
-		if ( ! empty( $attendees_count ) ) {
-			if ( ! empty( $items_per_context ) ) {
-				$items_per_context[] = ', and ';
-			}
-
-			$items_per_context[] = sprintf(
-				/* translators: %s: Number of TEC attendees to import. */
-				_n( '%s attendee', '%s attendees', $attendees_count, 'sugar-calendar-lite' ),
-				$attendees_count
-			);
-		}
-
-		return implode( '', $items_per_context );
+		return wp_sprintf( '%l', $items_per_context );
 	}
 
 	/**

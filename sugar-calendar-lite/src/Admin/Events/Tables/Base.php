@@ -3783,7 +3783,7 @@ class Base extends WP_List_Table {
 
         <p class="search-box">
             <label for="event-search-input" class="screen-reader-text"><?php esc_html_e( 'Search', 'sugar-calendar-lite' ); ?></label>
-            <input type="search" id="event-search-input" class="search" placeholder="<?php esc_html_e( 'Search Event...', 'sugar-calendar-lite' ); ?>" name="s" value="<?php _admin_search_query(); ?>">
+            <input type="search" id="event-search-input" class="search" placeholder="<?php esc_html_e( 'Search Events...', 'sugar-calendar-lite' ); ?>" name="s" value="<?php _admin_search_query(); ?>">
             <input type="submit" id="search-submit" class="button" value="<?php esc_html_e( 'Search', 'sugar-calendar-lite' ); ?>">
         </p>
 

@@ -1,5 +1,6 @@
 <?php
 
+use Sugar_Calendar\Block\Calendar\CalendarView\EventCellKey;
 use Sugar_Calendar\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	data-daydate="<?php echo esc_attr( $context->get_event_day_duration() ); ?>"
 	data-eventurl="<?php echo esc_url( Helper::get_event_frontend_url( $context->get_event() ) ); ?>"
 	data-eventid="<?php echo esc_attr( $context->get_event()->id ); ?>"
+	data-cellkey="<?php echo esc_attr( EventCellKey::of( $context->get_event() ) ); ?>"
 	data-eventobjid="<?php echo esc_attr( $context->get_event()->object_id ); ?>"
 	data-calendarsinfo="<?php echo esc_attr( wp_json_encode( $context->get_calendars_info() ) ); ?>"
 	data-daydiv="<?php echo esc_attr( wp_json_encode( Helper::get_time_day_division_of_event( $context->get_event() ) ) ); ?>"

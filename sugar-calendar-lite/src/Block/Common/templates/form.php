@@ -1,4 +1,5 @@
 <?php
+use Sugar_Calendar\Block\Common\FilterIds;
 use Sugar_Calendar\Options;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,8 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<input type="hidden" name="sc_display" value="<?php echo esc_attr( $context->get_display_mode() ); ?>" />
 	<input type="hidden" name="sc_search" value="" />
 	<input type="hidden" name="sc_visitor_tz_convert" value="<?php echo esc_attr( absint( Options::get( 'timezone_convert' ) ) ); ?>">
-	<input type="hidden" name="sc_calendars_filter" value="<?php echo esc_attr( implode( ',', $context->get_calendars() ) ); ?>" />
-	<input type="hidden" name="sc_venues_filter" value="<?php echo esc_attr( implode( ',', $context->get_venues() ) ); ?>" />
-	<input type="hidden" name="sc_speakers_filter" value="<?php echo esc_attr( implode( ',', $context->get_speakers() ) ); ?>" />
-	<input type="hidden" name="sc_tags_filter" value="<?php echo esc_attr( implode( ',', $context->get_tags() ) ); ?>" />
+	<input type="hidden" name="sc_calendars_filter" value="<?php echo esc_attr( implode( ',', FilterIds::calendars( $context->get_attributes() ) ) ); ?>" />
+	<input type="hidden" name="sc_venues_filter" value="<?php echo esc_attr( implode( ',', FilterIds::venues( $context->get_attributes() ) ) ); ?>" />
+	<input type="hidden" name="sc_speakers_filter" value="<?php echo esc_attr( implode( ',', FilterIds::speakers( $context->get_attributes() ) ) ); ?>" />
+	<input type="hidden" name="sc_organizers_filter" value="<?php echo esc_attr( implode( ',', FilterIds::organizers( $context->get_attributes() ) ) ); ?>" />
+	<input type="hidden" name="sc_tags_filter" value="<?php echo esc_attr( implode( ',', FilterIds::tags( $context->get_attributes() ) ) ); ?>" />
 </form>

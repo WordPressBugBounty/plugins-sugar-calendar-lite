@@ -6,6 +6,7 @@ use DateTimeInterface;
 use Sugar_Calendar\Block\Calendar\CalendarView\Day\Day;
 use DateTimeImmutable;
 use Sugar_Calendar\Block\Common\TimezoneConversionHelper;
+use Sugar_Calendar\Helpers\HoursTouched;
 use Sugar_Calendar\Helpers\OverlapClusters;
 
 class Helper {
@@ -317,10 +318,8 @@ class Helper {
 	/**
 	 * Get the event's day division.
 	 *
-	 *  "Morning" - 6:01 AM to 12:00 noon
-	 *  "Afternoon" - 12:01 PM to 6:00 PM
-	 *  "Evening" - 6:01 PM to 00:00 PM midnight
-	 *  "Night" - 9:01 PM to 6:00 AM.
+	 * An event belongs to every period whose whole hours it touches, end hour included
+	 * (GLOSSARY "Time of day"): Night 0-5 and 21-23, Morning 6-11, Afternoon 12-17, Evening 18-23.
 	 *
 	 * @since 3.0.0
 	 *
@@ -336,11 +335,21 @@ class Helper {
 			];
 		}
 
-		// Let's get the meridian of the start and end time of the event.
-		$start_hour = absint( $event->start_dto->format( 'G' ) );
-		$end_hour   = absint( $event->end_dto->format( 'G' ) );
+		/**
+		 * Start. The Event docblock names an unimported DateTime; it is a \DateTime.
+		 *
+		 * @var DateTimeInterface $start
+		 */
+		$start = $event->start_dto;
 
-		$event_range_in_hours = range( $start_hour, $end_hour );
+		/**
+		 * End, likewise.
+		 *
+		 * @var DateTimeInterface $end
+		 */
+		$end = $event->end_dto;
+
+		$event_range_in_hours = HoursTouched::between( $start, $end );
 		$event_day_division   = [];
 
 		foreach ( self::get_day_time_division() as $div_key => $div_range ) {
@@ -493,14 +502,16 @@ class Helper {
 					} elseif ( $event_start_date === $current_day_date && $hour_int === $start_hour ) {
 
 						// If event starts on current day, use original positioning.
-						$nearest_five_mins = absint( round( $start_min / 5 ) * 5 );
+						// :58 and :59 round to 60, past the grid's last slot (:55).
+						$nearest_five_mins = min( 55, absint( round( $start_min / 5 ) * 5 ) );
 
 						$formatted_events[ $hour_int ][ $nearest_five_mins ][] = $event;
 					}
 				} elseif ( $hour_int === $start_hour ) {
 
 					// Original logic for Week view and single-day events.
-					$nearest_five_mins = absint( round( $start_min / 5 ) * 5 );
+					// :58 and :59 round to 60, past the grid's last slot (:55).
+					$nearest_five_mins = min( 55, absint( round( $start_min / 5 ) * 5 ) );
 
 					$formatted_events[ $hour_int ][ $nearest_five_mins ][] = $event;
 				}

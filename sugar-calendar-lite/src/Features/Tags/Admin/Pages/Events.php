@@ -2,6 +2,7 @@
 
 namespace Sugar_Calendar\Features\Tags\Admin\Pages;
 
+use Sugar_Calendar\Features\Tags\Admin\TagsFilter;
 use Sugar_Calendar\Features\Tags\Admin\Pages\EventAbstract;
 use Sugar_Calendar\Features\Tags\Admin\Pages\Tags;
 use Sugar_Calendar\Features\Tags\Common\Helpers;
@@ -42,41 +43,8 @@ class Events extends EventAbstract {
 		// Get edit tags URL.
 		$edit_tags_url = admin_url( Tags::get_slug() );
 
-		// Get tags for filter dropdown.
-		$all_tags = get_terms(
-			[
-				'taxonomy'   => Helpers::get_tags_taxonomy_id(),
-				'hide_empty' => false,
-			]
-		);
-
-		// Get currently selected tag (if any).
-		$current_tag       = isset( $_GET['sc_event_tags'] ) ? sanitize_text_field( wp_unslash( $_GET['sc_event_tags'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$current_tag_array = [];
-
-		// If no tag is selected, return.
-		if ( ! empty( $current_tag ) ) {
-
-			$current_tag_array = explode( ',', $current_tag );
-
-			// Validate term IDs.
-			$current_tag_array = Helpers::validate_tags_term_ids( $current_tag_array );
-		}
-
+		( new TagsFilter( Helpers::get_tags_taxonomy_id() ) )->display();
 		?>
-		<div class="choicesjs-select-wrap sugar-calendar-tags-filter">
-			<select id="sugar-calendar-tags-filter" multiple>
-				<?php foreach ( $all_tags as $tag ) : ?>
-					<option value="<?php echo esc_attr( $tag->term_id ); ?>" <?php selected( in_array( $tag->term_id, $current_tag_array, true ) ); ?>>
-						<?php echo esc_html( $tag->name ); ?>
-					</option>
-				<?php endforeach; ?>
-			</select>
-
-			<button type="button" id="sugar-calendar-tags-filter-button" class="button button-secondary sugar-calendar-tags-filter-button">
-				<?php esc_html_e( 'Filter', 'sugar-calendar-lite' ); ?>
-			</button>
-		</div>
 		<a href="<?php echo esc_url( $edit_tags_url ); ?>" class="button">
 			<?php echo esc_html( Helpers::get_tags_taxonomy_labels( 'manage_tags' ) ); ?>
 		</a>

@@ -29,10 +29,11 @@ class TecReader {
 	 * @var string[]
 	 */
 	const POST_TYPES = [
-		'venues'    => 'tribe_venue',
-		'tickets'   => 'tec_tc_ticket',
-		'orders'    => 'tec_tc_order',
-		'attendees' => 'tec_tc_attendee',
+		'venues'     => 'tribe_venue',
+		'organizers' => 'tribe_organizer',
+		'tickets'    => 'tec_tc_ticket',
+		'orders'     => 'tec_tc_order',
+		'attendees'  => 'tec_tc_attendee',
 	];
 
 	/**
@@ -110,6 +111,23 @@ class TecReader {
 	}
 
 	/**
+	 * The TEC organizers not migrated yet, or their count. Trashed ones stay behind.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @param bool $count_only Whether to return the count only.
+	 * @param int  $limit      The batch size, unused for a count.
+	 *
+	 * @return array
+	 */
+	public function get_unmigrated_organizers( $count_only, $limit ) {
+
+		global $wpdb;
+
+		return $this->get_unmigrated_posts( 'organizers', $count_only ? null : $limit, '', ' AND ' . $wpdb->posts . '.post_status NOT IN ( "trash", "auto-draft" )' );
+	}
+
+	/**
 	 * The TEC tickets not migrated yet, oldest first, or their count.
 	 *
 	 * @since 3.18.0
@@ -136,7 +154,7 @@ class TecReader {
 	 */
 	public function get_unmigrated_orders( $count_only, $limit ) {
 
-		return $this->get_unmigrated_posts( 'orders', $count_only ? null : $limit, '', self::get_paid_order_condition() );
+		return $this->get_unmigrated_posts( 'orders', $count_only ? null : $limit, '', TecTicketSql::get_paid_order_condition() );
 	}
 
 	/**
@@ -157,8 +175,8 @@ class TecReader {
 		return $this->get_unmigrated_posts(
 			'attendees',
 			$count_only ? null : $limit,
-			self::get_ticket_type_join(),
-			' AND ' . $wpdb->posts . '.post_status = "publish"' . self::get_rsvp_condition( $rsvp )
+			TecTicketSql::get_ticket_type_join(),
+			' AND ' . $wpdb->posts . '.post_status = "publish"' . TecTicketSql::get_rsvp_condition( $rsvp )
 		);
 	}
 
@@ -167,7 +185,7 @@ class TecReader {
 	 *
 	 * @since 3.18.0
 	 *
-	 * @param string   $entity The step entity: `venues`, `tickets`, `orders` or `attendees`.
+	 * @param string   $entity The step entity: `venues`, `organizers`, `tickets`, `orders` or `attendees`.
 	 * @param int|null $limit  The batch size, null for a count.
 	 * @param string   $join   Extra joins, after the mapping table's.
 	 * @param string   $where  Extra conditions, each starting with AND.
@@ -247,13 +265,13 @@ class TecReader {
 
 		global $wpdb;
 
-		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared -- The RSVP fragments are fixed SQL from this class.
+		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared -- The RSVP fragments are fixed SQL from TecTicketSql.
 		return absint(
 			$wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct query for the import tool over TEC tables.
 				'SELECT COUNT(*) FROM ' .
 				'(SELECT DISTINCT(' . $wpdb->postmeta . '.meta_value) AS tec_email FROM ' . $wpdb->posts
 				. ' LEFT JOIN ' . $wpdb->postmeta . ' ON ' . $wpdb->postmeta . '.post_id = ' . $wpdb->posts . '.ID AND '
-				. $wpdb->postmeta . ".meta_key = '_tec_tickets_commerce_email'" . self::get_ticket_type_join() . ' WHERE ' . $wpdb->posts . ".post_type = 'tec_tc_attendee'" . self::get_rsvp_condition( false ) . ') tec_attendees'
+				. $wpdb->postmeta . ".meta_key = '_tec_tickets_commerce_email'" . TecTicketSql::get_ticket_type_join() . ' WHERE ' . $wpdb->posts . ".post_type = 'tec_tc_attendee'" . TecTicketSql::get_rsvp_condition( false ) . ') tec_attendees'
 				. ' LEFT JOIN ' . $wpdb->prefix . 'sc_attendees ON ' . $wpdb->prefix . 'sc_attendees.email = tec_attendees.tec_email'
 				. ' WHERE ' . $wpdb->prefix . 'sc_attendees.id IS NULL'
 			)
@@ -371,55 +389,5 @@ class TecReader {
 			)
 		);
 		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-	}
-
-	/**
-	 * Join a TEC attendee post to its ticket's `_type`, which is `tc-rsvp` for an RSVP.
-	 *
-	 * @since 3.18.0
-	 *
-	 * @return string
-	 */
-	private static function get_ticket_type_join() {
-
-		global $wpdb;
-
-		return " LEFT JOIN {$wpdb->postmeta} AS sc_attendee_ticket ON sc_attendee_ticket.post_id = {$wpdb->posts}.ID AND sc_attendee_ticket.meta_key = '_tec_tickets_commerce_ticket'"
-			. " LEFT JOIN {$wpdb->postmeta} AS sc_ticket_type ON sc_ticket_type.post_id = sc_attendee_ticket.meta_value AND sc_ticket_type.meta_key = '_type'";
-	}
-
-	/**
-	 * Keep RSVP responses only, or leave them out; a ticket without `_type` is a regular ticket, as Event Tickets reads it.
-	 *
-	 * @since 3.18.0
-	 *
-	 * @param bool $rsvp True for RSVP responses only, false to leave them out.
-	 *
-	 * @return string
-	 */
-	private static function get_rsvp_condition( $rsvp ) {
-
-		return $rsvp
-			? " AND sc_ticket_type.meta_value = 'tc-rsvp'"
-			: " AND ( sc_ticket_type.meta_value IS NULL OR sc_ticket_type.meta_value <> 'tc-rsvp' )";
-	}
-
-	/**
-	 * Leave out TEC orders that hold only RSVPs: nothing was paid, and their responses migrate as RSVPs.
-	 *
-	 * @since 3.18.0
-	 *
-	 * @return string
-	 */
-	private static function get_paid_order_condition() {
-
-		global $wpdb;
-
-		$in_order = "SELECT 1 FROM {$wpdb->postmeta} AS sc_in_order";
-		$is_order = "sc_in_order.post_id = {$wpdb->posts}.ID AND sc_in_order.meta_key = '_tec_tc_order_tickets_in_order'";
-
-		return " AND ( NOT EXISTS ( {$in_order} WHERE {$is_order} )"
-			. " OR EXISTS ( {$in_order} LEFT JOIN {$wpdb->postmeta} AS sc_order_type ON sc_order_type.post_id = sc_in_order.meta_value AND sc_order_type.meta_key = '_type'"
-			. " WHERE {$is_order} AND ( sc_order_type.meta_value IS NULL OR sc_order_type.meta_value <> 'tc-rsvp' ) ) )";
 	}
 }

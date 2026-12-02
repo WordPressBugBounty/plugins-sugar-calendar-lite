@@ -2,6 +2,8 @@
 
 namespace Sugar_Calendar\Shortcodes;
 
+use Sugar_Calendar\Block\Calendar\Loader;
+
 /**
  * Loader for the shortcodes.
  *
@@ -59,11 +61,7 @@ class ModernShortcodes {
 						'block_attribute' => 'display',
 						'default'         => 'month',
 						'type'            => 'options',
-						'options'         => [
-							'month',
-							'week',
-							'day',
-						],
+						'options'         => Loader::DISPLAY_MODES,
 					],
 					'show_block_header'         => [
 						'block_attribute' => 'showBlockHeader',

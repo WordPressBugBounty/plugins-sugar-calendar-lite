@@ -18,6 +18,14 @@ class EventsConfig
      */
     private $log_events_cap;
     /**
+     * Hourly request limit for events sent from the browser, 0 to share the PHP events limit.
+     *
+     * @since 1.4.0
+     *
+     * @var int
+     */
+    private $client_side_events_rate_limit;
+    /**
      * Create a new events config instance from an array of arguments.
      *
      * @since 1.0.0
@@ -30,6 +38,7 @@ class EventsConfig
     {
         $config = new self();
         $config->log_events_cap = $args['log_events_cap'] ?? 'manage_options';
+        $config->client_side_events_rate_limit = absint($args['client_side_events_rate_limit'] ?? 0);
         return $config;
     }
     /**
@@ -42,5 +51,16 @@ class EventsConfig
     public function get_log_events_cap()
     {
         return $this->log_events_cap;
+    }
+    /**
+     * Get the hourly request limit for events sent from the browser.
+     *
+     * @since 1.4.0
+     *
+     * @return int 0 when browser events share the PHP events limit.
+     */
+    public function get_client_side_events_rate_limit()
+    {
+        return $this->client_side_events_rate_limit;
     }
 }

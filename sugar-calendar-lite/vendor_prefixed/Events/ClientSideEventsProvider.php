@@ -85,6 +85,7 @@ class ClientSideEventsProvider
      * Handle AJAX event from JavaScript.
      *
      * @since 1.0.0
+     * @since 1.4.0 Batch events are not deduplicated.
      */
     public function ajax_handle_event()
     {
@@ -96,11 +97,9 @@ class ClientSideEventsProvider
         if (empty($data['events']) || !is_array($data['events'])) {
             wp_send_json_error();
         }
-        $events = array_filter(array_map([$this, 'create_event_from_data'], $data['events']));
-        if (!empty($events)) {
-            foreach ($events as $event) {
-                $this->tracker->track($event);
-            }
+        $events = array_filter(array_map([$this, 'create_event_from_data'], array_filter($data['events'], 'is_array')));
+        foreach ($events as $event) {
+            $this->tracker->track_each($event);
         }
         wp_send_json_success();
     }
@@ -194,6 +193,14 @@ class ClientSideEventsProvider
 				window.<?php 
         echo sanitize_key($function_name);
         ?> = function( eventName, properties ) {
+					if ( Array.isArray( eventName ) ) {
+						if ( eventName.length ) {
+							dispatchEvents( eventName );
+						}
+
+						return;
+					}
+
 					dispatchEvents( [ {
 						event_name: eventName,
 						properties: properties

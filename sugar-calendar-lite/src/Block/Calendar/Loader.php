@@ -2,6 +2,7 @@
 
 namespace Sugar_Calendar\Block\Calendar;
 
+use Sugar_Calendar\Block\Common\AccentColor;
 use Sugar_Calendar\Block\Calendar\CalendarView\Block;
 use Sugar_Calendar\Helpers;
 use Sugar_Calendar\Options;
@@ -16,6 +17,15 @@ class Loader {
 	 * @var string
 	 */
 	const KEY = 'calendar';
+
+	/**
+	 * The views the Calendar block renders and the front end navigates.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @var string[]
+	 */
+	const DISPLAY_MODES = [ 'month', 'week', 'day' ];
 
 	/**
 	 * Initialize the Block.
@@ -169,6 +179,7 @@ class Loader {
 	 * Render the block.
 	 *
 	 * @since 3.0.0
+	 * @since 3.19.0 Fall back to month for an unknown display, and check the accent colour.
 	 *
 	 * @param array $block_attributes Block attributes.
 	 *
@@ -198,7 +209,15 @@ class Loader {
 			'groupEventsByWeek'      => true,
 		];
 
-		$attr  = wp_parse_args( $block_attributes, $default_attr );
+		$attr = wp_parse_args( $block_attributes, $default_attr );
+
+		// The view switch below falls back to month; the attribute must say so, or the front end cannot navigate it.
+		if ( ! in_array( $attr['display'], self::DISPLAY_MODES, true ) ) {
+			$attr['display'] = 'month';
+		}
+
+		$attr['accentColor'] = AccentColor::sanitize( $attr['accentColor'], $default_attr['accentColor'] );
+
 		$block = new CalendarView\Block( $attr );
 
 		switch ( $attr['display'] ) {
@@ -260,6 +279,7 @@ class Loader {
 	 * @since 3.9.0 Prevented access to non-published events.
 	 * @since 3.10.0 Escaped the event description using wp_kses_post().
 	 * @since 3.11.1 Hide password-protected events from visitors who lack edit_post.
+	 * @since 3.19.0 Refuse posts that are not events.
 	 */
 	public function ajax_event_popover() { // phpcs:ignore WPForms.PHP.HooksMethod.InvalidPlaceForAddingHooks
 
@@ -288,7 +308,8 @@ class Loader {
 		if (
 			empty( $post_obj ) ||
 			empty( $post_obj->post_status ) ||
-			$post_obj->post_status !== 'publish'
+			$post_obj->post_status !== 'publish' ||
+			! in_array( $post_obj->post_type, Helpers::get_event_post_types(), true )
 		) {
 			wp_send_json_error(
 				[

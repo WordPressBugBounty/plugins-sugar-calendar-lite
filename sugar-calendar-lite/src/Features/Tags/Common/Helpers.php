@@ -67,7 +67,7 @@ class Helpers {
 
 				'name'                       => esc_html__( 'Tags', 'sugar-calendar-lite' ),
 				'singular_name'              => esc_html__( 'Tag', 'sugar-calendar-lite' ),
-				'search_items'               => esc_html__( 'Search Tag..', 'sugar-calendar-lite' ),
+				'search_items'               => esc_html__( 'Search Tags...', 'sugar-calendar-lite' ),
 				'search_submit'              => esc_html__( 'Search', 'sugar-calendar-lite' ),
 				'popular_items'              => esc_html__( 'Popular Tags', 'sugar-calendar-lite' ),
 				'all_items'                  => esc_html__( 'All Tags', 'sugar-calendar-lite' ),

@@ -333,7 +333,16 @@ class EventDetails extends AbstractEventWidget {
 		$event_details = '';
 
 		if ( ! empty( $event ) && ! empty( $event->content ) ) {
-			$event_details = $this->parse_text_editor( $event->content );
+
+			$content = $event->content;
+
+			// parse_text_editor() never adds paragraphs, so classic-editor text needs wpautop(); block markup already has them, as in core's do_blocks().
+			// Embeds and shortcode_unautop() come first, in the_content's order: parse_text_editor() expands shortcodes (widget_text) before it unwraps them.
+			if ( ! has_blocks( $content ) ) {
+				$content = shortcode_unautop( wpautop( $GLOBALS['wp_embed']->autoembed( $content ) ) );
+			}
+
+			$event_details = $this->parse_text_editor( $content );
 		}
 
 		if ( ! empty( $event_details ) ) {

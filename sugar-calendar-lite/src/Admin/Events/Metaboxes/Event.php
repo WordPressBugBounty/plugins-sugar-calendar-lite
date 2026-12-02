@@ -4,6 +4,7 @@ namespace Sugar_Calendar\Admin\Events\Metaboxes;
 
 use Sugar_Calendar\Admin\Events\MetaboxInterface;
 use Sugar_Calendar\Event as EventRow;
+use Sugar_Calendar\Events\OptionalEndTime;
 use Sugar_Calendar\Helpers;
 use Sugar_Calendar\Helpers\UI;
 use Sugar_Calendar\Helpers\Helpers as ScHelpers;
@@ -886,6 +887,7 @@ class Event implements MetaboxInterface {
 
 				<?php // Filled by SugarCalendar.Admin.FieldError when the range is unusable. ?>
                 <p id="end_date-error" data-sc-field-error="end_date" class="sugar-calendar-field-error" role="alert" style="display: none;"></p>
+				<?php OptionalEndTime::display_hint(); ?>
             </div>
         </div>
 
@@ -1088,6 +1090,7 @@ class Event implements MetaboxInterface {
 				'timezone'      => sugar_calendar_get_user_preference( 'timezone' ),
 				'timezone_type' => sugar_calendar_get_user_preference( 'timezone_type' ),
 				'clock_type'    => sugar_calendar_get_clock_type(),
+				'optional_end_time' => OptionalEndTime::is_enabled(),
 				'help_url'      => [
 					'duration'       => 'Duration',
 					'adv-recurrence' => 'Recurrence',
@@ -1122,8 +1125,8 @@ class Event implements MetaboxInterface {
 		// Support admin-event-meta-box script.
 		wp_set_script_translations(
 			'sugar-calendar-admin-event-meta-box',
-			'sugar-calendar',
-			SC_PLUGIN_DIR . 'languages'
+			'sugar-calendar-lite',
+			SC_PLUGIN_DIR . 'assets/languages'
 		);
 	}
 

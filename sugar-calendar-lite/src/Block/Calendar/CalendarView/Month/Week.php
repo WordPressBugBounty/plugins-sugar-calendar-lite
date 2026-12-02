@@ -2,6 +2,7 @@
 
 namespace Sugar_Calendar\Block\Calendar\CalendarView\Month;
 
+use Sugar_Calendar\Block\Calendar\CalendarView\EventCellKey;
 use Sugar_Calendar\Block\Common\InterfaceView;
 use Sugar_Calendar\Block\Common\Template;
 
@@ -147,15 +148,8 @@ class Week implements InterfaceView {
 		// Loop through each of the days in the week.
 		foreach ( $this->data as $cal_date => $day_events ) {
 
-			$pluck = [];
-
-			foreach ( $day_events as $day_event ) {
-				$this->events[ $day_event->id ] = $day_event;
-				$pluck[]                        = absint( $day_event->id );
-			}
-
 			// Loop through each of the $day_events.
-			$format_events = $this->format_events( $pluck );
+			$format_events = $this->format_events( $this->index_day_events( $day_events ) );
 
 			if ( $format_events ) {
 				$this->formatted_events[ $cal_date ] = $format_events;
@@ -167,6 +161,29 @@ class Week implements InterfaceView {
 		$this->is_formatted = true;
 
 		return $this->data;
+	}
+
+	/**
+	 * Store a day's events by cell key and return the keys in order.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @param array $day_events Events of one day.
+	 *
+	 * @return string[]
+	 */
+	private function index_day_events( $day_events ) {
+
+		$keys = [];
+
+		foreach ( $day_events as $day_event ) {
+			$key = EventCellKey::of( $day_event );
+
+			$this->events[ $key ] = $day_event;
+			$keys[]               = $key;
+		}
+
+		return $keys;
 	}
 
 	/**
@@ -295,7 +312,7 @@ class Week implements InterfaceView {
 
 		$previous_day_event = $this->previous_day_events[ $position ];
 
-		if ( ! is_int( $previous_day_event ) ) {
+		if ( EventCellKey::is_spacer( $previous_day_event ) ) {
 			return $previous_day_event;
 		}
 
@@ -332,7 +349,7 @@ class Week implements InterfaceView {
 
 			foreach ( $events as $event_id ) {
 
-				if ( is_numeric( $event_id ) && array_key_exists( $event_id, $this->events ) ) {
+				if ( ! EventCellKey::is_spacer( $event_id ) && array_key_exists( $event_id, $this->events ) ) {
 					$new_ev[] = $this->events[ $event_id ];
 				} else {
 					$new_ev[] = $event_id;

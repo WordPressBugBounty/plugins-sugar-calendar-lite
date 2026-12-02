@@ -9,7 +9,9 @@ use Exception;
 use Sugar_Calendar\Block\Calendar\CalendarView\Block;
 use Sugar_Calendar\Block\Common\InterfaceBaseView;
 use Sugar_Calendar\Block\Common\InterfaceView;
+use Sugar_Calendar\Block\Common\FilterIds;
 use Sugar_Calendar\Block\Common\Template;
+use Sugar_Calendar\Block\Common\TimezoneConversionHelper;
 use Sugar_Calendar\Helper;
 
 /**
@@ -110,22 +112,25 @@ class Month implements InterfaceBaseView, InterfaceView {
 			$start_period_range = $start_period;
 			$end_period_range   = $end_period;
 
-			if ( $this->get_block()->get_visitor_timezone() ) {
+			if ( TimezoneConversionHelper::converts_times( $this->get_block() ) ) {
 				$start_period_range = $start_period_range->modify( '-1 day' );
 				$end_period_range   = $end_period_range->modify( '+1 day' );
 			}
 
 			$search_term      = $this->block->get_search_term();
-			$block_categories = ! empty( $this->block->get_calendars() ) ? array_map( 'absint', $this->block->get_calendars() ) : [];
+			$block_categories = ! empty( FilterIds::calendars( $this->block->get_attributes() ) ) ? array_map( 'absint', FilterIds::calendars( $this->block->get_attributes() ) ) : [];
 
 			// Get the venues.
-			$block_venues = $this->block->get_venues();
+			$block_venues = FilterIds::venues( $this->block->get_attributes() );
 
 			// Get the tags.
-			$block_tags = $this->block->get_tags();
+			$block_tags = FilterIds::tags( $this->block->get_attributes() );
 
 			// Get the speakers.
-			$block_speakers = $this->block->get_speakers();
+			$block_speakers = FilterIds::speakers( $this->block->get_attributes() );
+
+			// Get the organizers.
+			$block_organizers = FilterIds::organizers( $this->block->get_attributes() );
 
 			// Whether only featured events should be shown.
 			$featured_only = $this->block->is_featured_only();
@@ -141,6 +146,7 @@ class Month implements InterfaceBaseView, InterfaceView {
 					'venues'       => $block_venues,
 					'tags'         => $block_tags,
 					'speakers'     => $block_speakers,
+					'organizers'   => $block_organizers,
 					'has_password' => false,
 					'block_query'  => true,
 					'featured'     => $featured_only,
@@ -163,6 +169,7 @@ class Month implements InterfaceBaseView, InterfaceView {
 			 * @param int[]                   $block_tags         The tags to filter the occurrences.
 			 * @param int[]                   $speakers           The speakers to filter the occurrences.
 			 * @param bool                    $featured_only      Whether to only include featured events.
+			 * @param int[]                   $organizers         The organizers to filter the occurrences.
 			 */
 			$calendar_events = apply_filters(
 				'sugar_calendar_block_calendar_view_month_events',
@@ -174,7 +181,8 @@ class Month implements InterfaceBaseView, InterfaceView {
 				$block_venues,
 				$block_tags,
 				$block_speakers,
-				$featured_only
+				$featured_only,
+				$block_organizers
 			);
 		}
 

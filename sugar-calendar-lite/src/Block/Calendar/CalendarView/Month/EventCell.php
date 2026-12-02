@@ -3,6 +3,7 @@
 namespace Sugar_Calendar\Block\Calendar\CalendarView\Month;
 
 use DateTime;
+use Sugar_Calendar\Block\Calendar\CalendarView\EventCellKey;
 use Sugar_Calendar\Block\Common\InterfaceView;
 use Sugar_Calendar\Block\Common\Template;
 use Sugar_Calendar\Block\Common\TimezoneConversionHelper;
@@ -118,7 +119,7 @@ class EventCell implements InterfaceView {
 
 		$classes = [
 			'sugar-calendar-block__event-cell',
-			"sugar-calendar-block__calendar-month__body__day__events-container__event-id-{$this->get_event()->id}",
+			'sugar-calendar-block__calendar-month__body__day__events-container__event-id-' . EventCellKey::of( $this->get_event() ),
 		];
 
 		// We hide the events initially if it's an AJAX request and let the JS handle which ones to display.

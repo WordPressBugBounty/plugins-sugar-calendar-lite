@@ -28,6 +28,10 @@
       "type": "array",
       "default": []
     },
+    "organizers": {
+      "type": "array",
+      "default": []
+    },
     "groupEventsByWeek": {
       "type": "boolean",
       "default": true

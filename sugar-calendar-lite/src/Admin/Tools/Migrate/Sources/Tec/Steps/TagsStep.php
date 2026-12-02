@@ -109,7 +109,7 @@ class TagsStep extends TermStep implements FinishableStep {
 	}
 
 	/**
-	 * Give the events this run migrated their tags.
+	 * Give the events their tags.
 	 *
 	 * @since 3.18.0
 	 */

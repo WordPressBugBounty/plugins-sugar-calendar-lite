@@ -2,9 +2,13 @@
 
 namespace Sugar_Calendar\Features\Tags\Admin\Pages;
 
+use WP_Taxonomy;
 use WP_Term;
 
 use Sugar_Calendar\Admin\PageAbstract;
+use Sugar_Calendar\Admin\Pages\Terms\TermListRouting;
+use Sugar_Calendar\Admin\Pages\Terms\TermMessages;
+use Sugar_Calendar\Admin\Pages\Terms\TermPageAbstract;
 use Sugar_Calendar\Helpers\UI;
 use Sugar_Calendar\Helpers\WP;
 use Sugar_Calendar\Helper;
@@ -126,11 +130,14 @@ class Tags extends PageAbstract {
 			BaseHelpers::get_asset_version()
 		);
 
+		wp_enqueue_style( 'sugar-calendar-admin-confirm' );
+
 		wp_enqueue_script(
 			'sugar-calendar-admin-tags',
 			SC_PLUGIN_ASSETS_URL . 'js/admin-tags' . WP::asset_min() . '.js',
-			[ 'jquery' ],
-			BaseHelpers::get_asset_version()
+			[ 'jquery', 'sugar-calendar-vendor-jquery-confirm' ],
+			BaseHelpers::get_asset_version(),
+			true
 		);
 
 		wp_localize_script(
@@ -139,6 +146,7 @@ class Tags extends PageAbstract {
 			[
 				'searchTagsPlaceholder' => Helpers::get_tags_taxonomy_labels( 'search_items' ),
 				'searchTagsSubmit'      => Helpers::get_tags_taxonomy_labels( 'search_submit' ),
+				'deleteDialog'          => TermMessages::get_delete_dialog(),
 			]
 		);
 	}
@@ -222,7 +230,7 @@ class Tags extends PageAbstract {
 
 		$taxonomy = Helpers::get_tags_taxonomy_id();
 
-		$messages[ $taxonomy ] = TagAbstract::get_tag_updated_messages();
+		$messages[ $taxonomy ] = TermPageAbstract::get_tag_updated_messages();
 
 		return $messages;
 	}
@@ -240,11 +248,7 @@ class Tags extends PageAbstract {
 	 */
 	public function get_edit_term_link( $location, $term_id, $taxonomy ) {
 
-		if ( $taxonomy === Helpers::get_tags_taxonomy_id() ) {
-			$location = add_query_arg( 'tag_id', $term_id, TagEdit::get_url() );
-		}
-
-		return $location;
+		return $this->get_routing()->get_edit_term_link( $location, $term_id, $taxonomy );
 	}
 
 	/**
@@ -341,148 +345,25 @@ class Tags extends PageAbstract {
 	 *
 	 * @since 3.7.0
 	 *
-	 * @param string  $location Redirect location.
-	 * @param WP_Term $taxonomy Current term.
+	 * @param string      $location Redirect location.
+	 * @param WP_Taxonomy $taxonomy Taxonomy of the saved term.
 	 *
 	 * @return string
 	 */
 	public function redirect_after_save( $location, $taxonomy ) {
 
-		if (
-			! $this->is_valid_taxonomy( $taxonomy )
-			||
-			! $this->is_valid_request_action()
-		) {
-			return $location;
-		}
-
-		// Defined in edit-tags.php.
-		global $ret;
-
-		if ( $this->is_successful_creation( $ret ) ) {
-
-			$location = $this->get_after_success_redirect_url( $location, $ret['term_id'] );
-
-		} elseif ( is_wp_error( $ret ) ) {
-
-			$location = $this->add_preserved_submitted_values( $location );
-		}
-
-		return $location;
+		return $this->get_routing()->redirect_after_save( $location, $taxonomy );
 	}
 
 	/**
-	 * Check if the taxonomy is valid.
+	 * Edit-link and after-save routing shared with other tag-like taxonomies.
 	 *
-	 * @since 3.7.0
+	 * @since 3.19.0
 	 *
-	 * @param WP_Taxonomy $taxonomy Taxonomy object.
-	 *
-	 * @return boolean
+	 * @return TermListRouting
 	 */
-	private function is_valid_taxonomy( $taxonomy ) {
+	private function get_routing() {
 
-		return $taxonomy->name === Helpers::get_tags_taxonomy_id();
-	}
-
-	/**
-	 * Check if the request action is valid.
-	 *
-	 * @since 3.7.0
-	 *
-	 * @return boolean
-	 */
-	private function is_valid_request_action() {
-
-		if ( ! isset( $_REQUEST['action'] ) ) {
-			return false;
-		}
-
-		$valid_actions = [ 'add-tag', 'editedtag' ];
-
-		return in_array( $_REQUEST['action'], $valid_actions, true );
-	}
-
-	/**
-	 * Check if the creation was successful and not an update.
-	 *
-	 * @since 3.7.0
-	 *
-	 * @param mixed $ret Value returned from wp_insert_term/wp_update_term.
-	 *
-	 * @return boolean
-	 */
-	private function is_successful_creation( $ret ) {
-
-		// WP_Error or null.
-		if ( ! is_array( $ret ) ) {
-			return false;
-		}
-
-		// Not the expected action.
-		if ( ! isset( $_REQUEST['action'] ) || $_REQUEST['action'] !== 'add-tag' ) {
-			return false;
-		}
-
-		// No term ID.
-		if ( ! isset( $ret['term_id'] ) ) {
-			return false;
-		}
-
-		return true;
-	}
-
-	/**
-	 * Get the redirect URL after a successful create/update.
-	 *
-	 * @since 3.7.0
-	 *
-	 * @param string $location Current redirect location.
-	 * @param int    $term_id  Term ID.
-	 *
-	 * @return string
-	 */
-	private function get_after_success_redirect_url( $location, $term_id ) {
-
-		// In case of successfully created, we redirect to TagEdit.
-		$tax_name   = Helpers::get_tags_taxonomy_id();
-		$edit_url   = add_query_arg( 'tag_id', $term_id, TagEdit::get_url() );
-		$edit_url   = add_query_arg( 'message', 1, $edit_url );
-		$post_types = get_taxonomy( $tax_name )->object_type;
-
-		// Add the post_type arg to the URL.
-		if ( $post_types && isset( $_REQUEST['post_type'] ) && in_array( sanitize_key( $_REQUEST['post_type'] ), $post_types, true ) ) {
-			$edit_url = add_query_arg( 'post_type', sanitize_key( $_REQUEST['post_type'] ), $edit_url );
-		}
-
-		// And finally we redirect.
-		return $edit_url;
-	}
-
-	/**
-	 * Add preserved submitted values to the redirect URL.
-	 *
-	 * @since 3.7.0
-	 *
-	 * @param string $location Current redirect location.
-	 *
-	 * @return string
-	 */
-	private function add_preserved_submitted_values( $location ) {
-
-		// Preserving submitted values.
-		if ( isset( $_REQUEST['tag-name'] ) && is_string( $_REQUEST['tag-name'] ) ) {
-			$location = add_query_arg( 'tag-name', urlencode( sanitize_text_field( wp_unslash( $_REQUEST['tag-name'] ) ) ), $location );
-		}
-
-		if ( isset( $_REQUEST['slug'] ) && is_string( $_REQUEST['slug'] ) ) {
-			$location = add_query_arg( 'slug', urlencode( sanitize_text_field( wp_unslash( $_REQUEST['slug'] ) ) ), $location );
-		}
-
-		if ( isset( $_REQUEST['description'] ) && is_string( $_REQUEST['description'] ) ) {
-			$location = add_query_arg( 'description', urlencode( sanitize_textarea_field( wp_unslash( $_REQUEST['description'] ) ) ), $location );
-		}
-
-		return $location;
+		return new TermListRouting( Helpers::get_tags_taxonomy_id(), TagEdit::get_url() );
 	}
 }

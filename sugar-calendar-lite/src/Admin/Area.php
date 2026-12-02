@@ -31,6 +31,7 @@ use Sugar_Calendar\Admin\Pages\ToolsImportTab;
 use Sugar_Calendar\Admin\Pages\ToolsMigrateTab;
 use Sugar_Calendar\Admin\Pages\Venues;
 use Sugar_Calendar\Admin\Pages\Welcome;
+use Sugar_Calendar\Admin\Pages\Organizers;
 use Sugar_Calendar\Admin\Pages\Speakers;
 use Sugar_Calendar\Admin\Pages\SMTP;
 use Sugar_Calendar\Helpers as BaseHelpers;
@@ -101,6 +102,7 @@ class Area {
 		'sc-event-ticketing',
 		'sugar-calendar-venue',
 		'sugar-calendar-speaker',
+		'sugar-calendar-organizer',
 		'sc-rsvp',
 		'sugarcalendar-settings',
 		'sc-tools',
@@ -443,6 +445,16 @@ class Area {
 
 		add_submenu_page(
 			self::SLUG,
+			Organizers::get_title(),
+			Organizers::get_title(),
+			Organizers::get_capability(),
+			Organizers::get_slug(),
+			[ $this, 'display' ],
+			Organizers::get_priority()
+		);
+
+		add_submenu_page(
+			self::SLUG,
 			Rsvp::get_title(),
 			Rsvp::get_title(),
 			Rsvp::get_capability(),
@@ -684,6 +696,10 @@ class Area {
 						$page_id = 'speakers';
 						break;
 
+					case Organizers::get_slug():
+						$page_id = 'organizers';
+						break;
+
 					case Rsvp::get_slug():
 						$page_id = 'rsvp';
 						break;
@@ -836,6 +852,7 @@ class Area {
 			'tools_ai'               => ToolsAiTab::class,
 			'venues'                 => Venues::class,
 			'speakers'               => Speakers::class,
+			'organizers'             => Organizers::class,
 			'rsvp'                   => Rsvp::class,
 			'addons'                 => Addons::class,
 			'smtp'                   => SMTP::class,
@@ -1392,6 +1409,14 @@ class Area {
 			'11.1.0'
 		);
 
+		wp_register_script(
+			'sugar-calendar-admin-tags-box',
+			SC_PLUGIN_ASSETS_URL . 'js/admin-tags-box' . WP::asset_min() . '.js',
+			[ 'jquery', 'underscore', 'sugar-calendar-vendor-choices' ],
+			BaseHelpers::get_asset_version(),
+			true
+		);
+
 		wp_register_style(
 			'sugar-calendar-vendor-lity',
 			SC_PLUGIN_ASSETS_URL . 'lib/lity/lity.min.css',
@@ -1468,6 +1493,7 @@ class Area {
 				'jquery',
 				'jquery-ui-datepicker',
 				'sugar-calendar-vendor-choices',
+				'sugar-calendar-admin-tags-box',
 				'wp-date',
 				'wp-i18n',
 				'jquery-ui-autocomplete',

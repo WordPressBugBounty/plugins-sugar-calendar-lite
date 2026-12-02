@@ -151,6 +151,7 @@ class Importers {
 					'migration_completed'      => esc_html__( 'Migration Complete!', 'sugar-calendar-lite' ),
 					'migrated_events'          => esc_html__( 'Events migrated:', 'sugar-calendar-lite' ),
 					'migrated_venues'          => esc_html__( 'Venues migrated:', 'sugar-calendar-lite' ),
+					'migrated_organizers'      => esc_html__( 'Organizers migrated:', 'sugar-calendar-lite' ),
 					'migrated_speakers'        => esc_html__( 'Speakers migrated:', 'sugar-calendar-lite' ),
 					'migrated_tickets'         => esc_html__( 'Tickets migrated:', 'sugar-calendar-lite' ),
 					'migrated_orders'          => esc_html__( 'Orders migrated:', 'sugar-calendar-lite' ),

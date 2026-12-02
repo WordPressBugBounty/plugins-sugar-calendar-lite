@@ -4,6 +4,7 @@ namespace Sugar_Calendar\Block\Calendar\CalendarView\Day;
 
 use Sugar_Calendar\Block\Calendar\CalendarView\Block;
 use Sugar_Calendar\Block\Common\InterfaceBaseView;
+use Sugar_Calendar\Block\Common\FilterIds;
 use Sugar_Calendar\Block\Common\Template;
 use Sugar_Calendar\Block\Common\TimezoneConversionHelper;
 use Sugar_Calendar\Helper;
@@ -92,20 +93,23 @@ class Day implements InterfaceBaseView {
 		$start_range = $this->get_block()->get_datetime();
 		$end_range   = $this->get_block()->get_datetime();
 
+		$converts_times = TimezoneConversionHelper::converts_times( $this->get_block() );
+
 		/*
-		 * If Visitor Timezone Conversion is enabled, we get the events the day before and after
+		 * If times are converted, we get the events the day before and after
 		 * today's date. This is to consider timezone differences.
 		 */
-		if ( $this->get_block()->get_visitor_timezone() ) {
+		if ( $converts_times ) {
 			$start_range = $this->get_block()->get_datetime()->modify( '-1 day' );
 			$end_range   = $this->get_block()->get_datetime()->modify( '+1 day' );
 		}
 
-		$block_categories = ! empty( $this->block->get_calendars() ) ? array_map( 'absint', $this->block->get_calendars() ) : [];
+		$block_categories = ! empty( FilterIds::calendars( $this->block->get_attributes() ) ) ? array_map( 'absint', FilterIds::calendars( $this->block->get_attributes() ) ) : [];
 		$search_term      = $this->block->get_search_term();
-		$block_venues     = $this->block->get_venues();
-		$block_tags       = $this->block->get_tags();
-		$block_speakers   = $this->block->get_speakers();
+		$block_venues     = FilterIds::venues( $this->block->get_attributes() );
+		$block_tags       = FilterIds::tags( $this->block->get_attributes() );
+		$block_speakers   = FilterIds::speakers( $this->block->get_attributes() );
+		$block_organizers = FilterIds::organizers( $this->block->get_attributes() );
 		$featured_only    = $this->block->is_featured_only();
 
 		$events = sugar_calendar_get_events_within_range(
@@ -118,6 +122,7 @@ class Day implements InterfaceBaseView {
 				'venues'       => $block_venues,
 				'tags'         => $block_tags,
 				'speakers'     => $block_speakers,
+				'organizers'   => $block_organizers,
 				'has_password' => false,
 				'block_query'  => true,
 				'featured'     => $featured_only,
@@ -140,6 +145,7 @@ class Day implements InterfaceBaseView {
 		 * @param int[]                   $tags             The tags to filter the occurrences.
 		 * @param int[]                   $speakers         The speakers to filter the occurrences.
 		 * @param bool                    $featured_only    Whether to only include featured events.
+		 * @param int[]                   $organizers       The organizers to filter the occurrences.
 		 */
 		$events = apply_filters(
 			'sugar_calendar_block_calendar_view_day_events',
@@ -151,12 +157,13 @@ class Day implements InterfaceBaseView {
 			$block_venues,
 			$block_tags,
 			$block_speakers,
-			$featured_only
+			$featured_only,
+			$block_organizers
 		);
 
-		if ( ! empty( $events ) && $this->get_block()->get_visitor_timezone() ) {
+		if ( ! empty( $events ) && $converts_times ) {
 			/*
-			 * For the case where visitor timezone conversion is enabled, we get the
+			 * For the case where times are converted, we get the
 			 * events for yesterday and tomorrow to account for timezone difference.
 			 * But ultimately, we only want to show the current day's events.
 			 */

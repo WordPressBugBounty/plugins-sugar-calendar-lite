@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		 * the first day of the week if the current day is not within the week.
 		 */
 		if (
-			( $context->is_current_day_within_the_week() && $week_day->format( 'Y-m-d' ) === gmdate( 'Y-m-d' ) )
+			( $context->is_current_day_within_the_week() && $week_day->format( 'Y-m-d' ) === gmdate( 'Y-m-d', sugar_calendar_get_request_time( 'timestamp', sugar_calendar_get_timezone() ) ) )
 			||
 			( ! $context->is_current_day_within_the_week() && $context->get_block()->is_ajax() && $week_day_ctr === 1 )
 		) {

@@ -129,7 +129,7 @@ class SugarCalendar extends Importer {
 			</p>
 			<div class="sc-admin-tools-import-summary__wrap">
 				<?php
-				foreach ( [ 'events', 'venues', 'speakers', 'calendars', 'tickets', 'orders', 'attendees', 'categories', 'tags' ] as $context ) {
+				foreach ( [ 'events', 'venues', 'speakers', 'organizers', 'calendars', 'tickets', 'orders', 'attendees', 'categories', 'tags' ] as $context ) {
 					if ( ! array_key_exists( $context, $this->importer_data ) ) {
 						continue;
 					}

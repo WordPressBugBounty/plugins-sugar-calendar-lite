@@ -17,6 +17,24 @@ use Sugar_Calendar\Event;
 class TimezoneConversionHelper {
 
 	/**
+	 * Whether a block's views convert event times, so an event can land on another day than its stored date.
+	 *
+	 * True with visitor time zone conversion, or with Sugar Calendar time zones on: an event saved in another
+	 * zone than the site's is then placed by its site time. The views then query a day either side of their
+	 * range and keep only what falls inside it.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @param AbstractBlock $block The block.
+	 *
+	 * @return bool
+	 */
+	public static function converts_times( $block ) {
+
+		return (bool) $block->get_visitor_timezone() || ! sugar_calendar_is_timezone_floating();
+	}
+
+	/**
 	 * Check if an event is multi-day in the given timezone.
 	 *
 	 * @since 3.9.0

@@ -138,19 +138,18 @@ class EventDateTimeRequest {
 	}
 
 	/**
+	 * Whether the request has an End date.
+	 *
+	 * An End time without a date is no end: prepare_date_time() would put it on today.
+	 *
 	 * @since 3.12.0
+	 * @since 3.19.0 Only the End date counts.
 	 *
 	 * @return bool
 	 */
 	private static function has_end() {
 
-		// phpcs:disable WordPress.Security.NonceVerification.Missing
-		return ! (
-			empty( $_POST['end_date'] )
-			&& empty( $_POST['end_time_hour'] )
-			&& empty( $_POST['end_time_minute'] )
-		);
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		return ! empty( $_POST['end_date'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 	}
 
 	/**

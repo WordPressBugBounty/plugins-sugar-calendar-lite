@@ -658,6 +658,7 @@ final class Event extends Row {
 	 *
 	 * @since 3.1.2
 	 * @since 3.8.2 Updated to match EventView logic for consistency.
+	 * @since 3.19.0 Only the start time when the end equals the start.
 	 *
 	 * @return string
 	 */
@@ -681,7 +682,8 @@ final class Event extends Row {
 			( ! Helpers::event_has_multiple_timezones( $this ) ) // Hide the conversion timezone if the event has same timezone.
 		);
 
-		if ( empty( $this->end ) ) {
+		// An end equal to the start means the event has no end time.
+		if ( empty( $this->end ) || $this->end === $this->start ) {
 			return $start_time_output;
 		}
 

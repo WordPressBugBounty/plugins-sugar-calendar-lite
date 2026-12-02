@@ -6,6 +6,7 @@ use DatePeriod;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Sugar_Calendar\Block\Calendar\CalendarView\Block;
+use Sugar_Calendar\Block\Calendar\CalendarView\EventCellKey;
 use Sugar_Calendar\Block\Common\InterfaceBaseView;
 use Sugar_Calendar\Block\Common\Template;
 use Sugar_Calendar\Block\Common\TimezoneConversionHelper;
@@ -284,8 +285,10 @@ class Week implements InterfaceBaseView {
 			$pluck = [];
 
 			foreach ( $multi_day_evs as $multi_day_ev ) {
-				$this->multi_day_events_by_id[ $multi_day_ev->id ] = $multi_day_ev;
-				$pluck[] = absint( $multi_day_ev->id );
+				$key = EventCellKey::of( $multi_day_ev );
+
+				$this->multi_day_events_by_id[ $key ] = $multi_day_ev;
+				$pluck[]                              = $key;
 			}
 
 			// Loop through each of the $day_events.
@@ -429,7 +432,7 @@ class Week implements InterfaceBaseView {
 
 			foreach ( $events as $event_id ) {
 
-				if ( is_numeric( $event_id ) && array_key_exists( $event_id, $this->multi_day_events_by_id ) ) {
+				if ( ! EventCellKey::is_spacer( $event_id ) && array_key_exists( $event_id, $this->multi_day_events_by_id ) ) {
 					$new_ev[] = $this->multi_day_events_by_id[ $event_id ];
 				} else {
 					$new_ev[] = $event_id;
@@ -453,7 +456,7 @@ class Week implements InterfaceBaseView {
 
 		$previous_day_event = $this->previous_day_events[ $position ];
 
-		if ( ! is_int( $previous_day_event ) ) {
+		if ( EventCellKey::is_spacer( $previous_day_event ) ) {
 			return $previous_day_event;
 		}
 
@@ -569,7 +572,7 @@ class Week implements InterfaceBaseView {
 
 		$this->is_current_day_within_the_week = false;
 
-		$today = new DateTimeImmutable( gmdate( 'Y-m-d' ) );
+		$today = new DateTimeImmutable( gmdate( 'Y-m-d', sugar_calendar_get_request_time( 'timestamp', sugar_calendar_get_timezone() ) ) );
 
 		if (
 			$today >= $this->get_block()->get_week_period()->getStartDate() &&

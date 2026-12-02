@@ -438,7 +438,7 @@ class Events extends PageAbstract {
 		wp_enqueue_script(
 			'sugar-calendar-admin-events',
 			SC_PLUGIN_ASSETS_URL . 'js/admin-events' . WP::asset_min() . '.js',
-			[ 'jquery', 'sugar-calendar-vendor-tippy', 'sugar-calendar-vendor-choices', 'underscore' ],
+			[ 'jquery', 'sugar-calendar-vendor-tippy', 'sugar-calendar-vendor-choices', 'sugar-calendar-admin-tags-box', 'underscore' ],
 			Helpers::get_asset_version(),
 			true
 		);

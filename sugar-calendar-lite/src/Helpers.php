@@ -12,6 +12,7 @@ use Sugar_Calendar\Features\Tags\Common\Helpers as TagsHelpers;
 use Sugar_Calendar\Features\FeaturedEvents\Common\Featured;
 use Sugar_Calendar\Helpers\Helpers as CommonHelpers;
 use Sugar_Calendar\Helpers\UpcomingEventsSql;
+use Sugar_Calendar\Helpers\VisitorConversionOffset;
 
 /**
  * Class with all the misc helper functions that don't belong elsewhere.
@@ -142,6 +143,14 @@ class Helpers {
 				'type'    => 'array',
 			],
 			'speakersFilter'     => [
+				'default' => [],
+				'type'    => 'array',
+			],
+			'organizers'         => [
+				'default' => [],
+				'type'    => 'array',
+			],
+			'organizersFilter'   => [
 				'default' => [],
 				'type'    => 'array',
 			],
@@ -387,13 +396,14 @@ class Helpers {
 			$hour_tests = [];
 
 			foreach ( $ranges[ $division ] as $range ) {
-				// LEAST/GREATEST because a multi-day event can end at an earlier clock hour than it started.
+				// A day or more touches every hour; across midnight the hours wrap from the start hour to 23, then 0 to the end hour.
 				$hour_tests[] = sprintf(
-					'( LEAST( HOUR( %1$s ), HOUR( %2$s ) ) <= %3$d AND GREATEST( HOUR( %1$s ), HOUR( %2$s ) ) >= %4$d )',
+					'( TIMESTAMPDIFF( SECOND, %1$s, %2$s ) >= %5$d OR ( DATE( %1$s ) = DATE( %2$s ) AND HOUR( %1$s ) <= %3$d AND HOUR( %2$s ) >= %4$d ) OR ( DATE( %1$s ) <> DATE( %2$s ) AND ( HOUR( %1$s ) <= %3$d OR HOUR( %2$s ) >= %4$d ) ) )',
 					$start_col,
 					$end_col,
 					$range[1],
-					$range[0]
+					$range[0],
+					DAY_IN_SECONDS
 				);
 			}
 
@@ -466,6 +476,11 @@ class Helpers {
 			],
 			[
 				'name'    => 'speakers',
+				'type'    => 'array_int',
+				'default' => [],
+			],
+			[
+				'name'    => 'organizers',
 				'type'    => 'array_int',
 				'default' => [],
 			],
@@ -547,7 +562,7 @@ class Helpers {
 			} elseif ( $attr['type'] === 'array_int' ) {
 
 				$sanitized_attributes[ $attr['name'] ] = ! empty( $attributes[ $attr['name'] ] )
-					? array_map( 'absint', $attributes[ $attr['name'] ] )
+					? array_values( wp_parse_id_list( $attributes[ $attr['name'] ] ) )
 					: $attr['default'];
 			}
 		}
@@ -916,6 +931,8 @@ class Helpers {
 			$time_attr_format = "Y-m-d\TH:i:s{$offset}";
 			$time_attr_tz     = $event_timezone;
 		}
+
+		$time_attr_format .= VisitorConversionOffset::for_event( $event, $event_time, $event_timezone, (bool) Options::get( 'timezone_convert' ) );
 
 		// The `<time>` datetime attribute.
 		if ( $event_time_type === 'end' ) {
@@ -1299,7 +1316,9 @@ class Helpers {
 			}
 		}
 
-		$select_query = 'SELECT ' . $wpdb->prefix . 'sc_events.id FROM ' . $wpdb->prefix . 'sc_events';
+		// DISTINCT before the LIMIT: an event in two picked calendars or tags joins twice and
+		// would repeat on the next page. MySQL needs the ORDER BY columns selected with DISTINCT.
+		$select_query = 'SELECT DISTINCT ' . $wpdb->prefix . 'sc_events.id, ' . $wpdb->prefix . 'sc_events.`start`, ' . $wpdb->prefix . 'sc_events.`end` FROM ' . $wpdb->prefix . 'sc_events';
 
 		// Whether the caller opted in to hiding password-protected events
 		// (the Calendar / Event List blocks set this; other callers don't).
@@ -1372,10 +1391,13 @@ class Helpers {
 			);
 		}
 
-		// Add tags filter.
-		if ( ! empty( $attributes['tags'] ) ) {
+		// Visitor-ticked tags win; otherwise keep the author's restriction, as AbstractBlock::get_tags() does.
+		$tags = ! empty( $attributes['tags'] ) ? $attributes['tags'] : ( $attributes['tagsFilter'] ?? [] );
 
-			$tag_ids = array_filter( array_map( 'absint', $attributes['tags'] ) );
+		// Add tags filter.
+		if ( ! empty( $tags ) ) {
+
+			$tag_ids = array_filter( array_map( 'absint', (array) $tags ) );
 
 			if ( ! empty( $tag_ids ) ) {
 				/**
@@ -1396,30 +1418,11 @@ class Helpers {
 			}
 
 			if ( ! empty( $tag_ids ) ) {
-				// Change the SELECT query to include tag term taxonomy ID.
-				$select_query = 'SELECT ' . $wpdb->prefix . 'sc_events.id, tag_terms.term_taxonomy_id AS tag_term_taxonomy_id FROM ' . $wpdb->prefix . 'sc_events';
-
-				// Re-add the wp_posts JOIN dropped above — the WHERE clause may still need wp_posts.post_password.
-				if ( $exclude_ghost || $filter_password_protected ) {
-					$select_query .= ' INNER JOIN ' . $wpdb->posts . ' ON ' . $wpdb->prefix . 'sc_events.object_id = ' . $wpdb->posts . '.ID';
-				}
-
 				// Add tag JOIN - using standard WordPress term relationships table.
 				$tag_taxonomy_id = TagsHelpers::get_tags_taxonomy_id();
 
-				// Create tag-specific join clause.
-				$tags_join  = 'INNER JOIN ' . $wpdb->term_relationships . ' AS tag_terms ON ' . $wpdb->prefix . 'sc_events.object_id = tag_terms.object_id';
-				$tags_join .= ' INNER JOIN ' . $wpdb->term_taxonomy . ' AS tag_taxonomy ON tag_terms.term_taxonomy_id = tag_taxonomy.term_taxonomy_id';
-
-				// Combine joins - if calendar join exists, append to it, otherwise use tag join.
-				if ( ! empty( $calendars_left_join ) ) {
-					$combined_join = $calendars_left_join . ' ' . $tags_join;
-				} else {
-					$combined_join = $tags_join;
-				}
-
-				// Update SELECT query with combined JOIN clause.
-				$select_query .= ' ' . $combined_join;
+				$select_query .= ' INNER JOIN ' . $wpdb->term_relationships . ' AS tag_terms ON ' . $wpdb->prefix . 'sc_events.object_id = tag_terms.object_id';
+				$select_query .= ' INNER JOIN ' . $wpdb->term_taxonomy . ' AS tag_taxonomy ON tag_terms.term_taxonomy_id = tag_taxonomy.term_taxonomy_id';
 
 				// Add tag WHERE clause - filter by taxonomy and tag IDs.
 				$placeholders = implode( ',', array_fill( 0, count( $tag_ids ), '%d' ) );
@@ -1453,7 +1456,7 @@ class Helpers {
 		}
 
 		$order_by = $wpdb->prepare(
-			'ORDER BY ' . $order_column . ' ' . $args['event_order'] . ' LIMIT %d OFFSET %d', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Column name and asc/desc order are whitelisted above.
+			'ORDER BY ' . $order_column . ' ' . $args['event_order'] . ', ' . $wpdb->prefix . 'sc_events.id ' . $args['event_order'] . ' LIMIT %d OFFSET %d', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Column name and asc/desc order are whitelisted above.
 			$args['number'],
 			$args['offset']
 		);

@@ -16,7 +16,7 @@ class TecIdLookup {
 	 *
 	 * @since 3.18.0
 	 *
-	 * @param string $context Either `events` or `categories`.
+	 * @param string $context The step entity, such as `events` or `categories`.
 	 *
 	 * @return int
 	 */
@@ -206,9 +206,10 @@ class TecIdLookup {
 	}
 
 	/**
-	 * Get the highest event and category mapping row IDs.
+	 * Get the highest mapping row ID of every mapping table.
 	 *
 	 * @since 3.18.0
+	 * @since 3.19.0 Every mapping table, not only events and categories.
 	 *
 	 * @return array
 	 */
@@ -216,9 +217,127 @@ class TecIdLookup {
 
 		global $wpdb;
 
-		return [
-			'events'     => (int) $wpdb->get_var( 'SELECT MAX(id) FROM ' . $wpdb->prefix . esc_sql( TecIdMap::EVENTS_TABLE ) ), // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-			'categories' => (int) $wpdb->get_var( 'SELECT MAX(id) FROM ' . $wpdb->prefix . esc_sql( TecIdMap::CATEGORIES_TABLE ) ), // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-		];
+		$ids = [];
+
+		foreach ( TecIdMap::ENTITIES as $entity => $spec ) {
+			$ids[ $entity ] = TheEventCalendarTables::exists( $spec['table'] )
+				? (int) $wpdb->get_var( 'SELECT MAX(id) FROM ' . $wpdb->prefix . esc_sql( $spec['table'] ) ) // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+				: 0;
+		}
+
+		return $ids;
+	}
+
+	/**
+	 * The items of one entity this run migrated: the Sugar Calendar ID per TEC ID.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @param string $entity The step entity, such as `tags` or `venues`.
+	 *
+	 * @return int[]
+	 */
+	public function get_new_items( $entity ) {
+
+		global $wpdb;
+
+		$spec = TecIdMap::spec( $entity );
+
+		if ( $spec === null || empty( $spec['sc'] ) || ! TheEventCalendarTables::exists( $spec['table'] ) ) {
+			return [];
+		}
+
+		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct query for the import tool over TEC tables.
+			$wpdb->prepare(
+				'SELECT ' . esc_sql( $spec['tec'] ) . ' AS tec_id, ' . esc_sql( $spec['sc'] ) . ' AS sc_id FROM ' . $wpdb->prefix . esc_sql( $spec['table'] ) // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				. ' WHERE id > %d AND ' . esc_sql( $spec['sc'] ) . ' > 0',
+				self::get_last_mapping_id( $entity )
+			)
+		);
+
+		return array_map( 'intval', wp_list_pluck( $rows, 'sc_id', 'tec_id' ) );
+	}
+
+	/**
+	 * The events migrated by earlier runs whose TEC events have one of these meta values.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @param string $meta_key The TEC event meta key, such as `_EventVenueID`.
+	 * @param int[]  $values   The TEC IDs the meta points to.
+	 *
+	 * @return object[]
+	 */
+	public function get_earlier_events_with_meta( $meta_key, array $values ) {
+
+		global $wpdb;
+
+		if ( empty( $values ) ) {
+			return [];
+		}
+
+		$values = array_map( 'strval', array_map( 'absint', $values ) );
+
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- One placeholder per ID, spread in.
+		return $this->get_earlier_events(
+			$wpdb->prepare(
+				"SELECT 1 FROM {$wpdb->postmeta} pm WHERE pm.post_id = m.tec_event_post_id AND pm.meta_key = %s AND pm.meta_value IN (" . implode( ',', array_fill( 0, count( $values ), '%s' ) ) . ')',
+				$meta_key,
+				...$values
+			)
+		);
+		// phpcs:enable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+	}
+
+	/**
+	 * The events migrated by earlier runs whose TEC events have one of these terms.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @param string $taxonomy The TEC taxonomy.
+	 * @param int[]  $term_ids The TEC term IDs.
+	 *
+	 * @return object[]
+	 */
+	public function get_earlier_events_with_terms( $taxonomy, array $term_ids ) {
+
+		global $wpdb;
+
+		if ( empty( $term_ids ) ) {
+			return [];
+		}
+
+		$term_ids = array_map( 'absint', $term_ids );
+
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- One placeholder per ID, spread in.
+		return $this->get_earlier_events(
+			$wpdb->prepare(
+				"SELECT 1 FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id WHERE tr.object_id = m.tec_event_post_id AND tt.taxonomy = %s AND tt.term_id IN (" . implode( ',', array_fill( 0, count( $term_ids ), '%d' ) ) . ')',
+				$taxonomy,
+				...$term_ids
+			)
+		);
+		// phpcs:enable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+	}
+
+	/**
+	 * The events migrated by earlier runs that still exist and match a subquery on their TEC event.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @param string $subquery A prepared subquery on `m.tec_event_post_id`.
+	 *
+	 * @return object[]
+	 */
+	private function get_earlier_events( $subquery ) {
+
+		global $wpdb;
+
+		$sql = 'SELECT m.tec_event_post_id, m.sc_event_id, m.sc_event_post_id FROM ' . $wpdb->prefix . esc_sql( TecIdMap::EVENTS_TABLE ) . ' m'
+			. ' INNER JOIN ' . $wpdb->prefix . 'sc_events e ON e.id = m.sc_event_id'
+			. ' WHERE m.id <= ' . absint( self::get_last_mapping_id( 'events' ) ) . ' AND EXISTS ( ' . $subquery . ' ) ORDER BY m.id ASC';
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $subquery is prepared by the public callers.
+		return $wpdb->get_results( $sql );
 	}
 }

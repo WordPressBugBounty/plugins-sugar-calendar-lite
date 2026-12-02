@@ -24,6 +24,9 @@
 		errorClass: 'sugar-calendar-field-error',
 		invalidClass: 'sugar-calendar-field-invalid',
 
+		// For code that has to step in before a block-editor save, as the guards do.
+		saveControls: SAVE_CONTROLS,
+
 		// Set for a tick so the first caller keeps focus when two guards fail on
 		// the same save click.
 		claimed: false,
@@ -144,6 +147,17 @@
 		evaluate: function ( config ) {
 
 			return config.validate( config.field, config.watch ) || '';
+		},
+
+		/**
+		 * Whether any guard would stop a save right now.
+		 *
+		 * @since 3.19.0
+		 *
+		 * @return {boolean} True while at least one guard's rule fails.
+		 */
+		isBlocking() {
+			return this.guards.some( ( config ) => this.evaluate( config ) );
 		},
 
 		/**
@@ -369,7 +383,7 @@
 		 */
 		holdSave: function ( e ) {
 
-			if ( ! this.guards.some( ( config ) => this.evaluate( config ) ) ) {
+			if ( ! this.isBlocking() ) {
 				return;
 			}
 

@@ -25,7 +25,6 @@
 			this.$tableEventsList = $( '.sugar-calendar-table-events--list' );
 			this.$listTableRows = $( '.sugar-calendar-table-events--list #the-list' );
 			this.$tagsFilterSelect = $( '#sugar-calendar-tags-filter' );
-			this.$tagsFilterButton = $( '#sugar-calendar-tags-filter-button' );
 			this.$bulkEditTagsRow = $( '.sugar-calendar-bulk-edit-tags-row' );
 			this.$bulkActionSelector = $( '#bulk-action-selector-top' );
 			this.$tableNavActionButton1 = $( '.sugar-calendar-tablenav #doaction' );
@@ -45,7 +44,6 @@
 			this.bindEvents();
 			this.initializeTooltips();
 			this.initializeTagsTool();
-			this.initializeTagsFilter();
 
 			// Initialize listeners for choices when items are added or removed.
 			this.initializeChoicesEventHandlers();
@@ -252,8 +250,7 @@
 				.on( 'click', '.sugar-calendar-column-tags-edit-link', this.editTagsClick.bind(this) )
 				.on( 'click', '.sugar-calendar-column-tags-edit-cancel', this.cancelEditTagsClick.bind(this) )
 				.on( 'click', '.sugar-calendar-column-tags-edit-save', this.saveTagsClick.bind(this) )
-				.on( 'click', '.sugar-calendar-column-tags-form .choices .choices__arrow', this.closeChoices.bind(this) )
-				.on( 'keydown', '.sugar-calendar-column-tags-form input', this.addCustomTagInput.bind(this) );
+				.on( 'click', '.sugar-calendar-column-tags-form .choices .choices__arrow', this.closeChoices.bind( this ) );
 
 			// Bind events for bulk edit tags.
 			$( this.$tableNavActionButton1 )
@@ -305,7 +302,7 @@
 
 				events.push( {
 					value: $input.val(),
-					label: _.escape( $name.text() ),
+					label: $name.text(),
 				} );
 
 				eventsValue.push( $input.val() );
@@ -347,7 +344,7 @@
 				.setChoiceByValue( eventsValue );
 
 			// Initialize Choices.js for tags.
-			this.initChoicesJS( this.$bulkEditTagsTerms )
+			this.initTagsPicker( this.$bulkEditTagsTerms )
 				.removeActiveItems()
 				.setChoiceByValue( tagsValue );
 
@@ -370,28 +367,11 @@
 				$saveTd = this.$bulkEditTagsSave.parents( 'td' ),
 				$messageTd = this.$bulkEditTagsMessage.parents( 'td' );
 
-			let
-				eventsTdColspan = 2,
-				tagsTdColspan = 1;
-
-			columns.forEach( column => {
-
-				if (
-					( column.id === 'start' && column.visible )
-					||
-					( column.id === 'end' && column.visible )
-				) {
-					eventsTdColspan += 1;
-				}
-
-				if (
-					( column.id === 'duration' && column.visible )
-					||
-					( column.id === 'repeat' && column.visible )
-				) {
-					tagsTdColspan += 1;
-				}
-			} );
+			// Events cell: the checkbox and every visible column before Tags. Tags cell: Tags and every visible column after it.
+			const visibleIds = columns.filter( ( column ) => column.visible ).map( ( column ) => column.id );
+			const tagsIndex = visibleIds.indexOf( 'tags' ) < 0 ? visibleIds.length : visibleIds.indexOf( 'tags' );
+			const eventsTdColspan = 1 + tagsIndex;
+			const tagsTdColspan = Math.max( 1, visibleIds.length - tagsIndex );
 
 			$eventsTd.attr( 'colspan', eventsTdColspan );
 			$tagsTd.attr( 'colspan', tagsTdColspan );
@@ -477,14 +457,7 @@
 			const config = this.settings.choicesjs_config;
 
 			// Set noResultsText to indicate users can add new tags.
-			if ( $select.attr( 'id' ) === 'sugar-calendar-tags-filter' ) {
-
-				config.noResultsText = this.settings.strings.no_results_text;
-
-			} else {
-
-				config.noResultsText = this.settings.strings.add_new_tag;
-			}
+			config.noResultsText = this.settings.strings.add_new_tag;
 
 			// Configure callback for initialization.
 			config.callbackOnInit = function () {
@@ -493,6 +466,11 @@
 
 				SugarCalendar.Admin.Events.showMoreButtonForChoices( this.containerOuter.element );
 			};
+
+			// Long chip names are cut short, so each chip carries its full name as a hover title. The events picker keeps Choices.js' button label.
+			const removeLabel = $select.is( this.$tagsFilterSelect ) ? this.settings.strings.remove_tag : '';
+
+			config.callbackOnCreateTemplates = () => SugarCalendar.Admin.TagsBox.chipTemplates( removeLabel );
 
 			// Initialize or get existing Choices.js instance.
 			let choicesObj;
@@ -521,6 +499,23 @@
 			$select.data( 'choicesjs', choicesObj );
 
 			return choicesObj;
+		},
+
+		/**
+		 * Start or refresh a Tags picker of the inline or bulk editor through the shared Tags box.
+		 *
+		 * @since 3.19.0
+		 *
+		 * @param {jQuery} $select Tags select.
+		 *
+		 * @return {Object|null} Choices.js instance.
+		 */
+		initTagsPicker( $select ) {
+			return SugarCalendar.Admin.TagsBox.init( $select[ 0 ], this.settings, {
+				callbackOnInit() {
+					$select.closest( '.choices__inner' ).append( '<div class="choices__arrow"></div>' );
+				},
+			} );
 		},
 
 		/**
@@ -573,7 +568,7 @@
 			$tagsForm.removeClass( 'sugar-calendar-hidden' );
 
 			// Store current opened Choice.js object and its value.
-			this.currentTagsChoicesObj = this.initChoicesJS( $select );
+			this.currentTagsChoicesObj = this.initTagsPicker( $select );
 			this.currentTagsBackup = this.currentTagsChoicesObj.getValue( true );
 		},
 
@@ -858,78 +853,6 @@
 		},
 
 		/**
-		 * Add custom tag on keyboard input
-		 *
-		 * @since 3.7.0
-		 *
-		 * @param {object} event Event object.
-		 */
-		addCustomTagInput: function( event ) {
-
-			// Only process for Enter or comma key.
-			if ( [ 'Enter', ',' ].indexOf( event.key ) < 0 ) {
-				return;
-			}
-
-			event.preventDefault();
-			event.stopPropagation();
-
-			const $input = $( event.target );
-			const $select = $input.closest( '.choices' ).find( 'select' );
-			const choicesObj = $select.data( 'choicesjs' );
-
-			// Verify we have a Choices instance and input value.
-			if ( ! choicesObj || event.target.value.length === 0 ) {
-				return;
-			}
-
-			// Get the tag label and clean it - add escaping for security.
-			const tagLabel = _.escape( event.target.value.trim() );
-
-			// Skip if empty.
-			if ( tagLabel === '' ) {
-				choicesObj.clearInput();
-				return;
-			}
-
-			// Get existing tag labels more efficiently.
-			const existingLabels = _.map( choicesObj.getValue(), 'label' ).map( ( label ) => {
-				return label.toLowerCase().trim();
-			} );
-
-			// Skip if already exists.
-			if ( existingLabels.indexOf( tagLabel.toLowerCase() ) >= 0 ) {
-				choicesObj.clearInput();
-				return;
-			}
-
-			// Check if tag exists in all available tags first.
-			const existingTag = _.find( this.settings.all_tags_choices || [], {
-				label: tagLabel,
-			} );
-
-			if ( existingTag && existingTag.value ) {
-				// Use existing tag if found.
-				choicesObj.setChoiceByValue( existingTag.value );
-			} else {
-				// Add as new tag.
-				choicesObj.setChoices(
-					[ {
-						value: tagLabel,
-						label: tagLabel,
-						selected: true,
-					} ],
-					'value',
-					'label',
-					false
-				);
-			}
-
-			// Clear the input field.
-			choicesObj.clearInput();
-		},
-
-		/**
 		 * Display/hide show more icon inside multiselect dropdown.
 		 *
 		 * @since 3.7.0
@@ -937,19 +860,7 @@
 		 * @param {string} container Container element.
 		*/
 		showMoreButtonForChoices( container ) {
-
-			if ( $( container ).data( 'type' ) === 'select-one' ) {
-				return;
-			}
-
-			const first = $( container ).find( '.choices__list--multiple .choices__item' ).first(),
-				last = $( container ).find( '.choices__list--multiple .choices__item' ).last();
-
-			$( container ).removeClass( 'choices__show-more' );
-
-			if ( first.length > 0 && last.length > 0 && first.position().top !== last.position().top ) {
-				$( container ).addClass( 'choices__show-more' );
-			}
+			SugarCalendar.Admin.TagsBox.toggleShowMore( container );
 		},
 
 		/**
@@ -967,44 +878,6 @@
 			// Remove focus from input when dropdown is hidden.
 			$( document ).on( 'hideDropdown', '.choices:not(.is-disabled)', function() {
 				$( this ).find( '.choices__inner input.choices__input' ).trigger( 'blur' );
-			} );
-		},
-
-		/**
-		 * Initialize tags filter in the table nav.
-		 *
-		 * @since 3.7.0
-		 */
-		initializeTagsFilter: function() {
-
-			// Skip if filter select doesn't exist.
-			if ( ! this.$tagsFilterSelect.length ) {
-				return;
-			}
-
-			// Initialize ChoicesJS for the filter dropdown.
-			const filterChoices = this.initChoicesJS( this.$tagsFilterSelect );
-
-			// Skip if initialization failed.
-			if ( ! filterChoices ) {
-				return;
-			}
-
-			// Handle filter button click.
-			this.$tagsFilterButton.on( 'click', function() {
-				const tagId = $( '#sugar-calendar-tags-filter' ).val();
-				const currentUrl = window.location.href;
-
-				// Create new URL with or without tags parameter.
-				let newUrl;
-				if ( tagId ) {
-					newUrl = SugarCalendar.Admin.Events.addQueryArg( 'sc_event_tags', tagId, currentUrl );
-				} else {
-					newUrl = SugarCalendar.Admin.Events.removeQueryArg( 'sc_event_tags', currentUrl );
-				}
-
-				// Redirect to filtered URL.
-				window.location.href = newUrl;
 			} );
 		},
 

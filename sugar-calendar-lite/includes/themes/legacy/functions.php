@@ -31,6 +31,7 @@ defined( 'ABSPATH' ) || exit;
  *        array             $venues       Venue IDs.
  *        array             $tags         Tag IDs.
  *        array             $speakers     Speaker IDs.
+ *        array             $organizers   Organizer IDs.
  *        bool|null         $has_password Pass `false` to exclude password-protected
  *                                         sc_event posts when the current user
  *                                         lacks edit_posts. Omit (default) to
@@ -51,6 +52,7 @@ function sugar_calendar_get_events_within_range( $args = [] ) { // phpcs:ignore 
 		'venues'      => [],
 		'tags'        => [],
 		'speakers'    => [],
+		'organizers'  => [],
 		'featured'    => false,
 	];
 
@@ -103,6 +105,11 @@ function sugar_calendar_get_events_within_range( $args = [] ) { // phpcs:ignore 
 	// Maybe add speakers if non-empty.
 	if ( ! empty( $args['speakers'] ) ) {
 		$query_args['speaker_ids'] = $args['speakers'];
+	}
+
+	// Maybe add organizers if non-empty.
+	if ( ! empty( $args['organizers'] ) ) {
+		$query_args['organizer_ids'] = $args['organizers'];
 	}
 
 	// Maybe restrict to featured events.

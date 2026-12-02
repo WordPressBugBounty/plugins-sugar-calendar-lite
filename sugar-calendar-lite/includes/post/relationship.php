@@ -144,10 +144,19 @@ function sugar_calendar_get_requested_terms( $query = false ) {
  * taxonomy and term they are queried by.
  *
  * @since 2.0.0
+ * @since 3.19.0 Key the cache on term ID arrays too.
  *
  * @param object|Query $query
  */
 function sugar_calendar_pre_get_events_by_taxonomy( $query ) {
+
+	// The term lookup below skips arrays (`sanitize_key()` returns ''), so blocks
+	// filtering by term IDs shared one cached result per date range.
+	foreach ( sugar_calendar_get_object_taxonomies( '', 'names' ) as $tax ) {
+		if ( ! empty( $query->query_vars[ $tax ] ) && is_array( $query->query_vars[ $tax ] ) ) {
+			$query->set_query_var( $tax, $query->query_vars[ $tax ] );
+		}
+	}
 
 	// Get the requested term
 	$terms = sugar_calendar_get_requested_terms( $query );

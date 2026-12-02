@@ -77,31 +77,14 @@ class Loader {
 			return $args;
 		}
 
-		$event_display = '';
-		$event_order   = '';
+		$params = ArchiveParams::get();
 
-		// Let's handle non-AJAX (Visitor conversion Disabled)
-		if ( get_query_var( 'is_sce_archive_page' ) ) {
-			$event_display = empty( $_GET['event-display'] ) ? '' : strtolower( sanitize_title( wp_unslash( $_GET['event-display'] ) ) );
-			$event_order   = empty( $_GET['event-order'] ) ? '' : strtolower( sanitize_title( wp_unslash( $_GET['event-order'] ) ) );
-		} elseif ( wp_doing_ajax() && ! empty( $_SERVER['HTTP_REFERER'] ) ) {
-			$query_string   = wp_parse_url( $_SERVER['HTTP_REFERER'], PHP_URL_QUERY );
-			$referer_params = [];
-
-			if ( $query_string ) {
-				parse_str( $query_string, $referer_params );
-			}
-
-			$event_display = empty( $referer_params['event-display'] ) ? '' : strtolower( sanitize_title( wp_unslash( $referer_params['event-display'] ) ) );
-			$event_order   = empty( $referer_params['event-order'] ) ? '' : strtolower( sanitize_title( wp_unslash( $referer_params['event-order'] ) ) );
-		}
-
-		if ( $event_display === 'past' ) {
+		if ( $params['display'] === 'past' ) {
 			$args['show_past_only'] = true;
 		}
 
-		if ( ! empty( $event_order ) ) {
-			$args['event_order'] = $event_order;
+		if ( ! empty( $params['order'] ) ) {
+			$args['event_order'] = $params['order'];
 		}
 
 		return $args;

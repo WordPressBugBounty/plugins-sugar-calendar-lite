@@ -361,7 +361,10 @@
 			// Capture phase, so we preempt Gutenberg's own React click handler.
 			document.addEventListener( 'click', ( e ) => {
 
-				const button = e.target.closest( '.editor-preview-dropdown__button-external' );
+				const postId = wp.data?.select( 'core/editor' )?.getCurrentPostId();
+
+				// WP 7.1 dropped the class from the menu item; every core preview control targets the post's preview window.
+				const button = e.target.closest( '.editor-preview-dropdown__button-external, a[target="wp-preview-' + postId + '"]' );
 
 				if ( ! button ) {
 					return;

@@ -29,7 +29,7 @@ class Smtp {
 	 *
 	 * @param Catalog|null $catalog Partner catalogue; a new one when omitted.
 	 */
-	public function __construct( Catalog $catalog = null ) {
+	public function __construct( ?Catalog $catalog = null ) {
 
 		$this->catalog = $catalog ?? new Catalog();
 	}

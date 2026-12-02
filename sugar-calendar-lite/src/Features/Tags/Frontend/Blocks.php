@@ -1,6 +1,8 @@
 <?php
 namespace Sugar_Calendar\Features\Tags\Frontend;
 
+use Sugar_Calendar\Block\Calendar\CalendarView\Block;
+use Sugar_Calendar\Block\Common\FilterIds;
 use Sugar_Calendar\Features\Tags\Common\Helpers;
 
 /**
@@ -25,7 +27,7 @@ class Blocks {
 	 *
 	 * @since 3.7.0
 	 *
-	 * @param Sugar_Calendar\Block\Calendar\CalendarView\Block $context The block context.
+	 * @param Block $context The block context.
 	 *
 	 * @return void
 	 */
@@ -96,7 +98,7 @@ class Blocks {
 	 *
 	 * @since 3.7.0
 	 *
-	 * @param Sugar_Calendar\Block\Calendar\CalendarView\Block $context The block context.
+	 * @param Block $context The block context.
 	 *
 	 * @return WP_Term[]
 	 */
@@ -129,14 +131,14 @@ class Blocks {
 		}
 
 		// Display all tags if no tags are selected from block settings.
-		if ( empty( $context->get_tags() ) ) {
+		if ( empty( FilterIds::tags( $context->get_attributes() ) ) ) {
 			return $tags;
 		}
 
 		$selected_tags = array_filter(
 			$tags,
 			function ( $tag ) use ( $context ) {
-				return in_array( $tag->term_id, $context->get_tags(), true );
+				return in_array( $tag->term_id, FilterIds::tags( $context->get_attributes() ), true );
 			}
 		);
 

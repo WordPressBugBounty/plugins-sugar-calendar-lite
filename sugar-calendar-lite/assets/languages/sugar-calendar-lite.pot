@@ -1,23 +1,24 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Sugar Calendar (Lite) 3.18.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sugar-calendar-lite\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-19T11:16:45+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-01T17:03:32+00:00\n"
+"Project-Id-Version: Sugar Calendar (Lite) 3.19.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sugar-calendar-lite\n"
 "X-Domain: sugar-calendar-lite\n"
+"X-Generator: WP-CLI 3.0.0\n"
 
 #. Plugin Name of the plugin
 #. Author of the plugin
-#: sugar-calendar.php
-#: src/Admin/Area.php:358
+#: sugar-calendar.php:3
+#: sugar-calendar.php:6
+#: src/Admin/Area.php:360
 #: src/Admin/Tools/DashboardWidget.php:120
-#: src/Block/Calendar/Loader.php:502
+#: src/Block/Calendar/Loader.php:523
 #: src/Integrations/Elementor/Elementor.php:211
 #: src/SetupWizard/SetupWizardLandingPage.php:72
 #: src/SetupWizard/SetupWizardLandingPage.php:83
@@ -26,12 +27,13 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: sugar-calendar.php
+#: sugar-calendar.php:4
+#: sugar-calendar.php:7
 msgid "https://sugarcalendar.com"
 msgstr ""
 
 #. Description of the plugin
-#: sugar-calendar.php
+#: sugar-calendar.php:5
 msgid "A calendar with a sweet disposition."
 msgstr ""
 
@@ -54,17 +56,17 @@ msgstr ""
 #: includes/admin/general.php:233
 #: includes/admin/help.php:34
 #: includes/admin/nav.php:25
-#: src/Admin/Area.php:359
+#: src/Admin/Area.php:361
 #: src/Admin/Dashboard/StatCards.php:64
 #: src/Admin/Events/Tables/Base.php:450
 #: src/Admin/Events/Tables/Base.php:3778
-#: src/Admin/Pages/Calendars.php:466
+#: src/Admin/Pages/Calendars.php:474
 #: src/Admin/Pages/Events.php:53
 #: src/Admin/Pages/Events.php:157
 #: src/Admin/Pages/Events.php:191
 #: src/Admin/Pages/ToolsAiTab.php:328
 #: src/Admin/Pages/ToolsExportTab.php:261
-#: src/Features/Tags/Admin/Pages/Tags.php:281
+#: src/Features/Tags/Admin/Pages/Tags.php:285
 #: src/Integrations/Elementor/Elementor.php:262
 msgid "Events"
 msgstr ""
@@ -251,7 +253,7 @@ msgstr ""
 #: includes/admin/help.php:574
 #: includes/post/functions.php:132
 #: src/Admin/Dashboard/Widgets/UpcomingEvents.php:265
-#: src/Admin/Events/Metaboxes/Event.php:713
+#: src/Admin/Events/Metaboxes/Event.php:714
 #: src/Admin/Events/Tables/Base.php:3217
 #: src/Admin/Events/Tables/Basic.php:963
 #: src/Admin/Events/Tables/Day.php:287
@@ -259,7 +261,7 @@ msgstr ""
 #: src/Admin/Tools/DashboardWidget.php:253
 #: src/Block/Calendar/templates/week/multi-and-all-day-events-rows.php:43
 #: src/Block/Common/templates/popovers.php:147
-#: src/Helpers.php:639
+#: src/Helpers.php:654
 #: src/Integrations/Ai/Funnels.php:253
 msgid "All Day"
 msgstr ""
@@ -537,7 +539,7 @@ msgstr ""
 #: includes/admin/help.php:387
 #: includes/admin/screen-options.php:226
 #: includes/classes/terms/class-term-timezones.php:82
-#: src/Admin/Events/Metaboxes/Event.php:898
+#: src/Admin/Events/Metaboxes/Event.php:900
 #: src/Admin/Pages/SettingsGeneralTab.php:273
 msgid "Time Zone"
 msgstr ""
@@ -875,7 +877,7 @@ msgstr ""
 #: includes/admin/screen-options.php:248
 #: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:193
 #: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:603
-#: src/Features/Tags/Admin/Pages/Events.php:316
+#: src/Features/Tags/Admin/Pages/Events.php:284
 msgid "Update"
 msgstr ""
 
@@ -884,7 +886,7 @@ msgid "Reset to Defaults"
 msgstr ""
 
 #: includes/admin/settings.php:100
-#: src/Admin/Events/Metaboxes/Event.php:145
+#: src/Admin/Events/Metaboxes/Event.php:146
 #: src/Admin/Pages/SettingsGeneralTab.php:40
 msgid "General"
 msgstr ""
@@ -912,7 +914,7 @@ msgstr ""
 msgid "Sugar Calendar needs to perform an upgrade. Click <a href=\"%s\">here</a> to start."
 msgstr ""
 
-#: includes/classes/database/events/Row.php:671
+#: includes/classes/database/events/Row.php:672
 #: includes/common/Features/EventTicketing/includes/common/functions.php:2171
 #: includes/common/Features/EventTicketing/includes/common/functions.php:2201
 #: includes/themes/legacy/event-display.php:165
@@ -950,11 +952,11 @@ msgstr ""
 msgid "Classic Editor"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/Feature.php:468
+#: includes/common/Features/EventTicketing/Feature.php:469
 msgid "Ticket Receipt"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/Feature.php:486
+#: includes/common/Features/EventTicketing/Feature.php:487
 msgid "Ticket Details"
 msgstr ""
 
@@ -1004,13 +1006,13 @@ msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/admin/meta-box.php:76
 #: includes/common/Features/EventTicketing/includes/admin/meta-box.php:227
-#: src/Admin/Events/Metaboxes.php:551
+#: src/Admin/Events/Metaboxes.php:548
 msgid "ON"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/admin/meta-box.php:77
 #: includes/common/Features/EventTicketing/includes/admin/meta-box.php:228
-#: src/Admin/Events/Metaboxes.php:552
+#: src/Admin/Events/Metaboxes.php:549
 msgid "OFF"
 msgstr ""
 
@@ -1019,7 +1021,7 @@ msgid "Price"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/admin/meta-box.php:206
-#: src/Admin/Events/Metaboxes.php:667
+#: src/Admin/Events/Metaboxes.php:664
 msgid "Limit Capacity"
 msgstr ""
 
@@ -1117,11 +1119,11 @@ msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:290
 #: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:288
-#: src/Admin/Events/Metaboxes/Event.php:744
-#: src/Admin/Events/Metaboxes/Event.php:824
+#: src/Admin/Events/Metaboxes/Event.php:745
+#: src/Admin/Events/Metaboxes/Event.php:825
 #: src/Block/EventList/EventListView/EventView.php:179
 #: src/Block/EventList/EventListView/EventView.php:190
-#: src/Block/EventList/EventListView/EventView.php:245
+#: src/Block/EventList/EventListView/EventView.php:250
 msgid "at"
 msgstr ""
 
@@ -1474,7 +1476,7 @@ msgstr ""
 #: includes/common/Features/EventTicketing/includes/admin/settings.php:1196
 #: src/Admin/Pages/Integrations/GoogleCalendar.php:295
 #: src/Admin/Pages/Integrations/GoogleMaps.php:343
-#: src/Admin/Pages/SettingsGeneralTab.php:412
+#: src/Admin/Pages/SettingsGeneralTab.php:430
 #: src/Admin/Pages/SettingsMiscTab.php:229
 msgid "Settings saved."
 msgstr ""
@@ -1663,8 +1665,8 @@ msgstr ""
 #: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:149
 #: includes/common/Features/EventTicketing/src/Admin/Pages/OrdersTab.php:162
 #: includes/common/Features/EventTicketing/src/Admin/Pages/TicketsTab.php:164
-#: src/Admin/Tools/Export/ExportRequest.php:123
-#: src/Admin/Tools/Export/ExportRequest.php:131
+#: src/Admin/Tools/Export/ExportRequest.php:141
+#: src/Admin/Tools/Export/ExportRequest.php:149
 #: src/Admin/Tools/Importers/SugarCalendar.php:225
 #: src/Admin/Tools/Importers/SugarCalendar.php:236
 #: src/Admin/Tools/Importers/SugarCalendar.php:265
@@ -1835,12 +1837,12 @@ msgstr ""
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:624
 #: src/Admin/Dashboard/templates/widgets/activity-attendees.php:52
 #: src/Admin/Dashboard/templates/widgets/activity-orders-table.php:27
-#: src/Admin/Events/Metaboxes.php:485
+#: src/Admin/Events/Metaboxes.php:482
 msgid "Date"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/classes/utilities/csv-export.php:223
-#: src/Admin/Tools/Export/ExportRequest.php:130
+#: src/Admin/Tools/Export/ExportRequest.php:148
 msgid "You do not have permission to export data."
 msgstr ""
 
@@ -2134,7 +2136,7 @@ msgid "Body"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/common/settings.php:56
-#: src/Admin/Events/Metaboxes.php:581
+#: src/Admin/Events/Metaboxes.php:578
 #: src/Admin/Pages/Settings/Emails/EmailStylingSection.php:137
 #: src/Integrations/Elementor/Widgets/EventBuyTicketBox.php:183
 msgid "Text"
@@ -2336,7 +2338,7 @@ msgstr ""
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:664
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:977
 #: includes/common/Features/EventTicketing/includes/front-end/print.php:158
-#: src/Admin/Events/Metaboxes/Event.php:156
+#: src/Admin/Events/Metaboxes/Event.php:157
 #: src/Admin/Events/Tables/Base.php:3335
 msgid "Location"
 msgstr ""
@@ -2421,19 +2423,19 @@ msgid "Please use an email address of %1$d characters or fewer."
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/front-end/modal.php:25
-#: src/Helpers.php:570
+#: src/Helpers.php:585
 msgid "Date/Time:"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/front-end/modal.php:50
 #: includes/themes/legacy/event-display.php:152
-#: src/Helpers.php:573
+#: src/Helpers.php:588
 msgid "Date:"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/front-end/modal.php:55
 #: includes/themes/legacy/event-display.php:198
-#: src/Frontend/Loader.php:471
+#: src/Frontend/Loader.php:454
 msgid "Time:"
 msgstr ""
 
@@ -2446,7 +2448,7 @@ msgstr ""
 #: includes/common/Features/EventTicketing/includes/front-end/modal.php:171
 #: includes/common/Features/EventTicketing/includes/gateways/stripe.php:342
 #: includes/common/Features/EventTicketing/src/Renderer.php:442
-#: src/Admin/Pages/EventAbstract.php:601
+#: src/Admin/Pages/EventAbstract.php:605
 #: src/Admin/Tools/DashboardWidget.php:533
 msgid "Event Tickets"
 msgstr ""
@@ -2515,7 +2517,7 @@ msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/front-end/modal.php:367
 #: includes/common/Features/EventTicketing/includes/front-end/modal.php:378
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:46
+#: src/Features/Tags/Admin/TagsBox.php:242
 msgid "Loading..."
 msgstr ""
 
@@ -2526,13 +2528,15 @@ msgstr ""
 #: src/Admin/Pages/Integrations/Zoom.php:106
 #: src/Admin/Pages/SettingsMiscTab.php:68
 #: src/Admin/Pages/SetupChecklist.php:230
-#: src/Admin/Tools/Importers.php:164
+#: src/Admin/Pages/Terms/TermMessages.php:190
+#: src/Admin/Tools/Importers.php:165
 #: src/Admin/Tools/ScheduledImportsEducation.php:266
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:127
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:153
-#: src/Features/Tags/Admin/Pages/Events.php:313
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:97
+#: src/Features/Tags/Admin/Pages/Events.php:281
+#: src/Features/Tags/Admin/TagsBox.php:317
 #: src/Integrations/Ai/Admin/ChatShell.php:439
-#: assets/js/admin-event-metabox.js:515
+#: assets/js/admin-event-metabox.js:520
+#: assets/js/admin-event-metabox.js:1260
 msgid "Cancel"
 msgstr ""
 
@@ -2551,7 +2555,7 @@ msgid "That event could not be found."
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/front-end/print.php:174
-#: src/Admin/Events/Metaboxes.php:563
+#: src/Admin/Events/Metaboxes.php:560
 msgid "URL"
 msgstr ""
 
@@ -2690,7 +2694,7 @@ msgid "Bulk actions"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/src/Admin/ListTableAbstract.php:191
-#: src/Features/Tags/Admin/Pages/Events.php:77
+#: src/Features/Tags/Admin/TagsFilter.php:92
 msgid "Filter"
 msgstr ""
 
@@ -2699,7 +2703,7 @@ msgstr ""
 #: src/Admin/Events/Tables/Base.php:3785
 #: src/Admin/Events/Tables/Base.php:3787
 #: src/Features/Tags/Common/Helpers.php:71
-#: src/Helpers/UI.php:1469
+#: src/Helpers/UI.php:1471
 #: src/Integrations/Ai/Admin/ChatShell.php:415
 #: assets/jsx/src/components/form/WysiwygEditor/SmartTagsDropdown/index.jsx:88
 msgid "Search"
@@ -2715,6 +2719,7 @@ msgid "Create coupon codes for gift vouchers, schools, members and early birds. 
 msgstr ""
 
 #: includes/common/Features/EventTicketing/src/Admin/Pages/CouponsEducationTab.php:144
+#: src/Admin/Pages/Organizers.php:74
 msgid "Unlock These Awesome Features!"
 msgstr ""
 
@@ -2767,8 +2772,8 @@ msgid "Number of items per page:"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/src/Admin/Pages/ListTabAbstract.php:296
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:47
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:115
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:85
+#: src/Features/Tags/Admin/TagsBox.php:243
 msgid "No results found"
 msgstr ""
 
@@ -2776,7 +2781,7 @@ msgstr ""
 #. translators: %d: number of selected items not shown.
 #: includes/common/Features/EventTicketing/src/Admin/Pages/ListTabAbstract.php:298
 #: assets/jsx/src/components/form/FormSelect/OverflowValueContainer.jsx:80
-#, php-format,js-format
+#, js-format,php-format
 msgid "+%d more"
 msgid_plural "+%d more"
 msgstr[0] ""
@@ -2784,7 +2789,7 @@ msgstr[1] ""
 
 #: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:89
 #: src/Admin/Pages/CalendarEdit.php:108
-#: src/Features/Tags/Admin/Pages/TagEdit.php:76
+#: src/Admin/Pages/Terms/TermEditAbstract.php:40
 msgid "You attempted to edit an item that does not exist. Perhaps it was deleted?"
 msgstr ""
 
@@ -2828,6 +2833,7 @@ msgstr ""
 
 #: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:596
 #: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:711
+#: src/Admin/Pages/Terms/TermMessages.php:189
 #: src/Admin/Tools/ScheduledImportsEducation.php:347
 msgid "Delete"
 msgstr ""
@@ -3109,7 +3115,7 @@ msgid "Looks Like:"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/src/Helpers/UI.php:537
-#: src/Admin/Events/Metaboxes.php:483
+#: src/Admin/Events/Metaboxes.php:480
 #: src/Features/RegistrationForm/Admin/EditorStrings.php:28
 #: src/Helpers/UI.php:925
 #: assets/jsx/src/components/form/FormToggle/index.jsx:31
@@ -3189,7 +3195,7 @@ msgstr ""
 #. translators: %1$s - negative discount amount, %2$s - coupon code.
 #. translators: %1$s: ticket name, %2$s: kind of ticket, such as WooCommerce ticket.
 #: includes/common/Features/EventTicketing/src/Orders/OrderDiscount.php:183
-#: src/Admin/Tools/Migrate/Sources/Tec/TecReader.php:326
+#: src/Admin/Tools/Migrate/Sources/Tec/TecReader.php:344
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr ""
@@ -3246,13 +3252,13 @@ msgstr ""
 #: src/Admin/Dashboard/Ajax.php:154
 #: src/Admin/Dashboard/Ajax.php:188
 #: src/Admin/Pages/ToolsImportTab.php:77
-#: src/Admin/Tools/Export/ExportRequest.php:122
+#: src/Admin/Tools/Export/ExportRequest.php:140
 #: src/Admin/Tools/Importers.php:86
-#: src/Admin/Tools/Importers.php:205
-#: src/Block/Calendar/Loader.php:271
-#: src/Block/Calendar/Loader.php:281
-#: src/Block/Calendar/Loader.php:431
-#: src/Block/EventList/Loader.php:204
+#: src/Admin/Tools/Importers.php:206
+#: src/Block/Calendar/Loader.php:291
+#: src/Block/Calendar/Loader.php:301
+#: src/Block/Calendar/Loader.php:452
+#: src/Block/EventList/Loader.php:208
 msgid "Invalid request."
 msgstr ""
 
@@ -3261,7 +3267,7 @@ msgid "Invalid coordinates."
 msgstr ""
 
 #: includes/common/Features/GoogleMaps/Feature.php:149
-#: src/Admin/Pages/EventAbstract.php:586
+#: src/Admin/Pages/EventAbstract.php:590
 #: src/Emails/AdminOrderTagResolver.php:141
 msgid "Event Location"
 msgstr ""
@@ -3384,9 +3390,9 @@ msgid "g:i a"
 msgstr ""
 
 #: includes/post/taxonomies.php:42
-#: src/Admin/Pages/Calendars.php:42
-#: src/Admin/Pages/Calendars.php:171
-#: src/Admin/Pages/Calendars.php:224
+#: src/Admin/Pages/Calendars.php:43
+#: src/Admin/Pages/Calendars.php:172
+#: src/Admin/Pages/Calendars.php:225
 #: src/Admin/Pages/ToolsAiTab.php:339
 #: src/Admin/Pages/ToolsExportTab.php:263
 #: src/Block/Common/templates/popovers.php:55
@@ -3397,7 +3403,7 @@ msgid "Calendars"
 msgstr ""
 
 #: includes/post/taxonomies.php:44
-msgid "Search Calendar..."
+msgid "Search Calendars..."
 msgstr ""
 
 #: includes/post/taxonomies.php:46
@@ -3411,7 +3417,7 @@ msgid "All Calendars"
 msgstr ""
 
 #: includes/post/taxonomies.php:48
-#: src/Admin/Pages/CalendarAbstract.php:309
+#: src/Admin/Pages/CalendarAbstract.php:314
 msgid "Parent Calendar"
 msgstr ""
 
@@ -3434,8 +3440,8 @@ msgid "Update Calendar"
 msgstr ""
 
 #: includes/post/taxonomies.php:53
-#: src/Admin/Pages/CalendarNew.php:79
-#: src/Admin/Pages/CalendarNew.php:181
+#: src/Admin/Pages/CalendarNew.php:81
+#: src/Admin/Pages/CalendarNew.php:191
 msgid "Add New Calendar"
 msgstr ""
 
@@ -3523,7 +3529,7 @@ msgid "New Event"
 msgstr ""
 
 #: includes/post/types.php:71
-#: src/Block/Calendar/Loader.php:343
+#: src/Block/Calendar/Loader.php:364
 msgid "View Event"
 msgstr ""
 
@@ -3639,7 +3645,7 @@ msgid "Previous"
 msgstr ""
 
 #: includes/themes/legacy/calendar.php:349
-#: src/Admin/Pages/EventAbstract.php:129
+#: src/Admin/Pages/EventAbstract.php:130
 #: src/Block/EventList/templates/base.php:48
 msgid "Next"
 msgstr ""
@@ -3650,7 +3656,7 @@ msgid "to"
 msgstr ""
 
 #: includes/themes/legacy/event-display.php:279
-#: src/Frontend/Loader.php:507
+#: src/Frontend/Loader.php:490
 msgid "Location:"
 msgstr ""
 
@@ -3658,32 +3664,32 @@ msgstr ""
 msgid "Read More"
 msgstr ""
 
-#: includes/themes/legacy/functions.php:1759
+#: includes/themes/legacy/functions.php:1766
 #, php-format
 msgid "Starts %s then every %s until %s"
 msgstr ""
 
-#: includes/themes/legacy/functions.php:1773
+#: includes/themes/legacy/functions.php:1780
 #, php-format
 msgid "Starts %s then every month on the %s until %s"
 msgstr ""
 
-#: includes/themes/legacy/functions.php:1787
+#: includes/themes/legacy/functions.php:1794
 #, php-format
 msgid "Starts %s then every year on the %s of %s until %s"
 msgstr ""
 
-#: includes/themes/legacy/functions.php:1807
+#: includes/themes/legacy/functions.php:1814
 #, php-format
 msgid "Starts %s then every %s"
 msgstr ""
 
-#: includes/themes/legacy/functions.php:1820
+#: includes/themes/legacy/functions.php:1827
 #, php-format
 msgid "Starts %s then every month on the %s"
 msgstr ""
 
-#: includes/themes/legacy/functions.php:1833
+#: includes/themes/legacy/functions.php:1840
 #, php-format
 msgid "Starts %s then every year on the %s of %s"
 msgstr ""
@@ -3719,7 +3725,7 @@ msgstr ""
 
 #: includes/themes/legacy/widgets.php:170
 #: includes/themes/legacy/widgets.php:413
-#: src/Frontend/Loader.php:543
+#: src/Frontend/Loader.php:526
 msgid "Calendar:"
 msgstr ""
 
@@ -3926,58 +3932,59 @@ msgstr ""
 msgid "an older version of %1$s than %2$s"
 msgstr ""
 
-#: src/Admin/Area.php:122
+#: src/Admin/Area.php:124
 msgid "Invalid request!"
 msgstr ""
 
-#: src/Admin/Area.php:126
+#: src/Admin/Area.php:128
 msgid "Status is required"
 msgstr ""
 
-#: src/Admin/Area.php:132
+#: src/Admin/Area.php:134
 msgid "Status invalid!"
 msgstr ""
 
-#: src/Admin/Area.php:476
+#: src/Admin/Area.php:488
 #: src/Admin/Pages/SMTP.php:91
 #: src/Admin/Pages/SMTP.php:720
 msgid "SMTP"
 msgstr ""
 
-#: src/Admin/Area.php:477
+#: src/Admin/Area.php:489
 msgid "Email issues?"
 msgstr ""
 
-#: src/Admin/Area.php:530
-#: src/Admin/Area.php:531
+#: src/Admin/Area.php:542
+#: src/Admin/Area.php:543
 #: src/Admin/Dashboard/ActivityCards.php:153
 #: src/Admin/Dashboard/Widgets/License.php:156
 #: src/Admin/Dashboard/Widgets/ProUpsell.php:157
-#: src/Admin/Pages/EventAbstract.php:662
+#: src/Admin/Pages/EventAbstract.php:666
 #: src/Admin/Pages/Settings/EmailsConfigTab.php:105
+#: src/Admin/Pages/Settings/ProfilesSettingsEducation.php:50
 #: src/Admin/Pages/SettingsLicenseUsageTab.php:269
 #: src/Admin/Pages/ToolsAiTab.php:414
 #: src/Admin/Pages/ToolsAiTab.php:427
 #: src/Admin/SetupChecklist/PromotionsRenderer.php:62
 #: src/Admin/Tools/ScheduledImportsEducation.php:566
-#: src/Helpers.php:2086
+#: src/Helpers.php:2089
 #: src/Integrations/Ai/Credits/AiUsageService.php:226
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: src/Admin/Area.php:1087
+#: src/Admin/Area.php:1104
 msgid "Sorry, you are not allowed to change these settings."
 msgstr ""
 
-#: src/Admin/Area.php:1131
+#: src/Admin/Area.php:1148
 msgid "Security check failed. Please try again."
 msgstr ""
 
-#: src/Admin/Area.php:1148
+#: src/Admin/Area.php:1165
 msgid "Missing required data. Please try again."
 msgstr ""
 
-#: src/Admin/Area.php:1180
+#: src/Admin/Area.php:1197
 msgid "RSVP add-on installed and activated successfully."
 msgstr ""
 
@@ -4140,7 +4147,7 @@ msgstr ""
 
 #: src/Admin/Dashboard/Assets.php:101
 #: src/Admin/Pages/ToolsAiTab.php:174
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:116
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:86
 msgid "Something went wrong. Please try again."
 msgstr ""
 
@@ -4167,13 +4174,11 @@ msgstr ""
 msgid "Revenue"
 msgstr ""
 
-#. translators: %s - percent change: a whole number, or one decimal under 1.
 #: src/Admin/Dashboard/templates/delta.php:22
 #, php-format
 msgid "Down %s%% on the previous period"
 msgstr ""
 
-#. translators: %s - percent change: a whole number, or one decimal under 1.
 #: src/Admin/Dashboard/templates/delta.php:24
 #, php-format
 msgid "Up %s%% on the previous period"
@@ -4339,8 +4344,8 @@ msgid "Advanced Event Ticketing"
 msgstr ""
 
 #: src/Admin/Dashboard/Widgets/Integrations.php:208
-#: src/Admin/Events/Metaboxes.php:433
-#: src/Admin/Events/Metaboxes.php:663
+#: src/Admin/Events/Metaboxes.php:430
+#: src/Admin/Events/Metaboxes.php:660
 #: src/Admin/Pages/Rsvp.php:157
 #: src/Admin/Pages/SettingsRsvpTab.php:39
 #: src/Admin/Pages/SettingsRsvpTab.php:138
@@ -4378,7 +4383,7 @@ msgid "Manage"
 msgstr ""
 
 #: src/Admin/Dashboard/Widgets/Integrations.php:403
-#: assets/js/admin-event-metabox.js:388
+#: assets/js/admin-event-metabox.js:393
 msgid "Connect"
 msgstr ""
 
@@ -4417,100 +4422,98 @@ msgid "%1$s · %2$s"
 msgstr ""
 
 #. translators: %1$s - SugarCalendar.com Upgrade page URL, %2$s - discount percentage.
-#: src/Admin/Education.php:176
+#: src/Admin/Education.php:175
 #, php-format
 msgid "<strong>You're using Sugar Calendar Lite</strong>. To unlock more features consider <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">upgrading to Pro</a> for %2$s off."
 msgstr ""
 
-#: src/Admin/Education.php:189
-#: src/Admin/Education.php:242
-#: src/Admin/Education.php:406
-#: src/Admin/Education.php:459
+#: src/Admin/Education.php:188
+#: src/Admin/Education.php:241
+#: src/Admin/Education.php:405
+#: src/Admin/Education.php:458
 msgid "Dismiss this message."
 msgstr ""
 
-#: src/Admin/Education.php:223
+#: src/Admin/Education.php:222
 #: src/Admin/Pages/Welcome.php:137
 #: src/Admin/Pages/Welcome.php:140
 #: src/SetupChecklist/Config.php:366
 msgid "Recurring Events"
 msgstr ""
 
-#: src/Admin/Education.php:228
+#: src/Admin/Education.php:227
 msgid "RSVP List"
 msgstr ""
 
-#: src/Admin/Education.php:233
+#: src/Admin/Education.php:232
 msgid "Speaker Page"
 msgstr ""
 
-#: src/Admin/Education.php:246
+#: src/Admin/Education.php:245
 msgid "Let Your Calendar Do the Heavy Lifting — Unlock Pro Features"
 msgstr ""
 
-#: src/Admin/Education.php:249
+#: src/Admin/Education.php:248
 msgid "Step up from basic scheduling to a full event system, all inside WordPress."
 msgstr ""
 
-#: src/Admin/Education.php:255
+#: src/Admin/Education.php:254
 msgid "Key Features You'll Unlock:"
 msgstr ""
 
-#: src/Admin/Education.php:260
+#: src/Admin/Education.php:259
 msgid "Save Time With Automated Scheduling"
 msgstr ""
 
-#: src/Admin/Education.php:261
+#: src/Admin/Education.php:260
 msgid "Recurring events with flexible patterns — daily, weekly, monthly, or fully custom"
 msgstr ""
 
-#: src/Admin/Education.php:264
+#: src/Admin/Education.php:263
 msgid "Showcase the People and Places Behind Your Events"
 msgstr ""
 
-#: src/Admin/Education.php:265
+#: src/Admin/Education.php:264
 msgid "Add speaker bios and venue details with maps, photos, and social links."
 msgstr ""
 
-#: src/Admin/Education.php:268
+#: src/Admin/Education.php:267
 msgid "Stay Organized With Attendee Tracking"
 msgstr ""
 
-#: src/Admin/Education.php:269
+#: src/Admin/Education.php:268
 msgid "RSVP tools and attendee reports keep signups clear and capacity under control"
 msgstr ""
 
-#: src/Admin/Education.php:272
+#: src/Admin/Education.php:271
 msgid "Make Events Easy to Remember"
 msgstr ""
 
-#: src/Admin/Education.php:273
+#: src/Admin/Education.php:272
 msgid "One-click add-to-calendar support for Google, Outlook, Apple, and more"
 msgstr ""
 
-#: src/Admin/Education.php:276
+#: src/Admin/Education.php:275
 msgid "And much more..."
 msgstr ""
 
-#: src/Admin/Education.php:317
-#: src/Admin/Events/Metaboxes.php:508
-#: src/Admin/Events/Metaboxes.php:597
-#: src/Admin/Events/Metaboxes.php:726
-#: src/Admin/Events/Metaboxes.php:795
+#: src/Admin/Education.php:316
+#: src/Admin/Events/Metaboxes.php:505
+#: src/Admin/Events/Metaboxes.php:594
+#: src/Admin/Events/Metaboxes.php:723
+#: src/Admin/Events/Metaboxes/EducationSectionAbstract.php:157
 #: src/Admin/FlyoutMenu.php:113
 #: src/Admin/Pages/EducationContent.php:140
+#: src/Admin/Pages/EducationPageAbstract.php:221
 #: src/Admin/Pages/Rsvp.php:229
 #: src/Admin/Pages/Rsvp.php:340
+#: src/Admin/Pages/Settings/ProfilesSettingsEducation.php:117
 #: src/Admin/Pages/SettingsFeedsTab.php:155
 #: src/Admin/Pages/SettingsFeedsTab.php:203
 #: src/Admin/Pages/SettingsRsvpTab.php:166
 #: src/Admin/Pages/SettingsRsvpTab.php:297
 #: src/Admin/Pages/SettingsZapierTab.php:85
 #: src/Admin/Pages/SettingsZapierTab.php:145
-#: src/Admin/Pages/Speakers.php:139
-#: src/Admin/Pages/Speakers.php:185
-#: src/Admin/Pages/Venues.php:139
-#: src/Admin/Pages/Venues.php:185
 #: src/Admin/Tools/Importers/SugarCalendarIcs.php:119
 #: src/Admin/Tools/ScheduledImportsEducation.php:168
 #: src/Features/RegistrationForm/Admin/LiteEducationSection.php:159
@@ -4518,31 +4521,31 @@ msgid "Upgrade to Sugar Calendar Pro"
 msgstr ""
 
 #. translators: %1$s - Discount off in percentage (eg. 50% OFF).
-#: src/Admin/Education.php:336
+#: src/Admin/Education.php:335
 #, php-format
 msgid "%1$s for Sugar Calendar users, applied at checkout."
 msgstr ""
 
-#: src/Admin/Education.php:411
+#: src/Admin/Education.php:410
 msgid "Easily Add New Events to Your Calendar"
 msgstr ""
 
-#: src/Admin/Education.php:412
+#: src/Admin/Education.php:411
 msgid "Simply click the “Add New Event” button up top or on the desired date on the calendar to create a new event. Make your event recurring, add ticket sales, and more!"
 msgstr ""
 
 #. translators: %s - SugarCalendar.com documentation page URL.
-#: src/Admin/Education.php:417
-#: src/Admin/Education.php:470
+#: src/Admin/Education.php:416
+#: src/Admin/Education.php:469
 #, php-format
 msgid "Need more help? <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Read our Documentation</a>"
 msgstr ""
 
-#: src/Admin/Education.php:464
+#: src/Admin/Education.php:463
 msgid "Event Management Made Easy"
 msgstr ""
 
-#: src/Admin/Education.php:465
+#: src/Admin/Education.php:464
 msgid "If you have multiple event types, you may want more than one calendar so you can easily categorize your events. Otherwise, you should be fine using the default calendar which we’ve set up for you."
 msgstr ""
 
@@ -4669,153 +4672,128 @@ msgstr ""
 msgid "Event name is required."
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:400
+#: src/Admin/Events/Metaboxes.php:402
 msgid "Recurrence"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:411
+#: src/Admin/Events/Metaboxes.php:413
 msgid "Link"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:422
-#: src/Admin/Events/Metaboxes.php:754
-#: src/Admin/Pages/Speakers.php:71
-#: src/Admin/Pages/ToolsAiTab.php:420
-#: src/Admin/Pages/ToolsExportTab.php:268
-#: src/SetupChecklist/Config.php:402
-msgid "Speakers"
-msgstr ""
-
-#: src/Admin/Events/Metaboxes.php:455
+#: src/Admin/Events/Metaboxes.php:452
 msgid "Repeat"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:458
-#: src/Admin/Events/Metaboxes.php:476
+#: src/Admin/Events/Metaboxes.php:455
+#: src/Admin/Events/Metaboxes.php:473
 msgid "Never"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:464
+#: src/Admin/Events/Metaboxes.php:461
 msgid "Every"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:471
+#: src/Admin/Events/Metaboxes.php:468
 #: src/Integrations/Ai/Admin/ChatShell.php:490
 msgid "Ends"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:491
+#: src/Admin/Events/Metaboxes.php:488
 #: src/Integrations/Ai/Admin/ChatShell.php:407
 msgid "After"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:495
+#: src/Admin/Events/Metaboxes.php:492
 msgid "time"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:509
+#: src/Admin/Events/Metaboxes.php:506
 msgid "to unlock daily, weekly, monthly, and custom schedule Recurring Events!"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:538
+#: src/Admin/Events/Metaboxes.php:535
 msgid "Add a custom URL which will be displayed in the event details or redirect visitors to a different page."
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:542
+#: src/Admin/Events/Metaboxes.php:539
 msgid "Redirect"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:554
+#: src/Admin/Events/Metaboxes.php:551
 msgid "Automatically send visitors here. The Event page on your site will be inaccessible."
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:567
+#: src/Admin/Events/Metaboxes.php:564
 msgid "Paste the full URL starting with https://"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:573
+#: src/Admin/Events/Metaboxes.php:570
 msgid "Target"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:576
+#: src/Admin/Events/Metaboxes.php:573
 msgid "Open link in a new tab"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:585
+#: src/Admin/Events/Metaboxes.php:582
 msgid "Use this text instead of showing the URL."
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:598
+#: src/Admin/Events/Metaboxes.php:595
 msgid "to set a custom URL and optionally link out to external platforms!"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:628
+#: src/Admin/Events/Metaboxes.php:625
 msgid "Venue"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:634
+#: src/Admin/Events/Metaboxes.php:631
 msgid "Event Venues"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:642
+#: src/Admin/Events/Metaboxes.php:639
 msgid "Select a venue"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:671
+#: src/Admin/Events/Metaboxes.php:668
 msgid "Phone Required"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:674
+#: src/Admin/Events/Metaboxes.php:671
 msgid "Show Attendee List"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:677
+#: src/Admin/Events/Metaboxes.php:674
 msgid "Allow \"Not Going\""
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:678
+#: src/Admin/Events/Metaboxes.php:675
 msgid "Enabling this will allow users to submit “Not Going” as a response"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:727
+#: src/Admin/Events/Metaboxes.php:724
 msgid "to access a complete guest list management!"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes.php:774
-msgid "Search an existing speaker or create a new one."
-msgstr ""
-
-#: src/Admin/Events/Metaboxes.php:778
-msgid "Event Speakers"
-msgstr ""
-
-#: src/Admin/Events/Metaboxes.php:778
-msgid "Add New Speaker"
-msgstr ""
-
-#: src/Admin/Events/Metaboxes.php:796
-msgid "to create reusable speaker & performer profiles with full details!"
-msgstr ""
-
-#: src/Admin/Events/Metaboxes/Event.php:67
+#: src/Admin/Events/Metaboxes/Event.php:68
 msgid "Sugar Calendar Event Settings"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes/Event.php:170
+#: src/Admin/Events/Metaboxes/Event.php:171
 msgid "Other"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes/Event.php:722
+#: src/Admin/Events/Metaboxes/Event.php:723
 #: src/Features/FeaturedEvents/Admin/Pages/Event.php:37
 msgid "YES"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes/Event.php:723
+#: src/Admin/Events/Metaboxes/Event.php:724
 #: src/Features/FeaturedEvents/Admin/Pages/Event.php:38
 msgid "NO"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes/Event.php:732
+#: src/Admin/Events/Metaboxes/Event.php:733
 #: src/Admin/Events/Tables/Base.php:3195
 #: src/Admin/Events/Tables/Base.php:3202
 #: src/Admin/Events/Tables/Base.php:3209
@@ -4827,17 +4805,17 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes/Event.php:779
-#: src/Admin/Events/Metaboxes/Event.php:859
+#: src/Admin/Events/Metaboxes/Event.php:780
+#: src/Admin/Events/Metaboxes/Event.php:860
 msgid "AM"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes/Event.php:780
-#: src/Admin/Events/Metaboxes/Event.php:860
+#: src/Admin/Events/Metaboxes/Event.php:781
+#: src/Admin/Events/Metaboxes/Event.php:861
 msgid "PM"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes/Event.php:812
+#: src/Admin/Events/Metaboxes/Event.php:813
 #: src/Admin/Events/Tables/Base.php:3197
 #: src/Admin/Events/Tables/Base.php:3204
 #: src/Admin/Events/Tables/Base.php:3211
@@ -4849,14 +4827,63 @@ msgstr ""
 msgid "End"
 msgstr ""
 
-#: src/Admin/Events/Metaboxes/Event.php:971
+#: src/Admin/Events/Metaboxes/Event.php:973
 #: src/Integrations/Ai/Admin/ChatShell.php:495
 msgid "Address"
 msgstr ""
 
+#: src/Admin/Events/Metaboxes/OrganizersEducationSection.php:24
+#: src/Admin/Pages/Organizers.php:36
+msgid "Organizers"
+msgstr ""
+
+#: src/Admin/Events/Metaboxes/OrganizersEducationSection.php:29
+msgid "Jordan Ellis"
+msgstr ""
+
+#: src/Admin/Events/Metaboxes/OrganizersEducationSection.php:30
+msgid "Search an existing organizer or create a new one."
+msgstr ""
+
+#: src/Admin/Events/Metaboxes/OrganizersEducationSection.php:31
+msgid "Add New Organizer"
+msgstr ""
+
+#: src/Admin/Events/Metaboxes/OrganizersEducationSection.php:32
+msgid "Event Organizers"
+msgstr ""
+
+#: src/Admin/Events/Metaboxes/OrganizersEducationSection.php:34
+msgid "to add organizers to your events and much more!"
+msgstr ""
+
+#: src/Admin/Events/Metaboxes/SpeakersEducationSection.php:24
+#: src/Admin/Pages/Speakers.php:35
+#: src/Admin/Pages/ToolsAiTab.php:420
+#: src/Admin/Pages/ToolsExportTab.php:268
+#: src/SetupChecklist/Config.php:402
+msgid "Speakers"
+msgstr ""
+
+#: src/Admin/Events/Metaboxes/SpeakersEducationSection.php:30
+msgid "Search an existing speaker or create a new one."
+msgstr ""
+
+#: src/Admin/Events/Metaboxes/SpeakersEducationSection.php:31
+msgid "Add New Speaker"
+msgstr ""
+
+#: src/Admin/Events/Metaboxes/SpeakersEducationSection.php:32
+msgid "Event Speakers"
+msgstr ""
+
+#: src/Admin/Events/Metaboxes/SpeakersEducationSection.php:34
+msgid "to create reusable speaker & performer profiles with full details!"
+msgstr ""
+
 #: src/Admin/Events/Tables/Base.php:536
 #: src/Admin/Tools/ShortcodeHelper.php:128
-#: src/Block/EventList/EventListView/Block.php:198
+#: src/Block/EventList/EventListView/Block.php:199
 #: src/Integrations/Elementor/ListWidget.php:235
 msgid "List"
 msgstr ""
@@ -4912,7 +4939,7 @@ msgid "events"
 msgstr ""
 
 #: src/Admin/Events/Tables/Base.php:3786
-msgid "Search Event..."
+msgid "Search Events..."
 msgstr ""
 
 #: src/Admin/Events/Tables/Base.php:3874
@@ -4920,15 +4947,15 @@ msgid "Maximum Events Per Day"
 msgstr ""
 
 #: src/Admin/Events/Tables/Base.php:3892
-#: src/Admin/Pages/Calendars.php:549
-#: src/Helpers/UI.php:1857
+#: src/Admin/Pages/Calendars.php:557
+#: src/Helpers/UI.php:1859
 #: src/Integrations/Elementor/Widgets/EventDetails.php:94
 msgid "Columns"
 msgstr ""
 
 #: src/Admin/Events/Tables/Base.php:3949
-#: src/Admin/Pages/Calendars.php:566
-#: src/Helpers/UI.php:1891
+#: src/Admin/Pages/Calendars.php:574
+#: src/Helpers/UI.php:1893
 msgid "Save Options"
 msgstr ""
 
@@ -4968,7 +4995,7 @@ msgstr ""
 #: src/Admin/Events/Tables/Month.php:304
 #: src/Admin/Events/Tables/Week.php:161
 #: src/Block/Calendar/CalendarView/Block.php:139
-#: src/Block/Calendar/Loader.php:119
+#: src/Block/Calendar/Loader.php:129
 msgid "Today"
 msgstr ""
 
@@ -5098,7 +5125,7 @@ msgstr ""
 #: src/Admin/Events/Tables/Day.php:165
 #: src/Admin/Events/Tables/Week.php:162
 #: src/Block/Calendar/CalendarView/Block.php:169
-#: src/Block/EventList/EventListView/Block.php:307
+#: src/Block/EventList/EventListView/Block.php:308
 #: src/Block/EventList/templates/base.php:43
 msgid "Next Week"
 msgstr ""
@@ -5110,7 +5137,7 @@ msgstr ""
 #: src/Admin/Events/Tables/Day.php:167
 #: src/Admin/Events/Tables/Week.php:164
 #: src/Block/Calendar/CalendarView/Block.php:195
-#: src/Block/EventList/EventListView/Block.php:319
+#: src/Block/EventList/EventListView/Block.php:320
 #: src/Block/EventList/templates/base.php:42
 msgid "Previous Week"
 msgstr ""
@@ -5187,82 +5214,82 @@ msgstr ""
 msgid "Access powerful marketing and payment integrations, advanced form fields, and more when you purchase our Plus, Pro, or Elite plans."
 msgstr ""
 
-#: src/Admin/Pages/CalendarAbstract.php:159
+#: src/Admin/Pages/CalendarAbstract.php:162
 msgid "Calendar added."
 msgstr ""
 
-#: src/Admin/Pages/CalendarAbstract.php:160
+#: src/Admin/Pages/CalendarAbstract.php:163
 msgid "Calendar deleted."
 msgstr ""
 
-#: src/Admin/Pages/CalendarAbstract.php:161
+#: src/Admin/Pages/CalendarAbstract.php:164
 msgid "Calendar updated."
 msgstr ""
 
-#: src/Admin/Pages/CalendarAbstract.php:162
+#: src/Admin/Pages/CalendarAbstract.php:165
 msgid "Calendar not added."
 msgstr ""
 
-#: src/Admin/Pages/CalendarAbstract.php:163
+#: src/Admin/Pages/CalendarAbstract.php:166
 msgid "Calendar not updated."
 msgstr ""
 
-#: src/Admin/Pages/CalendarAbstract.php:164
+#: src/Admin/Pages/CalendarAbstract.php:167
 msgid "Calendars deleted."
 msgstr ""
 
-#: src/Admin/Pages/CalendarAbstract.php:204
-#: src/Features/Tags/Admin/Pages/TagAbstract.php:207
+#: src/Admin/Pages/CalendarAbstract.php:208
+#: src/Admin/Pages/Terms/TermPageAbstract.php:138
 msgid "Options"
 msgstr ""
 
-#: src/Admin/Pages/CalendarAbstract.php:240
+#: src/Admin/Pages/CalendarAbstract.php:244
 msgid "Back to All Calendars"
 msgstr ""
 
-#: src/Admin/Pages/CalendarAbstract.php:290
-#: src/Features/Tags/Admin/Pages/TagAbstract.php:288
+#: src/Admin/Pages/CalendarAbstract.php:295
+#: src/Admin/Pages/Terms/TermForm.php:147
 msgid "Slug"
 msgstr ""
 
-#: src/Admin/Pages/CalendarAbstract.php:299
+#: src/Admin/Pages/CalendarAbstract.php:304
 msgid "The “slug” is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens."
 msgstr ""
 
-#: src/Admin/Pages/CalendarAbstract.php:323
+#: src/Admin/Pages/CalendarAbstract.php:328
 #: src/Admin/Pages/SettingsGeneralTab.php:167
 #: src/Integrations/Admin/OnlineMeetingSection.php:160
 msgid "None"
 msgstr ""
 
-#: src/Admin/Pages/CalendarAbstract.php:334
-#: src/Features/Tags/Admin/Pages/TagAbstract.php:307
+#: src/Admin/Pages/CalendarAbstract.php:339
+#: src/Admin/Pages/Terms/TermForm.php:156
 #: src/Integrations/Ai/Admin/ChatShell.php:487
 msgid "Description"
 msgstr ""
 
 #: src/Admin/Pages/CalendarEdit.php:144
-#: src/Admin/Pages/CalendarNew.php:145
+#: src/Admin/Pages/CalendarNew.php:155
 #: src/Admin/Tools/Importers/Importer.php:1082
 msgid "Name"
 msgstr ""
 
-#: src/Admin/Pages/Calendars.php:176
+#: src/Admin/Pages/Calendars.php:177
 #: src/Integrations/Ai/EntityTypes.php:64
 msgid "Add Calendar"
 msgstr ""
 
-#: src/Admin/Pages/Calendars.php:539
-#: src/Helpers/UI.php:1845
+#: src/Admin/Pages/Calendars.php:547
+#: src/Helpers/UI.php:1847
 msgid "Change columns to display"
 msgstr ""
 
-#: src/Admin/Pages/Calendars.php:561
+#: src/Admin/Pages/Calendars.php:569
 #: src/Admin/ScreenOptions.php:59
 msgid "Items per page"
 msgstr ""
 
-#: src/Admin/Pages/Calendars.php:562
+#: src/Admin/Pages/Calendars.php:570
 msgid "Number of items per page"
 msgstr ""
 
@@ -5271,152 +5298,153 @@ msgid "Dashboard"
 msgstr ""
 
 #: src/Admin/Pages/Event.php:95
-#: src/Admin/Pages/EventAbstract.php:274
+#: src/Admin/Pages/EventAbstract.php:275
 msgid "Name this event"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:292
+#: src/Admin/Pages/EventAbstract.php:293
 msgid "Event name is required"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:293
+#: src/Admin/Pages/EventAbstract.php:294
 msgid "Save a draft to enable preview."
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:370
+#: src/Admin/Pages/EventAbstract.php:374
 msgid "Join us for a night of soulful melodies and heartfelt performances at our Acoustic Open Mic Night! Whether you're a seasoned musician or just starting out, this is the perfect opportunity to showcase your talent in a warm and welcoming environment. Bring your guitar, ukulele, or just your voice, and share your favorite songs or original compositions with an appreciative audience."
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:371
+#: src/Admin/Pages/EventAbstract.php:375
 msgid "Enjoy a cozy atmosphere, delicious snacks, and the chance to connect with fellow music lovers."
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:372
+#: src/Admin/Pages/EventAbstract.php:376
 msgid "Don't miss out on this vibrant celebration of creativity and community!"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:377
+#: src/Admin/Pages/EventAbstract.php:381
 msgid "To sell tickets, enable ticketing here, but ensure your Stripe account is connected first."
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:387
+#: src/Admin/Pages/EventAbstract.php:391
 #: src/Admin/Tools/DashboardWidget.php:630
 #: src/SetupChecklist/Config.php:192
 msgid "Learn More"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:392
+#: src/Admin/Pages/EventAbstract.php:396
 msgid "Once all your event details are added, you can publish your event!"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:393
+#: src/Admin/Pages/EventAbstract.php:397
 msgid "Your event can be edited anytime from the events page."
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:435
+#: src/Admin/Pages/EventAbstract.php:439
 msgid "Are you sure you want to cancel our event creation guide?"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:439
+#: src/Admin/Pages/EventAbstract.php:443
 #: src/Integrations/Ai/AnswerSanitizer.php:341
 #: src/Integrations/Elementor/Widgets/EventTitle.php:130
 #: src/SetupWizard/SetupWizardLandingPage.php:139
 msgid "No"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:444
-#: src/Admin/Tools/Importers.php:163
+#: src/Admin/Pages/EventAbstract.php:448
+#: src/Admin/Tools/Importers.php:164
 #: src/Integrations/Ai/AnswerSanitizer.php:341
 #: src/Integrations/Elementor/Widgets/EventTitle.php:129
 #: src/SetupWizard/SetupWizardLandingPage.php:142
 msgid "Yes"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:450
+#: src/Admin/Pages/EventAbstract.php:454
 msgid "Take a few minutes to walkthrough the whole guided process"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:453
+#: src/Admin/Pages/EventAbstract.php:457
 msgid "Let's create your first event!"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:459
+#: src/Admin/Pages/EventAbstract.php:463
 msgid "Let's get started!"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:464
+#: src/Admin/Pages/EventAbstract.php:468
 msgid "Finish Setup"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:467
+#: src/Admin/Pages/EventAbstract.php:471
 msgid "Check Documentation"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:470
+#: src/Admin/Pages/EventAbstract.php:474
 msgid "After publishing, display events on your website using our native blocks for Elementor and WP Block Editor, or use shortcodes found in our documentation."
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:473
+#: src/Admin/Pages/EventAbstract.php:477
 msgid "Congratulations! You are ready to roll!"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:480
+#: src/Admin/Pages/EventAbstract.php:484
 msgid "Done & Publish"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:490
+#: src/Admin/Pages/EventAbstract.php:494
 msgid "Acoustic Open Mic"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:499
+#: src/Admin/Pages/EventAbstract.php:503
 msgid "Every event must have a name for it to be published. For example, we'll add a name to get you started."
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:504
+#: src/Admin/Pages/EventAbstract.php:508
 msgid "Event name"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:519
+#: src/Admin/Pages/EventAbstract.php:523
 msgid "Add your event description here, like a brief summary, agenda, requirements, and plans."
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:524
+#: src/Admin/Pages/EventAbstract.php:528
 msgid "Event description"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:541
+#: src/Admin/Pages/EventAbstract.php:545
 msgid "Define the start and end times, or whether this is an all day event, to move to the next step."
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:546
+#: src/Admin/Pages/EventAbstract.php:550
 msgid "Set event duration"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:561
+#: src/Admin/Pages/EventAbstract.php:565
 msgid "For repeating events, use the recurrence feature to easily set up & manage them."
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:566
+#: src/Admin/Pages/EventAbstract.php:570
 msgid "Event recurrence"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:581
+#: src/Admin/Pages/EventAbstract.php:585
 msgid "You can add a simple address for your event. If you are managing multiple event locations, upgrade to Pro for our awesome Venues feature."
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:614
+#: src/Admin/Pages/EventAbstract.php:618
 msgid "Set up which calendar you'd like this event to be connected to"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:619
+#: src/Admin/Pages/EventAbstract.php:623
 msgid "Set Calendars"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:632
+#: src/Admin/Pages/EventAbstract.php:636
 msgid "Publish"
 msgstr ""
 
-#: src/Admin/Pages/EventAbstract.php:665
+#: src/Admin/Pages/EventAbstract.php:669
+#: src/Admin/Pages/Settings/ProfilesSettingsEducation.php:53
 #: src/Admin/Pages/ToolsExportTab.php:145
 #: src/Admin/Tools/ScheduledImportsEducation.php:569
 msgid "feature"
@@ -5436,7 +5464,7 @@ msgstr ""
 #: src/Admin/Pages/Integrations/GoogleCalendar.php:233
 #: src/Admin/Pages/Integrations/Zoom.php:105
 #: src/Integrations/Admin/OnlineMeetingSection.php:373
-#: assets/js/admin-event-metabox.js:510
+#: assets/js/admin-event-metabox.js:515
 msgid "Remove"
 msgstr ""
 
@@ -5681,6 +5709,42 @@ msgstr ""
 msgid "Could not connect to Zoom. Please try again."
 msgstr ""
 
+#: src/Admin/Pages/Organizers.php:73
+msgid "Let attendees know who is running each event. Add organizers with their photo and contact details, attach one or more to any event, and give every organizer a public page with their upcoming events."
+msgstr ""
+
+#: src/Admin/Pages/Organizers.php:95
+msgid "Adding a New Organizer"
+msgstr ""
+
+#: src/Admin/Pages/Organizers.php:100
+msgid "Organizer Feature Page"
+msgstr ""
+
+#: src/Admin/Pages/Organizers.php:115
+msgid "Organizer profiles and contact details"
+msgstr ""
+
+#: src/Admin/Pages/Organizers.php:116
+msgid "Public organizer pages"
+msgstr ""
+
+#: src/Admin/Pages/Organizers.php:117
+msgid "Organizers on lists and calendars"
+msgstr ""
+
+#: src/Admin/Pages/Organizers.php:118
+msgid "Several organizers per event"
+msgstr ""
+
+#: src/Admin/Pages/Organizers.php:119
+msgid "Filter events by organizer"
+msgstr ""
+
+#: src/Admin/Pages/Organizers.php:120
+msgid "Import from The Events Calendar"
+msgstr ""
+
 #. translators: %1$s - Sugar Calendar Account License URL.
 #. translators: %1$s - URL to upgrade the plan.
 #: src/Admin/Pages/Rsvp.php:73
@@ -5863,7 +5927,7 @@ msgid "Hide Sugar Calendar Branding"
 msgstr ""
 
 #: src/Admin/Pages/Settings/EmailsConfigTab.php:106
-#: src/Helpers.php:2087
+#: src/Helpers.php:2090
 msgid "Already purchased?"
 msgstr ""
 
@@ -5881,6 +5945,46 @@ msgstr ""
 
 #: src/Admin/Pages/Settings/EmailsConfigTab.php:115
 msgid "Your browser blocked the email preview window. Allow popups and try again."
+msgstr ""
+
+#: src/Admin/Pages/Settings/ProfilesSettingsEducation.php:68
+msgid "Organizers and Speakers"
+msgstr ""
+
+#: src/Admin/Pages/Settings/ProfilesSettingsEducation.php:69
+msgid "Choose what visitors see and what these features are called on your site."
+msgstr ""
+
+#: src/Admin/Pages/Settings/ProfilesSettingsEducation.php:78
+msgid "Organizer and Speaker Settings"
+msgstr ""
+
+#: src/Admin/Pages/Settings/ProfilesSettingsEducation.php:99
+msgid "Speaker"
+msgstr ""
+
+#: src/Admin/Pages/Settings/ProfilesSettingsEducation.php:101
+msgid "Speaker Label"
+msgstr ""
+
+#: src/Admin/Pages/Settings/ProfilesSettingsEducation.php:102
+msgid "Change how visitors see your Speakers on your website. Eg: Performer, Instructor, Panelist, etc"
+msgstr ""
+
+#: src/Admin/Pages/Settings/ProfilesSettingsEducation.php:140
+msgid "Hide Organizer Contact"
+msgstr ""
+
+#: src/Admin/Pages/Settings/ProfilesSettingsEducation.php:140
+msgid "Hide contact details like Email and Phone for your Organizers on your site"
+msgstr ""
+
+#: src/Admin/Pages/Settings/ProfilesSettingsEducation.php:141
+msgid "Hide Speaker Contact"
+msgstr ""
+
+#: src/Admin/Pages/Settings/ProfilesSettingsEducation.php:141
+msgid "Hide contact details like Email and Phone for your Speakers on your site"
 msgstr ""
 
 #: src/Admin/Pages/Settings/SingleEmailConfig.php:107
@@ -6403,44 +6507,96 @@ msgstr ""
 msgid "Start Setup"
 msgstr ""
 
-#: src/Admin/Pages/Speakers.php:97
-msgid "Adding a New Speaker"
-msgstr ""
-
-#: src/Admin/Pages/Speakers.php:102
-msgid "Speaker Feature Page"
-msgstr ""
-
-#: src/Admin/Pages/Speakers.php:108
-msgid "Speaker Profiles Management"
-msgstr ""
-
-#: src/Admin/Pages/Speakers.php:109
-msgid "Filtering Events by Speakers"
-msgstr ""
-
-#: src/Admin/Pages/Speakers.php:110
-msgid "Multiple Speakers per Event"
-msgstr ""
-
-#: src/Admin/Pages/Speakers.php:111
-msgid "Detailed Speaker Profile Page"
-msgstr ""
-
-#: src/Admin/Pages/Speakers.php:112
-msgid "Upcoming Speaker Events List"
-msgstr ""
-
-#: src/Admin/Pages/Speakers.php:113
-msgid "Speakers in Community Events"
-msgstr ""
-
-#: src/Admin/Pages/Speakers.php:133
+#: src/Admin/Pages/Speakers.php:67
 msgid "Bring your events to life by showcasing the voices behind them. The Speakers feature lets you connect one or more speakers to an event, making it easier to highlight who's involved and helps visitors filter events by their favorite performers."
 msgstr ""
 
-#: src/Admin/Pages/Speakers.php:173
+#: src/Admin/Pages/Speakers.php:68
 msgid "Unlock These Awesome Speaker Features!"
+msgstr ""
+
+#: src/Admin/Pages/Speakers.php:89
+msgid "Adding a New Speaker"
+msgstr ""
+
+#: src/Admin/Pages/Speakers.php:94
+msgid "Speaker Feature Page"
+msgstr ""
+
+#: src/Admin/Pages/Speakers.php:109
+msgid "Speaker Profiles Management"
+msgstr ""
+
+#: src/Admin/Pages/Speakers.php:110
+msgid "Filtering Events by Speakers"
+msgstr ""
+
+#: src/Admin/Pages/Speakers.php:111
+msgid "Multiple Speakers per Event"
+msgstr ""
+
+#: src/Admin/Pages/Speakers.php:112
+msgid "Detailed Speaker Profile Page"
+msgstr ""
+
+#: src/Admin/Pages/Speakers.php:113
+msgid "Upcoming Speaker Events List"
+msgstr ""
+
+#: src/Admin/Pages/Speakers.php:114
+msgid "Speakers in Community Events"
+msgstr ""
+
+#: src/Admin/Pages/Terms/TermForm.php:152
+msgid "The \"slug\" is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens."
+msgstr ""
+
+#: src/Admin/Pages/Terms/TermForm.php:162
+msgid "The description is not prominent by default; however, some themes may show it."
+msgstr ""
+
+#: src/Admin/Pages/Terms/TermMessages.php:66
+msgid "Tag added."
+msgstr ""
+
+#: src/Admin/Pages/Terms/TermMessages.php:67
+msgid "Tag deleted."
+msgstr ""
+
+#: src/Admin/Pages/Terms/TermMessages.php:68
+msgid "Tag updated."
+msgstr ""
+
+#: src/Admin/Pages/Terms/TermMessages.php:69
+msgid "Tag not added."
+msgstr ""
+
+#: src/Admin/Pages/Terms/TermMessages.php:70
+msgid "Tag not updated."
+msgstr ""
+
+#: src/Admin/Pages/Terms/TermMessages.php:71
+msgid "Tags deleted."
+msgstr ""
+
+#: src/Admin/Pages/Terms/TermMessages.php:122
+msgid "This name is already in use."
+msgstr ""
+
+#: src/Admin/Pages/Terms/TermMessages.php:123
+msgid "Enter a name."
+msgstr ""
+
+#: src/Admin/Pages/Terms/TermMessages.php:124
+msgid "This slug is already in use."
+msgstr ""
+
+#: src/Admin/Pages/Terms/TermMessages.php:187
+msgid "Delete this tag?"
+msgstr ""
+
+#: src/Admin/Pages/Terms/TermMessages.php:188
+msgid "You are about to permanently delete these items from your site. This action cannot be undone."
 msgstr ""
 
 #: src/Admin/Pages/Tools.php:114
@@ -6505,10 +6661,10 @@ msgid "Create a calendar and assign events"
 msgstr ""
 
 #: src/Admin/Pages/ToolsAiTab.php:350
-#: src/Features/Tags/Admin/Pages/Event.php:42
-#: src/Features/Tags/Admin/Pages/Tags.php:207
+#: src/Features/Tags/Admin/Pages/Event.php:33
+#: src/Features/Tags/Admin/Pages/Tags.php:215
 #: src/Features/Tags/Common/Helpers.php:68
-#: src/Features/Tags/Frontend/Blocks.php:57
+#: src/Features/Tags/Frontend/Blocks.php:59
 #: src/Integrations/Ai/Admin/ChatShell.php:494
 #: src/Integrations/Elementor/CalendarWidget.php:151
 #: src/Integrations/Elementor/ListWidget.php:155
@@ -6571,7 +6727,7 @@ msgstr ""
 
 #: src/Admin/Pages/ToolsAiTab.php:407
 #: src/Admin/Pages/ToolsExportTab.php:267
-#: src/Admin/Pages/Venues.php:71
+#: src/Admin/Pages/Venues.php:35
 #: src/SetupChecklist/Config.php:408
 msgid "Venues"
 msgstr ""
@@ -6703,7 +6859,7 @@ msgid "Import"
 msgstr ""
 
 #: src/Admin/Pages/ToolsMigrateTab.php:126
-#: src/Admin/Tools/Importers/TheEventCalendar.php:287
+#: src/Admin/Tools/Importers/TheEventCalendar.php:292
 msgid "Migrate"
 msgstr ""
 
@@ -6711,44 +6867,44 @@ msgstr ""
 msgid "No migration available."
 msgstr ""
 
-#: src/Admin/Pages/Venues.php:97
-msgid "Venue Creation"
-msgstr ""
-
-#: src/Admin/Pages/Venues.php:102
-msgid "Venue Page"
-msgstr ""
-
-#: src/Admin/Pages/Venues.php:108
-msgid "Venues/Locations Management"
-msgstr ""
-
-#: src/Admin/Pages/Venues.php:109
-msgid "Google Map on Venue's Page"
-msgstr ""
-
-#: src/Admin/Pages/Venues.php:110
-msgid "Quick Venue Creation"
-msgstr ""
-
-#: src/Admin/Pages/Venues.php:111
-msgid "Filtering Events by Venue"
-msgstr ""
-
-#: src/Admin/Pages/Venues.php:112
-msgid "Detailed Venue Information"
-msgstr ""
-
-#: src/Admin/Pages/Venues.php:113
-msgid "Venue Events List"
-msgstr ""
-
-#: src/Admin/Pages/Venues.php:133
+#: src/Admin/Pages/Venues.php:67
 msgid "Help your visitors with detailed information and a map of your venues where you are hosting your events. Sugar Calendar Venues will simplify your venues/locations management and your event attendees will have all the information they need."
 msgstr ""
 
-#: src/Admin/Pages/Venues.php:173
+#: src/Admin/Pages/Venues.php:68
 msgid "Unlock These Awesome Venue Features!"
+msgstr ""
+
+#: src/Admin/Pages/Venues.php:89
+msgid "Venue Creation"
+msgstr ""
+
+#: src/Admin/Pages/Venues.php:94
+msgid "Venue Page"
+msgstr ""
+
+#: src/Admin/Pages/Venues.php:109
+msgid "Venues/Locations Management"
+msgstr ""
+
+#: src/Admin/Pages/Venues.php:110
+msgid "Google Map on Venue's Page"
+msgstr ""
+
+#: src/Admin/Pages/Venues.php:111
+msgid "Quick Venue Creation"
+msgstr ""
+
+#: src/Admin/Pages/Venues.php:112
+msgid "Filtering Events by Venue"
+msgstr ""
+
+#: src/Admin/Pages/Venues.php:113
+msgid "Detailed Venue Information"
+msgstr ""
+
+#: src/Admin/Pages/Venues.php:114
+msgid "Venue Events List"
 msgstr ""
 
 #: src/Admin/Pages/Welcome.php:41
@@ -6981,59 +7137,63 @@ msgid "Venues migrated:"
 msgstr ""
 
 #: src/Admin/Tools/Importers.php:154
-msgid "Speakers migrated:"
+msgid "Organizers migrated:"
 msgstr ""
 
 #: src/Admin/Tools/Importers.php:155
-msgid "Tickets migrated:"
+msgid "Speakers migrated:"
 msgstr ""
 
 #: src/Admin/Tools/Importers.php:156
-msgid "Orders migrated:"
+msgid "Tickets migrated:"
 msgstr ""
 
 #: src/Admin/Tools/Importers.php:157
-msgid "Categories migrated:"
+msgid "Orders migrated:"
 msgstr ""
 
 #: src/Admin/Tools/Importers.php:158
-msgid "Tags migrated:"
+msgid "Categories migrated:"
 msgstr ""
 
 #: src/Admin/Tools/Importers.php:159
-msgid "Attendees migrated:"
+msgid "Tags migrated:"
 msgstr ""
 
 #: src/Admin/Tools/Importers.php:160
-msgid "RSVPs migrated:"
+msgid "Attendees migrated:"
 msgstr ""
 
 #: src/Admin/Tools/Importers.php:161
-msgid "An error occurred during the migration "
+msgid "RSVPs migrated:"
 msgstr ""
 
 #: src/Admin/Tools/Importers.php:162
+msgid "An error occurred during the migration "
+msgstr ""
+
+#: src/Admin/Tools/Importers.php:163
 #: src/Connect.php:61
 msgid "Heads up!"
 msgstr ""
 
-#: src/Admin/Tools/Importers.php:165
+#: src/Admin/Tools/Importers.php:166
 msgid "Are you sure you want to import the recurring events as normal non-recurring events?"
 msgstr ""
 
-#: src/Admin/Tools/Importers.php:166
+#: src/Admin/Tools/Importers.php:167
 msgid "Please select a file to import."
 msgstr ""
 
-#: src/Admin/Tools/Importers.php:167
+#: src/Admin/Tools/Importers.php:168
 msgid "OK"
 msgstr ""
 
-#: src/Admin/Tools/Importers.php:211
+#: src/Admin/Tools/Importers.php:212
 msgid "You are not allowed to run imports."
 msgstr ""
 
-#: src/Admin/Tools/Importers.php:225
+#: src/Admin/Tools/Importers.php:226
 msgid "Invalid importer."
 msgstr ""
 
@@ -7113,38 +7273,38 @@ msgstr ""
 msgid "Migrate From The Events Calendar"
 msgstr ""
 
-#: src/Admin/Tools/Importers/TheEventCalendar.php:261
+#: src/Admin/Tools/Importers/TheEventCalendar.php:266
 msgid "You have no The Events Calendar events to import."
 msgstr ""
 
-#: src/Admin/Tools/Importers/TheEventCalendar.php:273
+#: src/Admin/Tools/Importers/TheEventCalendar.php:278
 msgid "The previous migration was not completed. Click the button below to continue the migration."
 msgstr ""
 
-#: src/Admin/Tools/Importers/TheEventCalendar.php:274
+#: src/Admin/Tools/Importers/TheEventCalendar.php:279
 msgid "Continue Migration"
 msgstr ""
 
 #. translators: %s: A sentence describing the number of items per context to be imported.
-#: src/Admin/Tools/Importers/TheEventCalendar.php:280
+#: src/Admin/Tools/Importers/TheEventCalendar.php:285
 #, php-format
 msgid "There are %s defined in The Events Calendar. You can import them to Sugar Calendar with just one click!"
 msgstr ""
 
 #. translators: %s: Community Events feature page URL.
-#: src/Admin/Tools/Importers/TheEventCalendar.php:299
+#: src/Admin/Tools/Importers/TheEventCalendar.php:304
 #, php-format
 msgid "Used Community Events in The Events Calendar? Submitted events come over with the rest, and pending ones stay pending. The submission form doesn't migrate, so you'll set up a new one in WPForms, Formidable Forms or Gravity Forms. Community Events comes with every paid Sugar Calendar Events plan. <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"%s\">See how Community Events works</a>"
 msgstr ""
 
 #. translators: %s: Sugar Calendar Pro pricing page URL.
-#: src/Admin/Tools/Importers/TheEventCalendar.php:334
+#: src/Admin/Tools/Importers/TheEventCalendar.php:339
 #, php-format
 msgid "The Events Calendar migration contains recurring events. Please <a target=\"_blank\" href=\"%1$s\">upgrade to Sugar Calendar Pro</a>, to successfully import recurring events. If you want to proceed with this migration on Sugar Calendar Lite, then the recurring events will be converted to normal non-recurring events. Are you sure you want to continue?"
 msgstr ""
 
 #. translators: %d - number of events to migrate.
-#: src/Admin/Tools/Importers/TheEventCalendar.php:439
+#: src/Admin/Tools/Importers/TheEventCalendar.php:446
 #, php-format
 msgid "%d event"
 msgid_plural "%d events"
@@ -7152,15 +7312,23 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d - number of venues to migrate.
-#: src/Admin/Tools/Importers/TheEventCalendar.php:447
+#: src/Admin/Tools/Importers/TheEventCalendar.php:451
 #, php-format
-msgid ", %d venue"
-msgid_plural ", %d venues"
+msgid "%d venue"
+msgid_plural "%d venues"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d - number of organizers to migrate.
+#: src/Admin/Tools/Importers/TheEventCalendar.php:456
+#, php-format
+msgid "%d organizer"
+msgid_plural "%d organizers"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of TEC categories to import.
-#: src/Admin/Tools/Importers/TheEventCalendar.php:459
+#: src/Admin/Tools/Importers/TheEventCalendar.php:461
 #, php-format
 msgid "%s category"
 msgid_plural "%s categories"
@@ -7168,7 +7336,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of TEC tags to import.
-#: src/Admin/Tools/Importers/TheEventCalendar.php:475
+#: src/Admin/Tools/Importers/TheEventCalendar.php:466
 #, php-format
 msgid "%s tag"
 msgid_plural "%s tags"
@@ -7176,7 +7344,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of TEC orders to import.
-#: src/Admin/Tools/Importers/TheEventCalendar.php:491
+#: src/Admin/Tools/Importers/TheEventCalendar.php:471
 #, php-format
 msgid "%s order"
 msgid_plural "%s orders"
@@ -7184,7 +7352,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of TEC tickets to import.
-#: src/Admin/Tools/Importers/TheEventCalendar.php:507
+#: src/Admin/Tools/Importers/TheEventCalendar.php:476
 #, php-format
 msgid "%s ticket"
 msgid_plural "%s tickets"
@@ -7192,10 +7360,18 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of TEC attendees to import.
-#: src/Admin/Tools/Importers/TheEventCalendar.php:519
+#: src/Admin/Tools/Importers/TheEventCalendar.php:481
 #, php-format
 msgid "%s attendee"
 msgid_plural "%s attendees"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of TEC RSVPs to import.
+#: src/Admin/Tools/Importers/TheEventCalendar.php:486
+#, php-format
+msgid "%d RSVP"
+msgid_plural "%d RSVPs"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -7239,19 +7415,19 @@ msgstr ""
 msgid "Sugar Calendar has detected The Events Calendar events on this site. Migrate them to Sugar Calendar with our <a href=\"%s\">1-click migration tool</a>."
 msgstr ""
 
-#: src/Admin/Tools/Migrate/Sources/Tec/TecReader.php:343
+#: src/Admin/Tools/Migrate/Sources/Tec/TecReader.php:361
 msgid "WooCommerce ticket"
 msgstr ""
 
-#: src/Admin/Tools/Migrate/Sources/Tec/TecReader.php:344
+#: src/Admin/Tools/Migrate/Sources/Tec/TecReader.php:362
 msgid "Easy Digital Downloads ticket"
 msgstr ""
 
-#: src/Admin/Tools/Migrate/Sources/Tec/TecReader.php:345
+#: src/Admin/Tools/Migrate/Sources/Tec/TecReader.php:363
 msgid "PayPal ticket from an older version of Event Tickets"
 msgstr ""
 
-#: src/Admin/Tools/Migrate/Sources/Tec/TecReader.php:346
+#: src/Admin/Tools/Migrate/Sources/Tec/TecReader.php:364
 msgid "RSVP from an older version of Event Tickets"
 msgstr ""
 
@@ -7481,13 +7657,13 @@ msgid "Featured Events Only"
 msgstr ""
 
 #: src/Admin/Tools/ShortcodeHelper.php:129
-#: src/Block/EventList/EventListView/Block.php:199
+#: src/Block/EventList/EventListView/Block.php:200
 #: src/Integrations/Elementor/ListWidget.php:236
 msgid "Grid"
 msgstr ""
 
 #: src/Admin/Tools/ShortcodeHelper.php:130
-#: src/Block/EventList/EventListView/Block.php:200
+#: src/Block/EventList/EventListView/Block.php:201
 #: src/Integrations/Elementor/ListWidget.php:237
 msgid "Plain"
 msgstr ""
@@ -7579,14 +7755,14 @@ msgid "Add Sugar Calendar"
 msgstr ""
 
 #: src/Block/Calendar/CalendarView/Block.php:143
-#: src/Block/Calendar/Loader.php:118
-#: src/Block/EventList/EventListView/Block.php:295
+#: src/Block/Calendar/Loader.php:128
+#: src/Block/EventList/EventListView/Block.php:296
 #: src/Block/Loader.php:117
 msgid "This Week"
 msgstr ""
 
 #: src/Block/Calendar/CalendarView/Block.php:147
-#: src/Block/Calendar/Loader.php:117
+#: src/Block/Calendar/Loader.php:127
 msgid "This Month"
 msgstr ""
 
@@ -7599,13 +7775,13 @@ msgid "Previous Day"
 msgstr ""
 
 #. translators: %s: Month name and the date. E.g January 1.
-#: src/Block/Calendar/Loader.php:114
+#: src/Block/Calendar/Loader.php:124
 #, php-format
 msgid "Events on %s"
 msgstr ""
 
-#: src/Block/Calendar/Loader.php:295
-#: src/Block/Calendar/Loader.php:310
+#: src/Block/Calendar/Loader.php:316
+#: src/Block/Calendar/Loader.php:331
 msgid "Event does not exists."
 msgstr ""
 
@@ -7649,20 +7825,20 @@ msgstr ""
 msgid "Clear All"
 msgstr ""
 
-#: src/Block/EventList/EventListView/Block.php:438
+#: src/Block/EventList/EventListView/Block.php:439
 msgid "There are no past events that match your criteria."
 msgstr ""
 
-#: src/Block/EventList/EventListView/Block.php:441
+#: src/Block/EventList/EventListView/Block.php:442
 msgid "There are no past events."
 msgstr ""
 
-#: src/Block/EventList/EventListView/Block.php:449
-#: src/Block/EventList/Loader.php:160
+#: src/Block/EventList/EventListView/Block.php:450
+#: src/Block/EventList/Loader.php:164
 msgid "There are no events scheduled that match your criteria."
 msgstr ""
 
-#: src/Block/EventList/EventListView/Block.php:452
+#: src/Block/EventList/EventListView/Block.php:453
 msgid "There are no events scheduled this week."
 msgstr ""
 
@@ -8054,13 +8230,35 @@ msgstr ""
 msgid "The title, description and excerpt could not be saved to the event post, so the post may still show the old text. Send the patch again."
 msgstr ""
 
+#: src/Events/OptionalEndTime.php:51
+msgid "Empty the end date and time"
+msgstr ""
+
+#: src/Events/OptionalEndTime.php:52
+msgid "empty"
+msgstr ""
+
+#. translators: %s - The word "empty", a button that clears the end date and time.
+#: src/Events/OptionalEndTime.php:59
+#, php-format
+msgid "Leave %s if the event has no end date and time."
+msgstr ""
+
+#: src/Events/OptionalEndTime.php:63
+msgid "This event has no end date and time. Visitors will see only its start date and time."
+msgstr ""
+
+#: src/Events/OptionalEndTime.php:64
+msgid "This all-day event ends on its start date."
+msgstr ""
+
 #: src/Features/FeaturedEvents/Admin/Pages/Event.php:28
 #: src/Integrations/Ai/Funnels.php:248
 msgid "Featured Event"
 msgstr ""
 
 #: src/Features/FeaturedEvents/Common/Markup.php:49
-#: src/Helpers/UI.php:1626
+#: src/Helpers/UI.php:1628
 #: src/Integrations/Ai/Admin/ChatShell.php:501
 msgid "Featured"
 msgstr ""
@@ -8253,87 +8451,76 @@ msgstr ""
 msgid "to get access to custom registration forms + much more"
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:48
-msgid "No tags to choose from"
-msgstr ""
-
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:114
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:84
+#: src/Features/Tags/Admin/TagsBox.php:111
 msgid "Press Enter or \",\" key to add new tag"
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:117
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:87
 msgid "Bulk Edit Tags"
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:119
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:89
 msgid "<strong>1 event</strong> selected for Bulk Edit."
 msgstr ""
 
 #. translators: %d - number of events selected for Bulk Edit.
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:123
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:93
 #, php-format
 msgid "<strong>%d events</strong> selected for Bulk Edit."
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:126
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:96
 msgid "Please select events to edit."
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:128
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:98
 msgid "Save Changes"
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:154
-msgid "Save changes"
+#. translators: %s - tag name.
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:101
+#: src/Features/Tags/Admin/TagsBox.php:114
+#, php-format
+msgid "Remove tag: %s"
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:212
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:146
 #: src/Migrations/Migrations.php:102
 msgid "Security check failed."
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:217
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:151
 msgid "You do not have permission to edit events."
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:224
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:158
 msgid "No event specified."
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/EventAbstract.php:239
+#: src/Features/Tags/Admin/Pages/EventAbstract.php:173
 msgid "You do not have permission to edit the selected events."
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/TagAbstract.php:162
-msgid "Tag added."
+#: src/Features/Tags/Admin/TagsBox.php:107
+msgid "Select Tags"
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/TagAbstract.php:163
-msgid "Tag deleted."
+#: src/Features/Tags/Admin/TagsBox.php:125
+msgid "Separate tags with commas."
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/TagAbstract.php:164
-msgid "Tag updated."
+#: src/Features/Tags/Admin/TagsBox.php:244
+msgid "No tags to choose from"
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/TagAbstract.php:165
-msgid "Tag not added."
+#: src/Features/Tags/Admin/TagsBox.php:318
+msgid "Save changes"
 msgstr ""
 
-#: src/Features/Tags/Admin/Pages/TagAbstract.php:166
-msgid "Tag not updated."
-msgstr ""
-
-#: src/Features/Tags/Admin/Pages/TagAbstract.php:167
-msgid "Tags deleted."
-msgstr ""
-
-#: src/Features/Tags/Admin/Pages/TagAbstract.php:297
-msgid "The \"slug\" is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens."
-msgstr ""
-
-#: src/Features/Tags/Admin/Pages/TagAbstract.php:315
-msgid "The description is not prominent by default; however, some themes may show it."
+#: src/Features/Tags/Admin/TagsFilter.php:78
+#: src/Features/Tags/Common/Helpers.php:73
+msgid "All Tags"
 msgstr ""
 
 #: src/Features/Tags/Common/Helpers.php:69
@@ -8341,15 +8528,11 @@ msgid "Tag"
 msgstr ""
 
 #: src/Features/Tags/Common/Helpers.php:70
-msgid "Search Tag.."
+msgid "Search Tags..."
 msgstr ""
 
 #: src/Features/Tags/Common/Helpers.php:72
 msgid "Popular Tags"
-msgstr ""
-
-#: src/Features/Tags/Common/Helpers.php:73
-msgid "All Tags"
 msgstr ""
 
 #: src/Features/Tags/Common/Helpers.php:76
@@ -8409,68 +8592,68 @@ msgid "Manage Tags"
 msgstr ""
 
 #. translators: %s: All items label.
-#: src/Helper.php:731
+#: src/Helper.php:742
 #, php-format
 msgid "Clear search and return to All %s"
 msgstr ""
 
 #. translators: 1: start date, 2: end date.
-#: src/Helpers.php:600
+#: src/Helpers.php:615
 #, php-format
 msgid "%1$s - %2$s"
 msgstr ""
 
-#: src/Helpers.php:1753
+#: src/Helpers.php:1756
 msgid "There are no events to display."
 msgstr ""
 
-#: src/Helpers.php:1757
+#: src/Helpers.php:1760
 msgid "There are no upcoming events to display."
 msgstr ""
 
-#: src/Helpers.php:1761
+#: src/Helpers.php:1764
 msgid "There are no past events to display."
 msgstr ""
 
 #. translators: %1$s - Bonus label, %2$s - discount percentage.
-#: src/Helpers.php:2075
+#: src/Helpers.php:2078
 #, php-format
 msgid "%1$s Sugar Calendar Lite users get <span>%2$s off</span> regular price, automatically applied at checkout."
 msgstr ""
 
-#: src/Helpers.php:2076
+#: src/Helpers.php:2079
 msgid "<strong>Bonus:</strong>"
 msgstr ""
 
-#: src/Helpers.php:2084
+#: src/Helpers.php:2087
 msgid "is a Pro Feature"
 msgstr ""
 
-#: src/Helpers.php:2085
+#: src/Helpers.php:2088
 msgid "We're sorry, the [feat-name] is not available on your plan. Please upgrade to the Pro plan to unlock all these awesome features."
 msgstr ""
 
 #. translators: %1$s - contact URL.
-#: src/Helpers.php:2111
+#: src/Helpers.php:2114
 #, php-format
 msgid "If you have any questions or issues just <a class=\"sce-upgrade-thank-you-modal-contact-link\" href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">let us know</a>."
 msgstr ""
 
-#: src/Helpers.php:2115
+#: src/Helpers.php:2118
 msgid "After purchasing a license, just <strong>enter your license key on the Sugar Calendar Settings page</strong>. This will let your site automatically upgrade to Sugar Calendar Pro! (Don't worry, all your events and settings will be preserved.)"
 msgstr ""
 
 #. translators: %1$s - documentation URL.
-#: src/Helpers.php:2127
+#: src/Helpers.php:2130
 #, php-format
 msgid "Check out <a class=\"sce-upgrade-thank-you-modal-documentation-link\" href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">our documentation</a> for step-by-step instructions."
 msgstr ""
 
-#: src/Helpers.php:2149
+#: src/Helpers.php:2152
 msgid "Thank you for your interest in <br/>Sugar Calendar Pro!"
 msgstr ""
 
-#: src/Helpers.php:2155
+#: src/Helpers.php:2158
 msgid "Ok"
 msgstr ""
 
@@ -8497,28 +8680,28 @@ msgstr ""
 msgid "Remove Image"
 msgstr ""
 
-#: src/Helpers/UI.php:1468
 #: src/Helpers/UI.php:1470
+#: src/Helpers/UI.php:1472
 #: assets/jsx/src/components/form/FormPlaceholderInput/index.jsx:190
 #: assets/jsx/src/components/form/FormPlaceholderInput/index.jsx:192
 #: assets/jsx/src/components/form/WysiwygEditor/index.jsx:173
 msgid "Smart Tags"
 msgstr ""
 
-#: src/Helpers/UI.php:1471
+#: src/Helpers/UI.php:1473
 msgid "No tags found."
 msgstr ""
 
-#: src/Helpers/UI.php:1617
+#: src/Helpers/UI.php:1619
 msgid "Recommended"
 msgstr ""
 
-#: src/Helpers/UI.php:1622
+#: src/Helpers/UI.php:1624
 msgid "New"
 msgstr ""
 
 #. translators: %s - panel title.
-#: src/Helpers/UI.php:2006
+#: src/Helpers/UI.php:2008
 #, php-format
 msgid "Toggle panel: %s"
 msgstr ""
@@ -8970,7 +9153,7 @@ msgstr ""
 
 #: src/Integrations/Admin/CreateMeetingAjax.php:115
 #: src/Integrations/Admin/CreateMeetingAjax.php:177
-#: assets/js/admin-event-metabox.js:331
+#: assets/js/admin-event-metabox.js:336
 msgid "Add a title and start date/time before creating the meeting."
 msgstr ""
 
@@ -9967,7 +10150,7 @@ msgstr ""
 msgid "Link Color"
 msgstr ""
 
-#: src/Integrations/Elementor/Widgets/EventDetails.php:347
+#: src/Integrations/Elementor/Widgets/EventDetails.php:356
 msgid "This is a test event details."
 msgstr ""
 
@@ -10911,93 +11094,105 @@ msgstr ""
 msgid "Sugar Calendar PRO version is activated. We de-activated the Sugar Calendar Lite version."
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:152
+#: assets/js/admin-event-metabox.js:157
 msgid "Copied!"
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:283
+#: assets/js/admin-event-metabox.js:288
 #, js-format
 msgid "Create %s Meeting"
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:288
+#: assets/js/admin-event-metabox.js:293
 #, js-format
 msgid "Click on create link, to generate the %s meeting for this event."
 msgstr ""
 
 #. translators: %s is the online meeting provider name, e.g. "Zoom".
-#: assets/js/admin-event-metabox.js:359
+#: assets/js/admin-event-metabox.js:364
 #, js-format
 msgid "Creating %s Meeting…"
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:378
+#: assets/js/admin-event-metabox.js:383
 msgid "Couldn’t create the meeting — try again."
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:466
+#: assets/js/admin-event-metabox.js:471
 msgid "online"
-msgstr ""
-
-#. translators: %s is the online meeting provider name, e.g. "Zoom".
-#: assets/js/admin-event-metabox.js:470
-#, js-format
-msgid "Remove %s meeting?"
 msgstr ""
 
 #. translators: %s is the online meeting provider name, e.g. "Zoom".
 #: assets/js/admin-event-metabox.js:475
 #, js-format
+msgid "Remove %s meeting?"
+msgstr ""
+
+#. translators: %s is the online meeting provider name, e.g. "Zoom".
+#: assets/js/admin-event-metabox.js:480
+#, js-format
 msgid "This deletes the meeting from %s and switches this event’s online location to None. Existing link will no longer work."
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:552
-#: assets/js/admin-event-metabox.js:570
+#: assets/js/admin-event-metabox.js:557
+#: assets/js/admin-event-metabox.js:575
 msgid "Couldn’t remove the meeting — try again."
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:902
+#: assets/js/admin-event-metabox.js:886
 msgid "Please add an event link"
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:903
+#: assets/js/admin-event-metabox.js:887
 msgid "Please enter a valid URL, for example https://example.com"
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:905
+#: assets/js/admin-event-metabox.js:889
 msgid "The event link is incomplete. Please review the Location tab before saving."
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:940
+#: assets/js/admin-event-metabox.js:924
 msgid "Please add a start date and time"
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:941
+#: assets/js/admin-event-metabox.js:925
 msgid "Please add a start date"
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:943
+#: assets/js/admin-event-metabox.js:927
 msgid "The start of this event is incomplete. Please review the Duration tab before saving."
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:958
+#: assets/js/admin-event-metabox.js:943
 msgid "The end of this event is incomplete. Please review the Duration tab before saving."
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:999
+#: assets/js/admin-event-metabox.js:989
 msgid "Please add an end date and time"
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:1000
+#: assets/js/admin-event-metabox.js:990
 msgid "Please add an end date"
 msgstr ""
 
-#: assets/js/admin-event-metabox.js:1001
-#: assets/js/admin-event-metabox.js:1006
+#: assets/js/admin-event-metabox.js:991
+#: assets/js/admin-event-metabox.js:996
 msgid "End date and time cannot be before the start date and time."
 msgstr ""
 
-#: assets/js/admin-field-error.js:241
+#: assets/js/admin-event-metabox.js:1248
+msgid "Save without an end date and time?"
+msgstr ""
+
+#: assets/js/admin-event-metabox.js:1249
+msgid "Visitors will see only the start date and time."
+msgstr ""
+
+#: assets/js/admin-event-metabox.js:1252
+msgid "Save"
+msgstr ""
+
+#: assets/js/admin-field-error.js:255
 msgid "Review"
 msgstr ""
 

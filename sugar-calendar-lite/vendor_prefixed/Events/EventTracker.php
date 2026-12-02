@@ -40,6 +40,14 @@ class EventTracker
      */
     private $options;
     /**
+     * Hourly request limit for events sent from the browser, 0 to share the PHP events limit.
+     *
+     * @since 1.4.0
+     *
+     * @var int
+     */
+    private $client_side_events_rate_limit;
+    /**
      * Request-scoped queue of events to dispatch on shutdown.
      *
      * Static to allow queuing from anywhere during the request lifecycle.
@@ -70,17 +78,20 @@ class EventTracker
     /**
      * Constructor.
      *
-     * @param Context $context Context instance.
-     * @param Options $options Options instance.
-     * @param Client  $client  Client instance.
+     * @param Context $context                       Context instance.
+     * @param Options $options                       Options instance.
+     * @param Client  $client                        Client instance.
+     * @param int     $client_side_events_rate_limit Hourly request limit for events sent from the browser, 0 to share the PHP events limit.
      *
      * @since 1.0.0
+     * @since 1.4.0 Added the `$client_side_events_rate_limit` parameter.
      */
-    public function __construct(Context $context, Options $options, Client $client)
+    public function __construct(Context $context, Options $options, Client $client, $client_side_events_rate_limit = 0)
     {
         $this->context = $context;
         $this->options = $options;
         $this->client = $client;
+        $this->client_side_events_rate_limit = (int) $client_side_events_rate_limit;
     }
     /**
      * Queue an event for deferred dispatch on shutdown.
@@ -174,6 +185,7 @@ class EventTracker
      * Dispatch the queued events.
      *
      * @since 1.1.0
+     * @since 1.4.0 Events sent from the browser can use their own rate limit.
      *
      * @param bool $blocking Whether to wait for the response.
      * @param int  $timeout  Request timeout in seconds.
@@ -189,7 +201,28 @@ class EventTracker
         // Clear queue before dispatch to prevent duplicates.
         self::$queued_events = [];
         $events_data = array_map([$this, 'prepare_event_data'], $events);
-        return $this->client->post('/product-events/v1/collect')->middleware(new RateLimitMiddleware('events_collect', $this->options, 60, HOUR_IN_SECONDS), 0)->json($this->prepare_payload($events_data))->timeout($timeout)->blocking($blocking)->send();
+        return $this->client->post('/product-events/v1/collect')->middleware($this->get_rate_limit(), 0)->json($this->prepare_payload($events_data))->timeout($timeout)->blocking($blocking)->send();
+    }
+    /**
+     * Rate limit to send the queue under.
+     *
+     * With a client rate limit configured, events the browser sends through the
+     * client-side events AJAX action are sent under their own limit, so they cannot
+     * use up the one PHP events need. Anything else queued during that request goes
+     * under the same limit.
+     *
+     * @since 1.4.0
+     *
+     * @return RateLimitMiddleware
+     */
+    private function get_rate_limit()
+    {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $action = isset($_REQUEST['action']) ? sanitize_key(wp_unslash($_REQUEST['action'])) : '';
+        if ($this->client_side_events_rate_limit > 0 && wp_doing_ajax() && $action === $this->context->get_plugin_identifier() . '_product_events_log') {
+            return new RateLimitMiddleware('events_collect_client', $this->options, $this->client_side_events_rate_limit, HOUR_IN_SECONDS);
+        }
+        return new RateLimitMiddleware('events_collect', $this->options, 60, HOUR_IN_SECONDS);
     }
     /**
      * Prepare event data for transmission.

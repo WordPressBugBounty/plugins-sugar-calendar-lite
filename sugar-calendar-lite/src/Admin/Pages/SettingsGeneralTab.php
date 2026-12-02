@@ -319,6 +319,13 @@ class SettingsGeneralTab extends Settings {
 				'description' => __( 'Attempts to update theme-side Event times according to visitor web browser location. Depends on client-side browser support. May not work for all visitors.', 'sugar-calendar-lite' ),
 			]
 		);
+
+		/**
+		 * Fires after the Settings > General fields, so Pro can add its own.
+		 *
+		 * @since 3.19.0
+		 */
+		do_action( 'sugar_calendar_admin_pages_settings_general_tab_fields' );
 	}
 
 	/**
@@ -345,6 +352,17 @@ class SettingsGeneralTab extends Settings {
 			'hide_announcements',
 			'single_event_appearance_mode',
 		];
+
+		/**
+		 * Filters the setting keys saved by Settings > General.
+		 *
+		 * Added keys are sanitised by the `sugar_calendar_options_sanitize_option` filter.
+		 *
+		 * @since 3.19.0
+		 *
+		 * @param string[] $settings Setting keys.
+		 */
+		$settings = (array) apply_filters( 'sugar_calendar_admin_pages_settings_general_tab_keys', $settings );
 
 		foreach ( $settings as $key ) {
 			$value = $post_data[ $key ] ?? '';

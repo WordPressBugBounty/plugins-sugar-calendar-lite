@@ -429,6 +429,7 @@ class Feature extends FeatureAbstract {
 					if (
 						empty( $callback_info['function'] ) ||
 						! is_array( $callback_info['function'] ) ||
+						! is_object( $callback_info['function'][0] ) ||
 						! is_a( $callback_info['function'][0], 'SC_Event_Ticketing_Requirements_Check' )
 					) {
 						continue;

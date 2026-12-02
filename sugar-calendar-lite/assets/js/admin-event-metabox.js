@@ -39,7 +39,6 @@
 			this.$onlineDescription = $( '.sugar-calendar-metabox__online-description', this.$el );
 			this.onlineDescriptionDefault = this.$onlineDescription.text();
 			this.$onlineCreditsError = $( '.sugar-calendar-metabox__online-credits-error', this.$el );
-			this.$tagsSelect = $( '.sugar-calendar-column-tags-form select' );
 			this.$helpUrl = $( '#sugar-calendar-header-help' );
 			this.helpUrl = false;
 
@@ -62,6 +61,9 @@
 			// Initialize date pickers.
 			this.initDatepickers();
 
+			// After the date pickers: their Start handlers fill the End in first.
+			this.initEmptyEnd();
+
 			// Block adjustments.
 			this.initBlockAdjustments();
 
@@ -74,6 +76,8 @@
 			this.guardStartDate();
 			this.guardEndDate();
 			this.guardCustomLink();
+
+			this.confirmEmptyEnd();
 		},
 
 		bindEvents: function () {
@@ -82,6 +86,7 @@
 			this.$allDay.on( 'change', this.toggleTimezones.bind( this ) );
 
 			this.$el.on( 'click', '.sugar-calendar-metabox__copy', this.onCopyClick.bind( this ) );
+			this.$el.on( 'click', '.sugar-calendar-metabox__clear-end', this.clearEnd.bind( this ) );
 			this.$onlineProvider.on( 'change', this.syncOnlineMeetingUI.bind( this ) );
 			this.$createMeetingBtn.on( 'click', this.onCreateMeetingClick.bind( this ) );
 
@@ -583,8 +588,6 @@
 					position: position,
 				} );
 			} );
-
-			this.initChoicesJSForTags();
 		},
 
 		/**
@@ -597,46 +600,6 @@
 		isBlockEditor: function () {
 
 			return document.body.classList.contains( 'block-editor-page' );
-		},
-
-		/**
-		 * Initialize ChoicesJS for tags.
-		 *
-		 * @since 3.7.0
-		 *
-		 * @return {void}
-		 */
-		initChoicesJSForTags: function () {
-
-			// Create configuration.
-			const
-				config = this.settings.choicesjs_config,
-				select = this.$tagsSelect[ 0 ];
-
-			// Set noResultsText to indicate users can add new tags.
-			config.noResultsText = this.settings.strings.add_new_tag;
-
-			const TagsSelect = new Choices(
-				select,
-				config
-			);
-
-			const currentValue = TagsSelect.getValue( true );
-
-			TagsSelect
-				.clearStore()
-				.setChoices(
-					this.settings.all_tags_choices,
-					'value',
-					'label',
-					true
-				)
-				.setChoiceByValue( currentValue );
-
-			$( select ).data( 'choicesjs', TagsSelect );
-
-			// Bind event for adding custom tags on keyboard input
-			$( select ).siblings( 'input' ).on( 'keydown', this.addCustomTagInput.bind( this ) );
 		},
 
 		initDatepickers: function () {
@@ -673,6 +636,10 @@
 			// Set the end date to the start date if it is empty.
 			this.$startDate.on( 'change', () => {
 
+				if ( this.endLeftEmpty ) {
+					return;
+				}
+
 				const // Get start and end date time for comparison.
 					startDateTime = this.getEventDateTime(
 						this.$startDate,
@@ -699,13 +666,19 @@
 			} );
 
 			// Time adjustment for start and end time hour fields.
-			this.$startTimeHour.on( 'change', () => this.adjustTime( this.$startTimeHour, this.$endTimeHour, 1 ) );
+			this.$startTimeHour.on( 'change', () => {
+				if ( this.endLeftEmpty ) {
+					return;
+				}
+
+				this.adjustTime( this.$startTimeHour, this.$endTimeHour, 1 );
+			} );
 			this.$endTimeHour.on( 'change', () => this.adjustTime( this.$endTimeHour, this.$startTimeHour, -1 ) );
 
 			// Set end time minute to start time minute if it is empty.
 			this.$startTimeMinute.on( 'change', () => {
 
-				if ( this.$endTimeMinute.val() !== '' ) {
+				if ( this.endLeftEmpty || this.$endTimeMinute.val() !== '' ) {
 					return;
 				}
 
@@ -715,7 +688,7 @@
 			// Set end time am/pm to start time am/pm if it is empty.
 			this.$startTimeAmPm.on( 'change', () => {
 
-				if ( this.$endTimeAmPm.val() !== '' ) {
+				if ( this.endLeftEmpty || this.$endTimeAmPm.val() !== '' ) {
 					return;
 				}
 
@@ -725,6 +698,11 @@
 			// Set the start date to the end date if it is empty.
 			// Set the start date max date to the end date.
 			this.$endDate.on( 'change', () => {
+
+				// A cleared end means no end time. getEventDateTime() would read it as today and move the start.
+				if ( this.$endDate.val() === '' ) {
+					return;
+				}
 
 				const // Get start and end date time for comparison.
 					startDateTime = this.getEventDateTime(
@@ -832,6 +810,7 @@
 		 * Check if start and end date is valid.
 		 *
 		 * @since 3.3.0
+		 * @since 3.19.0 With Optional End Time on, an end equal to the start is valid.
 		 *
 		 * @return {boolean}
 		 */
@@ -861,6 +840,11 @@
 					this.$endTimeAmPm,
 					this.$endTz.length > 0 ? this.$endTz : this.$startTz
 				);
+
+			// With Optional End Time on, an end equal to the start is an event with no end time.
+			if ( this.settings.optional_end_time ) {
+				return endDateTime.isBefore( startDateTime );
+			}
 
 			return endDateTime.isBefore( startDateTime ) || endDateTime.isSame( startDateTime );
 		},
@@ -945,9 +929,10 @@
 		},
 
 		/**
-		 * Require an end that completes a real span of time.
+		 * Require a complete end that doesn't come before the start, or no end at all.
 		 *
 		 * @since 3.14.0
+		 * @since 3.19.0 With Optional End Time on, an empty end is valid.
 		 *
 		 * @return {void}
 		 */
@@ -976,6 +961,11 @@
 				validate: ( $field, watched ) => {
 
 					const allDay = watched.allDay.prop( 'checked' );
+
+					// With Optional End Time on, the save stores the start as the end.
+					if ( this.settings.optional_end_time && this.hasNoEnd() ) {
+						return '';
+					}
 
 					if ( this.hasIncompleteDate( this.$endDate, this.$endTimeHour, allDay ) ) {
 						return allDay ? 'incompleteDate' : 'incomplete';
@@ -1029,6 +1019,260 @@
 
 			return ! $date.val()
 				|| ( ! allDay && ! $hour.val() );
+		},
+
+		/**
+		 * Whether the End date is blank, so the event has no end date and time.
+		 *
+		 * An End time left without a date is ignored, as EventDateTimeRequest::has_end() does.
+		 *
+		 * @since 3.19.0
+		 *
+		 * @return {boolean} True when the end date is blank.
+		 */
+		hasNoEnd() {
+			return ! this.$endDate.val();
+		},
+
+		/**
+		 * Empty every End field, so the event saves with no end time.
+		 *
+		 * The change events let the End guard and the date handlers see the cleared values.
+		 *
+		 * @since 3.19.0
+		 */
+		clearEnd() {
+			const $fields = this.$endDate
+				.add( this.$endTimeHour )
+				.add( this.$endTimeMinute )
+				.add( this.$endTimeAmPm );
+
+			this.$endDate.datepicker( 'setDate', null );
+			$fields.val( '' ).trigger( 'change' );
+		},
+
+		/**
+		 * Track an End left empty on purpose, and keep the End hint in step.
+		 *
+		 * Only End changes move `endLeftEmpty`: the Start handlers read it to leave
+		 * such an End alone, so the Start change they handle must not flip it first.
+		 * An event that opens with no end time counts as already confirmed.
+		 *
+		 * @since 3.19.0
+		 */
+		initEmptyEnd() {
+			this.endLeftEmpty = this.isEndLeftEmpty();
+			this.noEndConfirmed = this.endLeftEmpty;
+
+			this.$endDate
+				.add( this.$endTimeHour )
+				.add( this.$endTimeMinute )
+				.on( 'change', () => {
+					this.endLeftEmpty = this.isEndLeftEmpty();
+
+					if ( ! this.hasNoEnd() ) {
+						this.noEndConfirmed = false;
+					}
+				} );
+
+			this.$endHints = $( '.sugar-calendar-metabox__end-hint', this.$el );
+
+			if ( this.$endHints.length === 0 ) {
+				return;
+			}
+
+			this.$startDate
+				.add( this.$startTimeHour )
+				.add( this.$startTimeMinute )
+				.add( this.$endDate )
+				.add( this.$endTimeHour )
+				.add( this.$endTimeMinute )
+				.add( this.$allDay )
+				.on( 'change', this.syncEndHint.bind( this ) );
+
+			this.syncEndHint();
+		},
+
+		/**
+		 * Show the End hint that fits the End, or none while the End is filled in.
+		 *
+		 * @since 3.19.0
+		 */
+		syncEndHint() {
+			this.$endHints
+				.prop( 'hidden', true )
+				.filter( `[data-end-hint="${ this.getEndHintState() }"]` )
+				.prop( 'hidden', false );
+		},
+
+		/**
+		 * Which End hint to show: "none" for an empty End, "allday" for an empty End on an
+		 * all-day event, "partial" for an End date with no time.
+		 *
+		 * No hint before the Start is set, so a new event opens without one.
+		 *
+		 * @since 3.19.0
+		 *
+		 * @return {string} "none", "allday", "partial", or an empty string for no hint.
+		 */
+		getEndHintState() {
+			const allDay = this.$allDay.prop( 'checked' );
+
+			if ( this.hasIncompleteDate( this.$startDate, this.$startTimeHour, allDay ) ) {
+				return '';
+			}
+
+			if ( this.hasNoEnd() ) {
+				return allDay ? 'allday' : 'none';
+			}
+
+			if ( allDay ) {
+				return '';
+			}
+
+			return this.hasIncompleteDate( this.$endDate, this.$endTimeHour, false ) ? 'partial' : '';
+		},
+
+		/**
+		 * Whether the End is empty while the Start is set: an event with no end time.
+		 *
+		 * @since 3.19.0
+		 *
+		 * @return {boolean} True when every End field is blank and the Start is complete.
+		 */
+		isEndLeftEmpty() {
+			if ( ! this.settings.optional_end_time || ! this.hasNoEnd() ) {
+				return false;
+			}
+
+			return ! this.hasIncompleteDate( this.$startDate, this.$startTimeHour, this.$allDay.prop( 'checked' ) );
+		},
+
+		/**
+		 * Whether a save should stop for the "Save without an end date and time?" dialog.
+		 *
+		 * Not while a FieldError guard is blocking: that guard's message shows instead.
+		 *
+		 * @since 3.19.0
+		 *
+		 * @return {boolean} True for a timed event whose End was emptied on this visit.
+		 */
+		mustConfirmEmptyEnd() {
+			return this.isEndLeftEmpty() &&
+				! this.noEndConfirmed &&
+				! this.$allDay.prop( 'checked' ) &&
+				! SugarCalendar.Admin.FieldError.isBlocking();
+		},
+
+		/**
+		 * Ask before saving a timed event whose End was emptied on this visit.
+		 *
+		 * A warning rather than a FieldError guard: the save goes ahead once the user confirms.
+		 *
+		 * @since 3.19.0
+		 */
+		confirmEmptyEnd() {
+			if ( ! this.settings.optional_end_time ) {
+				return;
+			}
+
+			// Classic. Preview submits through jQuery with no submitter, and is let through.
+			$( '#post' ).on( 'submit', ( e ) => {
+				const submitter = e.originalEvent && e.originalEvent.submitter;
+
+				if ( ! submitter || ! this.mustConfirmEmptyEnd() ) {
+					return;
+				}
+
+				e.preventDefault();
+				SugarCalendar.Admin.FieldError.unlockClassicSubmit();
+				this.askEmptyEnd( () => submitter.click() );
+			} );
+
+			if ( SugarCalendar.Admin.FieldError.canUseEditorStore() ) {
+				this.confirmEmptyEndInBlockEditor();
+			}
+		},
+
+		/**
+		 * Block editor: stop the save click or shortcut for the dialog.
+		 *
+		 * Capture phase on `document`, ahead of the editor's own handler, like the FieldError guards.
+		 *
+		 * @since 3.19.0
+		 */
+		confirmEmptyEndInBlockEditor() {
+			document.addEventListener( 'click', ( e ) => {
+				const control = e.target.closest && e.target.closest( SugarCalendar.Admin.FieldError.saveControls );
+
+				if ( ! control || ! this.mustConfirmEmptyEnd() ) {
+					return;
+				}
+
+				e.preventDefault();
+				e.stopImmediatePropagation();
+				this.askEmptyEnd( () => control.click() );
+			}, true );
+
+			document.addEventListener( 'keydown', ( e ) => {
+				if ( e.key !== 's' || ! ( e.metaKey || e.ctrlKey ) || ! this.mustConfirmEmptyEnd() ) {
+					return;
+				}
+
+				e.preventDefault();
+				e.stopImmediatePropagation();
+				this.askEmptyEnd( () => wp.data.dispatch( 'core/editor' ).savePost() );
+			}, true );
+		},
+
+		/**
+		 * The "Save without an end date and time?" dialog.
+		 *
+		 * @since 3.19.0
+		 *
+		 * @param {Function} save Repeats the save the dialog interrupted.
+		 */
+		askEmptyEnd( save ) {
+			// Event::enqueue_assets() loads jQuery-Confirm on every event editor screen.
+			$.confirm( {
+				type: 'orange',
+				useBootstrap: false,
+				boxWidth: '400px',
+				typeAnimated: false,
+				draggable: false,
+				animateFromElement: false,
+				// This jQuery-Confirm has no `boxClass`; scope the left-aligned layout here.
+				onOpenBefore() {
+					this.$jconfirmBox.addClass( 'sugar-calendar-no-end-confirm' );
+				},
+				title: wp.i18n.__( 'Save without an end date and time?', 'sugar-calendar-lite' ),
+				content: wp.i18n.__( 'Visitors will see only the start date and time.', 'sugar-calendar-lite' ),
+				buttons: {
+					confirm: {
+						text: wp.i18n.__( 'Save', 'sugar-calendar-lite' ),
+						btnClass: 'sugar-calendar-btn sugar-calendar-btn-lg sugar-calendar-btn-primary',
+						action: () => {
+							this.noEndConfirmed = true;
+							save();
+						},
+					},
+					cancel: {
+						text: wp.i18n.__( 'Cancel', 'sugar-calendar-lite' ),
+						btnClass: 'sugar-calendar-btn sugar-calendar-btn-lg',
+						action: () => this.revealEnd(),
+					},
+				},
+			} );
+		},
+
+		/**
+		 * Switch to the Duration tab and put the caret in the End date.
+		 *
+		 * @since 3.19.0
+		 */
+		revealEnd() {
+			SugarCalendar.Admin.FieldError.revealTab( this.$endDate );
+			this.$endDate.trigger( 'focus' );
 		},
 
 		/**
@@ -1108,79 +1352,6 @@
 
 			// Create and return a moment.js object
 			return moment.tz( timeString, "YYYY-MM-DD HH:mm", timezone );
-		},
-
-
-		/**
-		 * Add custom tag on keyboard input
-		 *
-		 * @since 3.7.0
-		 *
-		 * @param {object} event Event object.
-		 */
-		addCustomTagInput: function( event ) {
-
-			// Only process for Enter or comma key.
-			if ( [ 'Enter', ',' ].indexOf( event.key ) < 0 ) {
-				return;
-			}
-
-			event.preventDefault();
-			event.stopPropagation();
-
-			const $input = $( event.target );
-			const $select = $input.closest( '.choices' ).find( 'select' );
-			const choicesObj = $select.data( 'choicesjs' );
-
-			// Verify we have a Choices instance and input value.
-			if ( ! choicesObj || event.target.value.length === 0 ) {
-				return;
-			}
-
-			// Get the tag label and clean it - add escaping for security.
-			const tagLabel = _.escape( event.target.value.trim() );
-
-			// Skip if empty.
-			if ( tagLabel === '' ) {
-				choicesObj.clearInput();
-				return;
-			}
-
-			// Get existing tag labels more efficiently.
-			const existingLabels = _.map( choicesObj.getValue(), 'label' ).map( ( label ) => {
-				return label.toLowerCase().trim();
-			} );
-
-			// Skip if already exists.
-			if ( existingLabels.indexOf( tagLabel.toLowerCase() ) >= 0 ) {
-				choicesObj.clearInput();
-				return;
-			}
-
-			// Check if tag exists in all available tags first.
-			const existingTag = _.find( this.settings.all_tags_choices || [], {
-				label: tagLabel,
-			} );
-
-			if ( existingTag && existingTag.value ) {
-				// Use existing tag if found.
-				choicesObj.setChoiceByValue( existingTag.value );
-			} else {
-				// Add as new tag.
-				choicesObj.setChoices(
-					[ {
-						value: tagLabel,
-						label: tagLabel,
-						selected: true,
-					} ],
-					'value',
-					'label',
-					false
-				);
-			}
-
-			// Clear the input field.
-			choicesObj.clearInput();
 		},
 
 		/**

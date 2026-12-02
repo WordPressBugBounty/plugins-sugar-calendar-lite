@@ -3,6 +3,7 @@
 namespace Sugar_Calendar\Admin\Pages;
 
 use Sugar_Calendar\Admin\PageAbstract;
+use Sugar_Calendar\Admin\Pages\Terms\TermMessages;
 use Sugar_Calendar\Helpers\UI;
 use Sugar_Calendar\Helpers\WP;
 use Sugar_Calendar\Helper;
@@ -276,6 +277,7 @@ class Calendars extends PageAbstract {
 	 *
 	 * @since 3.0.0
 	 * @since 3.4.0 Breaks down the method into smaller parts.
+	 * @since 3.19.0 Carries the error code of a failed save.
 	 *
 	 * @param string  $location Redirect location.
 	 * @param WP_Term $taxonomy Current term.
@@ -295,12 +297,15 @@ class Calendars extends PageAbstract {
 		// Defined in edit-tags.php.
 		global $ret;
 
+		$location = TermMessages::prepare_redirect( $location, $ret );
+
 		if ( $this->is_successful_creation( $ret ) ) {
 
 			$location = $this->get_after_success_redirect_url( $location, $ret['term_id'] );
 
-		} elseif ( is_wp_error( $ret ) ) {
+		} elseif ( is_wp_error( $ret ) && isset( $_REQUEST['action'] ) && $_REQUEST['action'] === 'add-tag' ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
+			// A failed Edit shows the saved values, like WordPress.
 			$location = $this->add_preserved_submitted_values( $location );
 		}
 
@@ -325,6 +330,7 @@ class Calendars extends PageAbstract {
 	 * Check if the request action is valid.
 	 *
 	 * @since 3.4.0
+	 * @since 3.19.0 Covers updates too.
 	 *
 	 * @return boolean
 	 */
@@ -332,13 +338,14 @@ class Calendars extends PageAbstract {
 
 		$action = isset( $_REQUEST['action'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['action'] ) ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-		return $action === 'add-tag';
+		return in_array( $action, [ 'add-tag', 'editedtag' ], true );
 	}
 
 	/**
 	 * Check if the term was successfully created.
 	 *
 	 * @since 3.4.0
+	 * @since 3.19.0 An update is not a creation.
 	 *
 	 * @param array|WP_Error $ret Return value from the term creation function.
 	 *
@@ -346,17 +353,18 @@ class Calendars extends PageAbstract {
 	 */
 	private function is_successful_creation( $ret ) {
 
-		return $ret && ! is_wp_error( $ret );
+		return $ret && ! is_wp_error( $ret ) && isset( $_REQUEST['action'] ) && $_REQUEST['action'] === 'add-tag'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	}
 
 	/**
 	 * Get redirect URL after successful Calendar creation.
 	 *
 	 * @since 3.4.0
+	 * @since 3.19.0 Public and static, so the Add page's background save goes to the same place.
 	 *
 	 * @return string
 	 */
-	private function get_after_success_redirect_url() {
+	public static function get_after_success_redirect_url() {
 
 		$calendar_list_url = admin_url( 'edit-tags.php' );
 

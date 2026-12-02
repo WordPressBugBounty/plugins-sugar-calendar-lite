@@ -457,6 +457,48 @@ SugarCalendarBlocks.Controls.prototype.onSelectSpeaker = function() {
 }
 
 /**
+ * Get the organizer IDs that are checked.
+ *
+ * @since 3.19.0
+ *
+ * @return {string[]} Checked organizer IDs.
+ */
+SugarCalendarBlocks.Controls.prototype.getOrganizerIds = function() {
+	const $checkedOrganizers = this.$blockContainer.find( '.sugar-calendar-block__popover__calendar_selector__container__options__val__organizer:checked' );
+
+	if ( $checkedOrganizers.length <= 0 ) {
+		return [];
+	}
+
+	return $checkedOrganizers.map( function() {
+		return this.value;
+	} ).get();
+};
+
+/**
+ * Get the organizer IDs that are filtered from block settings.
+ *
+ * @since 3.19.0
+ *
+ * @return {string[]} Organizer IDs set in the block settings.
+ */
+SugarCalendarBlocks.Controls.prototype.getOrganizersFilter = function() {
+	const $organizerFilters = this.$formContainer.find( 'input[name="sc_organizers_filter"]' );
+
+	if ( $organizerFilters.length <= 0 ) {
+		return [];
+	}
+
+	const organizerFilters = $organizerFilters.val();
+
+	if ( organizerFilters.length <= 0 ) {
+		return [];
+	}
+
+	return organizerFilters.split( ',' );
+};
+
+/**
  * Event callback for searching events.
  *
  * @since 3.1.0

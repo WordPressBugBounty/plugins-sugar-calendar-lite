@@ -7,6 +7,7 @@ use DateInterval;
 use DatePeriod;
 use DateTime;
 use Sugar_Calendar\Block\Common\AbstractBlock;
+use Sugar_Calendar\Block\Common\FilterIds;
 use Sugar_Calendar\Block\Common\Template;
 use Sugar_Calendar\Helper;
 use Sugar_Calendar\Helpers;
@@ -429,7 +430,7 @@ class Block extends AbstractBlock {
 	 */
 	public function get_no_events_msg() {
 
-		$has_active_filter = ! empty( $this->get_search_term() ) || ! empty( $this->get_calendars() );
+		$has_active_filter = ! empty( $this->get_search_term() ) || ! empty( FilterIds::calendars( $this->get_attributes() ) );
 
 		// Past events mode messages.
 		if ( $this->show_past_only ) {
@@ -492,13 +493,8 @@ class Block extends AbstractBlock {
 			$max_number_of_events = $settings_attrs['maximumEventsToShow'];
 		}
 
-		// Handle various edge cases.
-		if (
-			// If events per page isn't provided, use the maximum number of events to show.
-			( empty( $events_per_page ) && ! empty( $max_number_of_events ) ) ||
-			// If events per page is greater than the maximum number of events to show, use the maximum number of events to show.
-			( ! empty( $events_per_page ) && $events_per_page > $max_number_of_events )
-		) {
+		// No page size, or one larger than the cap: show up to the cap on one page.
+		if ( empty( $events_per_page ) || $events_per_page > $max_number_of_events ) {
 			$events_per_page = $max_number_of_events;
 		}
 
@@ -508,13 +504,14 @@ class Block extends AbstractBlock {
 		 * @since 3.4.0
 		 * @since 3.6.0 Changed the value to use `$settings_attrs['maximumEventsToShow']`.
 		 * @since 3.8.0 Allow `$max_number_of_events` to be any int > 0.
+		 * @since 3.19.0 The first argument is the resolved cap, 30 when the attribute is 0 or empty.
 		 *
 		 * @param int   $quantity       The quantity of different events to fetch.
 		 * @param array $settings_attrs The block attributes.
 		 */
 		$max_number_of_events = apply_filters( // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
 			'sugar_calendar_event_list_block_upcoming_events_max_number_of_events',
-			$settings_attrs['maximumEventsToShow'],
+			$max_number_of_events,
 			$settings_attrs
 		);
 
@@ -525,7 +522,7 @@ class Block extends AbstractBlock {
 
 		$args = [
 			'number'         => $events_to_fetch,
-			'calendar_ids'   => $this->get_calendars(),
+			'calendar_ids'   => FilterIds::calendars( $this->get_attributes() ),
 			'search'         => $search_term,
 			'offset'         => ( $page - 1 ) * $events_per_page,
 			'show_past_only' => false,
@@ -547,7 +544,7 @@ class Block extends AbstractBlock {
 		 * @param array $args       The query arguments.
 		 * @param array $attributes The block attributes.
 		 */
-		$args = apply_filters( // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
+		$args = (array) apply_filters( // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
 			'sugar_calendar_event_list_block_upcoming_events_args',
 			$args,
 			$this->get_attributes()
@@ -568,6 +565,8 @@ class Block extends AbstractBlock {
 			$this->get_attributes()
 		);
 
+		$this->has_previous_events = ( $page > 1 );
+
 		// If we found no events by this point, return an empty array.
 		if ( empty( $upcoming_events ) ) {
 			return [];
@@ -576,29 +575,39 @@ class Block extends AbstractBlock {
 		/*
 		 * We set `$upcoming_events` to get an additional 1 entry to check if there are more events
 		 */
-		if ( count( $upcoming_events ) >= $events_to_fetch ) {
+		if ( count( $upcoming_events ) > $events_to_fetch ) {
 			$upcoming_events           = array_slice( $upcoming_events, 0, $events_to_fetch );
 			$this->has_upcoming_events = true;
+		} elseif ( count( $upcoming_events ) === $events_to_fetch ) {
+			// An event in two selected calendars or tags comes back once per match and the
+			// copies are merged, so the extra row can go missing. Ask for the next page instead.
+			$next_page_args = array_merge(
+				$args,
+				[
+					'number' => 1,
+					'offset' => $args['offset'] + $events_per_page,
+				]
+			);
+
+			$this->has_upcoming_events = ! empty( Helpers::get_upcoming_events_list_with_recurring( $next_page_args, $this->get_attributes() ) );
 		}
 
-		$upcoming_dates       = [];
 		$upcoming_events_list = [];
 
 		foreach ( $upcoming_events as $upcoming_event ) {
-			$event_date = $upcoming_event->start_date( 'Y-m-d' );
-
-			if ( ! isset( $upcoming_events_list[ $event_date ] ) ) {
-				$upcoming_events_list[ $event_date ] = [];
-				$upcoming_dates[]                    = $upcoming_event->start_dto;
-			}
-
-			$upcoming_events_list[ $event_date ][] = $upcoming_event;
+			$upcoming_events_list[ $upcoming_event->start_date( 'Y-m-d' ) ][] = $upcoming_event;
 		}
 
-		$this->upcoming_period = $upcoming_dates;
+		// The first event's start on each day, in date order.
+		$this->upcoming_period = array_values(
+			array_map(
+				static function ( $events_on_day ) {
 
-		// Set pagination flags based on displayed events count.
-		$this->has_previous_events = ( $page > 1 );
+					return $events_on_day[0]->start_dto;
+				},
+				$upcoming_events_list
+			)
+		);
 
 		// Check if we've reached the maximum events limit.
 		$total_events_displayed = $events_displayed_so_far + count( $upcoming_events );

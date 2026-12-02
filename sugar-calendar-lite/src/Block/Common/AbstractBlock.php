@@ -129,6 +129,7 @@ abstract class AbstractBlock {
 	 * Constructor.
 	 *
 	 * @since 3.0.0
+	 * @since 3.19.0 Ignore an AJAX date outside 9999-12-31.
 	 *
 	 * @param array $attributes Block attributes.
 	 */
@@ -140,7 +141,11 @@ abstract class AbstractBlock {
 			$this->is_ajax() &&
 			! empty( $this->attributes['day'] ) &&
 			! empty( $this->attributes['month'] ) &&
-			! empty( $this->attributes['year'] )
+			! empty( $this->attributes['year'] ) &&
+			// An out-of-range part rolls gmmktime() past year 9999, which builds a grid of millions of days.
+			absint( $this->attributes['day'] ) <= 31 &&
+			absint( $this->attributes['month'] ) <= 12 &&
+			absint( $this->attributes['year'] ) <= 9999
 		) {
 
 			// We always consider the 1st day in monthly display.
@@ -248,19 +253,13 @@ abstract class AbstractBlock {
 	 *
 	 * @since 3.0.0
 	 * @since 3.2.0 Support filtering by Block Settings.
+	 * @since 3.19.0 Always return a list of IDs: block markup written by hand can hold a string.
 	 *
-	 * @return array
+	 * @return int[]
 	 */
 	public function get_calendars() {
 
-		$attributes = $this->get_attributes();
-		$calendars  = ! empty( $attributes['calendars'] ) ? $attributes['calendars'] : [];
-
-		if ( empty( $calendars ) && ! empty( $attributes['calendarsFilter'] ) ) {
-			return $attributes['calendarsFilter'];
-		}
-
-		return $calendars;
+		return FilterIds::calendars( $this->get_attributes() );
 	}
 
 	/**
@@ -273,21 +272,7 @@ abstract class AbstractBlock {
 	 */
 	public function get_venues() {
 
-		$attributes = $this->get_attributes();
-		$venue_ids  = ! empty( $attributes['venues'] ) ? $attributes['venues'] : [];
-
-		if ( empty( $venue_ids ) && ! empty( $attributes['venuesFilter'] ) ) {
-			$venue_ids = $attributes['venuesFilter'];
-		}
-
-		/**
-		 * Filter the venue IDs.
-		 *
-		 * @since 3.4.0
-		 *
-		 * @param array $venue_ids Venue IDs.
-		 */
-		return apply_filters( 'sugar_calendar_blocks_get_venues_filter', $venue_ids );
+		return FilterIds::venues( $this->get_attributes() );
 	}
 
 	/**
@@ -299,21 +284,7 @@ abstract class AbstractBlock {
 	 */
 	public function get_speakers() {
 
-		$attributes  = $this->get_attributes();
-		$speaker_ids = ! empty( $attributes['speakers'] ) ? $attributes['speakers'] : [];
-
-		if ( empty( $speaker_ids ) && ! empty( $attributes['speakersFilter'] ) ) {
-			$speaker_ids = $attributes['speakersFilter'];
-		}
-
-		/**
-		 * Filter the speaker IDs.
-		 *
-		 * @since 3.7.0
-		 *
-		 * @param array $speaker_ids Speaker IDs.
-		 */
-		return apply_filters( 'sugar_calendar_blocks_get_speakers_filter', $speaker_ids );
+		return FilterIds::speakers( $this->get_attributes() );
 	}
 
 	/**
@@ -325,24 +296,7 @@ abstract class AbstractBlock {
 	 */
 	public function get_tags() {
 
-		$attributes = $this->get_attributes();
-		$tags       = ! empty( $attributes['tags'] ) ? $attributes['tags'] : [];
-
-		if ( empty( $tags ) && ! empty( $attributes['tagsFilter'] ) ) {
-			$tags = $attributes['tagsFilter'];
-		}
-
-		// Apply absint to each tag ID.
-		$tags = array_map( 'absint', $tags );
-
-		/**
-		 * Filter the tag IDs.
-		 *
-		 * @since 3.7.0
-		 *
-		 * @param array $tags Tag IDs.
-		 */
-		return apply_filters( 'sugar_calendar_block_common_abstract_block_get_tags', $tags );
+		return FilterIds::tags( $this->get_attributes() );
 	}
 
 	/**
@@ -756,14 +710,14 @@ abstract class AbstractBlock {
 		}
 
 		// Display all calendars if no calendars are selected from block settings.
-		if ( empty( $this->get_calendars() ) ) {
+		if ( empty( FilterIds::calendars( $this->get_attributes() ) ) ) {
 			return $calendars;
 		}
 
 		$selected_calendars = array_filter(
 			$calendars,
 			function( $calendar ) {
-				return in_array( $calendar->term_id, $this->get_calendars(), true );
+				return in_array( $calendar->term_id, FilterIds::calendars( $this->get_attributes() ), true );
 			}
 		);
 
@@ -804,14 +758,14 @@ abstract class AbstractBlock {
 		}
 
 		// Display all tags if no tags are selected from block settings.
-		if ( empty( $this->get_tags() ) ) {
+		if ( empty( FilterIds::tags( $this->get_attributes() ) ) ) {
 			return $tags;
 		}
 
 		$selected_tags = array_filter(
 			$tags,
 			function ( $tag ) {
-				return in_array( $tag->term_id, $this->get_tags(), true );
+				return in_array( $tag->term_id, FilterIds::tags( $this->get_attributes() ), true );
 			}
 		);
 
@@ -858,16 +812,17 @@ abstract class AbstractBlock {
 		$start_period_range = $calendar_period->getStartDate();
 		$end_period_range   = $calendar_period->getEndDate();
 
-		if ( $this->get_visitor_timezone() ) {
+		if ( TimezoneConversionHelper::converts_times( $this ) ) {
 			$start_period_range = $start_period_range->modify( '-1 day' );
 			$end_period_range   = $end_period_range->modify( '+1 day' );
 		}
 
-		$block_categories = array_map( 'absint', $this->get_calendars() );
+		$block_categories = array_map( 'absint', FilterIds::calendars( $this->get_attributes() ) );
 		$search_term      = $this->get_search_term();
-		$block_tags       = $this->get_tags();
-		$block_venues     = $this->get_venues();
-		$block_speakers   = $this->get_speakers();
+		$block_tags       = FilterIds::tags( $this->get_attributes() );
+		$block_venues     = FilterIds::venues( $this->get_attributes() );
+		$block_speakers   = FilterIds::speakers( $this->get_attributes() );
+		$block_organizers = FilterIds::organizers( $this->get_attributes() );
 		$featured_only    = $this->is_featured_only();
 
 		// Get all the events on the calendar period.
@@ -881,6 +836,7 @@ abstract class AbstractBlock {
 				'venues'       => $block_venues,
 				'tags'         => $block_tags,
 				'speakers'     => $block_speakers,
+				'organizers'   => $block_organizers,
 				'has_password' => false,
 				'block_query'  => true,
 				'featured'     => $featured_only,
@@ -903,6 +859,7 @@ abstract class AbstractBlock {
 		 * @param int[]                   $tags               The tags to filter the occurrences.
 		 * @param int[]                   $speakers           The speakers to filter the occurrences.
 		 * @param bool                    $featured_only      Whether to only include featured events.
+		 * @param int[]                   $organizers         The organizers to filter the occurrences.
 		 */
 		$calendar_events = apply_filters(
 			'sugar_calendar_block_common_abstract_block_get_week_events',
@@ -914,10 +871,9 @@ abstract class AbstractBlock {
 			$block_venues,
 			$block_tags,
 			$block_speakers,
-			$featured_only
+			$featured_only,
+			$block_organizers
 		);
-
-		$this->has_events_for_week = ! empty( $calendar_events );
 
 		// Let's build the calendar.
 		foreach ( $calendar_period as $d ) {
@@ -929,6 +885,9 @@ abstract class AbstractBlock {
 				$this->get_visitor_timezone()
 			);
 		}
+
+		// Counted after the per-day filter: the visitor time zone range reaches a day past each end of the week.
+		$this->has_events_for_week = ! empty( array_filter( $events ) );
 
 		return $events;
 	}

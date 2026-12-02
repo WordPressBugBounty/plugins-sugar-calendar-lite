@@ -3,6 +3,7 @@
 namespace Sugar_Calendar\Admin\Pages;
 
 use Sugar_Calendar\Admin\PageAbstract;
+use Sugar_Calendar\Admin\Pages\Terms\TermMessages;
 use Sugar_Calendar\Helpers\UI;
 use Sugar_Calendar\Helpers\WP;
 use WP_Term;
@@ -115,6 +116,7 @@ abstract class CalendarAbstract extends PageAbstract {
 	 * Register page hooks.
 	 *
 	 * @since 3.0.0
+	 * @since 3.19.0 Drops the error code from the address bar.
 	 */
 	public function hooks() {
 
@@ -122,6 +124,7 @@ abstract class CalendarAbstract extends PageAbstract {
 		add_filter( 'screen_options_show_screen', '__return_false' );
 		add_filter( 'term_updated_messages', [ $this, 'calendar_updated_messages' ] );
 		add_action( 'admin_notices', [ $this, 'admin_notices' ] );
+		add_filter( 'removable_query_args', [ TermMessages::class, 'add_removable_query_arg' ] );
 		add_action( 'add_meta_boxes', [ $this, 'add_meta_boxes' ] );
 		add_action( 'sugar_calendar_admin_area_enqueue_assets', [ $this, 'enqueue_assets' ] );
 	}
@@ -169,6 +172,7 @@ abstract class CalendarAbstract extends PageAbstract {
 	 * Output create/update messages.
 	 *
 	 * @since 3.0.0
+	 * @since 3.19.0 Adds the reason of a failed save.
 	 *
 	 * @return void
 	 */
@@ -182,7 +186,7 @@ abstract class CalendarAbstract extends PageAbstract {
 		if ( $message !== false ) {
 			$class = ( isset( $_REQUEST['error'] ) ) ? WP::ADMIN_NOTICE_ERROR : WP::ADMIN_NOTICE_SUCCESS;
 
-			WP::add_admin_notice( $message, $class );
+			WP::add_admin_notice( TermMessages::append_error_reason( (string) $message ), $class );
 		}
 
 		WP::display_admin_notices();
@@ -280,6 +284,7 @@ abstract class CalendarAbstract extends PageAbstract {
 	 * Output calendar settings fields.
 	 *
 	 * @since 3.0.0
+	 * @since 3.19.0 Shows the description as typed, not escaped twice.
 	 *
 	 * @return void
 	 */
@@ -338,7 +343,8 @@ abstract class CalendarAbstract extends PageAbstract {
 					[
 						'name'        => 'description',
 						'id'          => 'tag-description',
-						'value'       => $this->term->description,
+						// The edit context already escaped it, and the textarea escapes again.
+						'value'       => wp_specialchars_decode( $this->term->description, ENT_QUOTES ),
 						'description' => $tax->labels->desc_field_description,
 						'preserved'   => true,
 					],

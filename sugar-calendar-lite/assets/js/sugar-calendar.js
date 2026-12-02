@@ -1080,6 +1080,24 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 	}
 
 	/**
+	 * Get the organizer IDs that are checked.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @return {string[]} Checked organizer IDs.
+	 */
+	CalendarBlock.prototype.getOrganizerIds = function() {
+		const organizerIds = [];
+
+		this.$mainContainer.find( '.sugar-calendar-block__popover__calendar_selector__container__options__val__organizer:checked' )
+			.each( function() {
+				organizerIds.push( $( this ).val() );
+			} );
+
+		return organizerIds;
+	};
+
+	/**
 	 * Get the calendar IDs that are filtered from block settings.
 	 *
 	 * @since 3.2.0
@@ -1147,6 +1165,29 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 
 		return speakerFilters.split( ',' );
 	}
+
+	/**
+	 * Get the organizer IDs that are filtered from block settings.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @return {string[]} Organizer IDs set in the block settings.
+	 */
+	CalendarBlock.prototype.getOrganizersFilter = function() {
+		const $organizerFilters = this.$formContainer.find( 'input[name="sc_organizers_filter"]' );
+
+		if ( $organizerFilters.length <= 0 ) {
+			return [];
+		}
+
+		const organizerFilters = $organizerFilters.val();
+
+		if ( organizerFilters.length <= 0 ) {
+			return [];
+		}
+
+		return organizerFilters.split( ',' );
+	};
 
 	/**
 	 * Get the tag IDs that are checked.
@@ -1251,9 +1292,11 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 			calendars: this.getCalendarIds(),
 			venues: this.getVenuesIds(),
 			speakers: this.getSpeakerIds(),
+			organizers: this.getOrganizerIds(),
 			calendarsFilter: this.getCalendarsFilter(),
 			venuesFilter: this.getVenuesFilter(),
 			speakersFilter: this.getSpeakersFilter(),
+			organizersFilter: this.getOrganizersFilter(),
 			tags: this.getTagIds(),
 			tagsFilter: this.getTagsFilter(),
 			featuredOnly: this.getFeaturedOnly(),
@@ -1486,12 +1529,12 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 								)
 							) {
 								$evt.removeClass( 'sugar-calendar-block__calendar-month__cell-hide' );
-								overflowEventIds.push( $evt.data( 'eventid' ) );
+								overflowEventIds.push( $evt.attr( 'data-cellkey' ) );
 							} else {
 								$evt.addClass( 'sugar-calendar-block__calendar-month__cell-hide' );
 
 								// Hide spacer as well.
-								$calendarMonth.find( `.sugar-calendar-block__calendar-month__spacer-eventid-${$evt.data( 'eventid' )}` )
+								$calendarMonth.find( `.sugar-calendar-block__calendar-month__spacer-eventid-${ $evt.attr( 'data-cellkey' ) }` )
 									.addClass( 'sugar-calendar-block__calendar-month__cell-hide' );
 							}
 						} );
@@ -1519,7 +1562,7 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 		should_return_events_ids = false
 	) {
 
-		let event_ids_to_display = [];
+		let eventIdsToDisplay = [];
 
 		this.$mainContainer.find( col_class ).each( ( index, col ) => {
 			let $col = $( col );
@@ -1540,7 +1583,7 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 						$( time_of_day ).filter( $evt.data( 'daydiv' ) ).length > 0
 					) {
 						if ( should_return_events_ids ) {
-							event_ids_to_display = pushUnique( event_ids_to_display, $evt.data( 'eventid' ) );
+							eventIdsToDisplay = pushUnique( eventIdsToDisplay, $evt.attr( 'data-cellkey' ) );
 						} else {
 							$evt.removeClass( 'sugar-calendar-block__calendar-month__cell-hide' );
 						}
@@ -1553,7 +1596,7 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 			}
 		})
 
-		return event_ids_to_display;
+		return eventIdsToDisplay;
 	}
 
 	/**

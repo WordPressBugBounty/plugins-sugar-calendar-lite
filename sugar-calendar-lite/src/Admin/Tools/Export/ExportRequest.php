@@ -37,6 +37,24 @@ final class ExportRequest {
 	const FORMATS = [ 'json', 'csv' ];
 
 	/**
+	 * Posted field that names the download, in place of "export".
+	 *
+	 * @since 3.19.0
+	 *
+	 * @var string
+	 */
+	const NAME_FIELD = 'sc_admin_tools_export_name';
+
+	/**
+	 * Download name slug, `export` by default.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @var string
+	 */
+	private $name = 'export';
+
+	/**
 	 * Selected data-type keys.
 	 *
 	 * @since 3.13.0
@@ -176,12 +194,16 @@ final class ExportRequest {
 			self::read_date( 'sc_admin_tools_export_date_end' )
 		);
 
-		return new self(
+		$request = new self(
 			$keys,
 			in_array( $format, self::FORMATS, true ) ? $format : self::FORMATS[0],
 			$date_start,
 			$date_end
 		);
+
+		$request->name = self::read_name();
+
+		return $request;
 	}
 
 	/**
@@ -246,7 +268,24 @@ final class ExportRequest {
 			'format'     => $this->format,
 			'date_start' => $this->date_start,
 			'date_end'   => $this->date_end,
+			'name'       => $this->name,
 		];
+	}
+
+	/**
+	 * Read the posted download name as a key, so it is safe in the file name header.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @return string
+	 */
+	private static function read_name(): string {
+
+		// Nonce + capability are enforced by verify() before this runs.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$name = isset( $_POST[ self::NAME_FIELD ] ) ? sanitize_key( wp_unslash( $_POST[ self::NAME_FIELD ] ) ) : '';
+
+		return $name !== '' ? $name : 'export';
 	}
 
 	/**

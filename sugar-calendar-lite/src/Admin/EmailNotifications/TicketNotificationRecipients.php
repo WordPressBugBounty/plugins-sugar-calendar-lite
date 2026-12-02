@@ -310,12 +310,25 @@ class TicketNotificationRecipients {
 	 */
 	private function is_allowed_global_default_callback( $function, array $callback ): bool {
 
+		/**
+		 * Filters the query-default callbacks ticket lookups may run past, class name => method name.
+		 *
+		 * Add one only when it sets a variable that order, ticket and attendee queries ignore.
+		 *
+		 * @since 3.19.0
+		 *
+		 * @param string[] $callbacks Class name => method name.
+		 */
+		$allowed = (array) apply_filters(
+			'sugar_calendar_admin_email_notifications_ticket_notification_recipients_safe_query_defaults',
+			[ self::ALLOWED_GLOBAL_DEFAULT_CALLBACK_CLASS => self::ALLOWED_GLOBAL_DEFAULT_CALLBACK_METHOD ]
+		);
+
 		return (
 			is_array( $function ) &&
 			count( $function ) === 2 &&
 			is_object( $function[0] ) &&
-			get_class( $function[0] ) === self::ALLOWED_GLOBAL_DEFAULT_CALLBACK_CLASS &&
-			$function[1] === self::ALLOWED_GLOBAL_DEFAULT_CALLBACK_METHOD &&
+			( $allowed[ get_class( $function[0] ) ] ?? null ) === $function[1] &&
 			( $callback['accepted_args'] ?? null ) === 1
 		);
 	}

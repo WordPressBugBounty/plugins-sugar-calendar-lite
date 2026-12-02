@@ -99,6 +99,15 @@ class TecIdMap implements IdMap {
 	const VENUES_TABLE = 'sc_migrate_tec_venues';
 
 	/**
+	 * DB table used to keep track of the organizers migrated.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @var string
+	 */
+	const ORGANIZERS_TABLE = 'sc_migrate_tec_organizers';
+
+	/**
 	 * DB table used to keep track of the tags migrated.
 	 *
 	 * @since 3.7.0
@@ -158,6 +167,13 @@ class TecIdMap implements IdMap {
 			'tec'     => 'tec_venue_id',
 			'sc'      => 'sc_venue_id',
 			'columns' => [ 'tec_venue_id', 'sc_venue_id' ],
+			'key'     => null,
+		],
+		'organizers' => [
+			'table'   => self::ORGANIZERS_TABLE,
+			'tec'     => 'tec_organizer_id',
+			'sc'      => 'sc_organizer_id',
+			'columns' => [ 'tec_organizer_id', 'sc_organizer_id' ],
 			'key'     => null,
 		],
 		'tags'       => [

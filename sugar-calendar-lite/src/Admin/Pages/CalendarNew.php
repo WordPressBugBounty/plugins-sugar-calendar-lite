@@ -3,6 +3,8 @@
 namespace Sugar_Calendar\Admin\Pages;
 
 use stdClass;
+use Sugar_Calendar\Admin\Pages\Terms\TermForm;
+use Sugar_Calendar\Admin\Pages\Terms\TermMessages;
 use Sugar_Calendar\Helpers\UI;
 use WP_Term;
 use Sugar_Calendar\Helpers\Helpers;
@@ -114,17 +116,25 @@ class CalendarNew extends CalendarAbstract {
 	 * Output the form hidden fields.
 	 *
 	 * @since 3.0.0
+	 * @since 3.19.0 Adds the `screen` field WordPress's add-tag handler reads.
 	 *
 	 * @return void
 	 */
 	public function form_hidden_fields() {
 
-		$taxonomy = sugar_calendar_get_calendar_taxonomy_id();
-		?>
-        <input type="hidden" name="action" value="add-tag"/>
-        <input type="hidden" name="taxonomy" value="<?php echo esc_attr( $taxonomy ); ?>"/>
-		<?php wp_nonce_field( 'add-tag', '_wpnonce_add-tag' ); ?>
-		<?php
+		TermForm::render_add_hidden_fields( sugar_calendar_get_calendar_taxonomy_id() );
+	}
+
+	/**
+	 * Enqueue assets, and the background save of the form.
+	 *
+	 * @since 3.19.0
+	 */
+	public function enqueue_assets() {
+
+		parent::enqueue_assets();
+
+		TermMessages::enqueue_add_script( self::get_calendar_updated_messages(), Calendars::get_after_success_redirect_url() );
 	}
 
 	/**

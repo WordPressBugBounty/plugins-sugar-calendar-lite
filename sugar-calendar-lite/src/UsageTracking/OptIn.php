@@ -40,7 +40,7 @@ class OptIn {
 	 *
 	 * @param State|null $state Checklist State; a fresh instance when omitted.
 	 */
-	public function __construct( State $state = null ) {
+	public function __construct( ?State $state = null ) {
 
 		$this->state = $state ?? new State();
 	}

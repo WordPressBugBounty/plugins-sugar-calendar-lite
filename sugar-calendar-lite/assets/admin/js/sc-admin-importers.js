@@ -50,6 +50,7 @@ const SCAdminImporters = window.SCAdminImporters || ( function( document, window
 			total_number_to_import: {
 				events: null,
 				venues: null,
+				organizers: null,
 				speakers: null,
 				tickets: null,
 				orders: null,
@@ -66,6 +67,7 @@ const SCAdminImporters = window.SCAdminImporters || ( function( document, window
 			number_of_success_import: {
 				events: 0,
 				venues: 0,
+				organizers: 0,
 				speakers: 0,
 				tickets: 0,
 				orders: 0,

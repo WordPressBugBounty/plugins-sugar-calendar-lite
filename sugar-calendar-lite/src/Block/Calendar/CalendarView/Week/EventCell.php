@@ -3,6 +3,8 @@
 namespace Sugar_Calendar\Block\Calendar\CalendarView\Week;
 
 use DateTimeImmutable;
+use DateTimeZone;
+use Sugar_Calendar\Block\Calendar\CalendarView\EventCellKey;
 use Sugar_Calendar\Block\Common\InterfaceView;
 use Sugar_Calendar\Block\Common\Template;
 use Sugar_Calendar\Block\Common\TimezoneConversionHelper;
@@ -277,10 +279,7 @@ class EventCell implements InterfaceView {
 
 		$classes   = [];
 		$classes[] = 'sugar-calendar-block__event-cell';
-		$classes[] = sprintf(
-			'sugar-calendar-block__calendar-week__event-cell--id-%d',
-			$this->get_event()->id
-		);
+		$classes[] = 'sugar-calendar-block__calendar-week__event-cell--id-' . EventCellKey::of( $this->get_event() );
 
 		if ( ! empty( $this->args['is_ajax'] ) && $this->args['is_ajax'] ) {
 			$classes[] = 'sugar-calendar-block__calendar-month__cell-hide';
@@ -561,7 +560,9 @@ class EventCell implements InterfaceView {
 	 */
 	private function calculate_durations( $start_dto, $end_dto ) {
 
-		$diff = $end_dto->diff( $start_dto );
+		// The grid is one row per wall-clock hour, so diff the wall-clock times: on a DST day elapsed time is an hour off.
+		$utc  = new DateTimeZone( 'UTC' );
+		$diff = ( new DateTimeImmutable( $end_dto->format( 'Y-m-d H:i:s' ), $utc ) )->diff( new DateTimeImmutable( $start_dto->format( 'Y-m-d H:i:s' ), $utc ) );
 
 		// Get start hour in 24-hour format.
 		$start_hour_pointer = intval( $start_dto->format( 'H' ) );

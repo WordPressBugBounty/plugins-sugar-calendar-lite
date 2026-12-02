@@ -2,6 +2,7 @@
 
 namespace Sugar_Calendar\Features\Tags\Admin\Pages;
 
+use Sugar_Calendar\Features\Tags\Admin\TagsBox;
 use Sugar_Calendar\Features\Tags\Common\Helpers;
 use Sugar_Calendar\Features\Tags\Common\Helpers as TagsHelpers;
 
@@ -11,6 +12,13 @@ use Sugar_Calendar\Features\Tags\Common\Helpers as TagsHelpers;
  * @since 3.7.0
  */
 abstract class EventAbstract {
+
+	/**
+	 * Marks a picker value as the name of a tag to create, so a name made of digits is not read as a term ID.
+	 *
+	 * @since 3.19.0
+	 */
+	const NEW_TAG_PREFIX = TagsBox::NEW_TAG_PREFIX;
 
 	/**
 	 * Additional localized scripts for the events page.
@@ -25,6 +33,7 @@ abstract class EventAbstract {
 
 		$localize_script['choicesjs_config'] = $this->get_choicesjs_column_config();
 		$localize_script['all_tags_choices'] = $this->get_all_tags_choices();
+		$localize_script['new_tag_prefix']   = self::NEW_TAG_PREFIX;
 		$localize_script['strings']          = $this->get_localize_strings();
 
 		return $localize_script;
@@ -40,26 +49,7 @@ abstract class EventAbstract {
 	 */
 	public function get_choicesjs_column_config() {
 
-		return [
-			'removeItemButton'  => true,
-			'shouldSort'        => false,
-			'loadingText'       => esc_html__( 'Loading...', 'sugar-calendar-lite' ),
-			'noResultsText'     => esc_html__( 'No results found', 'sugar-calendar-lite' ),
-			'noChoicesText'     => esc_html__( 'No tags to choose from', 'sugar-calendar-lite' ),
-			'itemSelectText'    => '',
-			'placeholderValue'  => TagsHelpers::get_tags_taxonomy_labels( 'name' ),
-			'searchEnabled'     => true,
-			'searchChoices'     => true,
-			'searchFloor'       => 1,
-			'searchResultLimit' => 100,
-			'searchFields'      => [ 'label' ],
-			'allowHTML'         => true,
-			'fuseOptions'       => [
-				'threshold' => 0.1,
-				'distance'  => 1000,
-				'location'  => 2,
-			],
-		];
+		return TagsBox::get_choicesjs_config( TagsHelpers::get_tags_taxonomy_labels( 'name' ) );
 	}
 
 	/**
@@ -73,28 +63,8 @@ abstract class EventAbstract {
 
 		static $choices = null;
 
-		if ( is_array( $choices ) ) {
-			return $choices;
-		}
-
-		$choices = [];
-
-		$tags = get_terms(
-			[
-				'taxonomy'   => Helpers::get_tags_taxonomy_id(),
-				'hide_empty' => false,
-			]
-		);
-
-		if ( ! is_wp_error( $tags ) && ! empty( $tags ) ) {
-			foreach ( $tags as $tag ) {
-				$choices[] = [
-					'value' => (string) $tag->term_id,
-					'slug'  => $tag->slug,
-					'label' => sanitize_term_field( 'name', $tag->name, $tag->term_id, Helpers::get_tags_taxonomy_id(), 'display' ),
-					'count' => (int) $tag->count,
-				];
-			}
+		if ( ! is_array( $choices ) ) {
+			$choices = TagsBox::get_choices( Helpers::get_tags_taxonomy_id() );
 		}
 
 		return $choices;
@@ -126,6 +96,9 @@ abstract class EventAbstract {
 			'select_events'        => esc_html__( 'Please select events to edit.', 'sugar-calendar-lite' ),
 			'cancel'               => esc_html__( 'Cancel', 'sugar-calendar-lite' ),
 			'save'                 => esc_html__( 'Save Changes', 'sugar-calendar-lite' ),
+			// Not HTML-escaped: the script sets it as an attribute, where an entity would be read out literally.
+			/* translators: %s - tag name. */
+			'remove_tag'           => __( 'Remove tag: %s', 'sugar-calendar-lite' ),
 		];
 	}
 
@@ -142,30 +115,7 @@ abstract class EventAbstract {
 	 */
 	public function get_tags_form( $tags, $name, $with_buttons = true ) {
 
-		$tags_options = $this->get_tags_options( $tags );
-
-		$name_attr = $name ? sprintf( 'name="%s"', esc_attr( $name ) ) : '';
-
-		$buttons = wp_sprintf(
-			'<i class="dashicons dashicons-dismiss sugar-calendar-column-tags-edit-cancel" title="%1$s"></i>
-			<i class="dashicons dashicons-yes-alt sugar-calendar-column-tags-edit-save" title="%2$s"></i>
-			<i class="sugar-calendar-spinner spinner sugar-calendar-hidden"></i>',
-			esc_attr__( 'Cancel', 'sugar-calendar-lite' ),
-			esc_attr__( 'Save changes', 'sugar-calendar-lite' )
-		);
-
-		// Tags select2 form.
-		return sprintf(
-			'<span class="choicesjs-select-wrap">
-				<div class="sugar-calendar-column-tags-form sugar-calendar-hidden">
-					<select %1$s multiple>%2$s</select>
-					%3$s
-				</div>
-			</span>',
-			$name_attr,
-			$tags_options,
-			$with_buttons ? $buttons : ''
-		);
+		return TagsBox::get_form( $tags, $name, $with_buttons );
 	}
 
 	/**
@@ -179,23 +129,7 @@ abstract class EventAbstract {
 	 */
 	public function get_tags_options( $tags ) {
 
-		$options = '';
-
-		if ( is_array( $tags ) && ! empty( $tags ) ) {
-			foreach ( $tags as $tag ) {
-				$options .= wp_sprintf( '<option value="%1$s" selected>%2$s</option>', $tag->term_id, $tag->name );
-			}
-		}
-
-		return wp_kses(
-			$options,
-			[
-				'option' => [
-					'value' => [],
-					'selected' => [],
-				],
-			]
-		);
+		return TagsBox::get_options( $tags );
 	}
 
 	/**
@@ -240,32 +174,11 @@ abstract class EventAbstract {
 		}
 
 		// Get tags data.
-		$tags_data = isset( $_POST['tags'] ) ? array_map( [ $this, 'ajax_sanitize_tag' ], (array) $_POST['tags'] ) : [];
-		$tag_ids   = [];
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- ajax_sanitize_tag() sanitizes both fields of each tag.
+		$tags_data = isset( $_POST['tags'] ) ? array_map( [ $this, 'ajax_sanitize_tag' ], wp_unslash( (array) $_POST['tags'] ) ) : [];
 
-		// Mirror the manage_terms capability the sc_event_tags taxonomy
-		// declares — wp_insert_term() does NOT enforce this on its own; the
-		// caller is responsible.
-		$can_create_terms = current_user_can( 'manage_event_calendars' );
-
-		// Process tags.
-		foreach ( $tags_data as $tag ) {
-
-			if ( isset( $tag['value'] ) && is_numeric( $tag['value'] ) ) {
-
-				// Existing tag.
-				$tag_ids[] = absint( $tag['value'] );
-
-			} elseif ( isset( $tag['label'] ) && $can_create_terms ) {
-
-				// New tag — only when the user actually has the cap.
-				$new_tag = wp_insert_term( sanitize_text_field( $tag['label'] ), Helpers::get_tags_taxonomy_id() );
-
-				if ( ! is_wp_error( $new_tag ) ) {
-					$tag_ids[] = $new_tag['term_id'];
-				}
-			}
-		}
+		// wp_insert_term() checks no capability, so creating a tag needs the manage_terms right the taxonomy declares.
+		$tag_ids = $this->get_tag_ids( array_map( [ $this, 'get_posted_tag_value' ], $tags_data ), current_user_can( 'manage_event_calendars' ) );
 
 		// Update event tags. Iterate $editable_events so we never touch an
 		// event the caller cannot edit.
@@ -352,5 +265,67 @@ abstract class EventAbstract {
 		];
 
 		return $tag;
+	}
+
+	/**
+	 * The picker value of a tag the AJAX save received: its term ID, or its label marked as a new tag.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @param array $tag Sanitized `value` and `label`.
+	 *
+	 * @return string
+	 */
+	private function get_posted_tag_value( $tag ) {
+
+		return is_numeric( $tag['value'] ) ? $tag['value'] : self::NEW_TAG_PREFIX . $tag['label'];
+	}
+
+	/**
+	 * Turn the values a Tags picker posted into term IDs, creating the tags it names when allowed.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @param string[] $values     Term IDs, and names of tags to create, unslashed.
+	 * @param bool     $can_create Whether the user may create tags.
+	 *
+	 * @return int[]
+	 */
+	protected function get_tag_ids( array $values, $can_create ) {
+
+		$tag_ids = [];
+
+		foreach ( $values as $value ) {
+
+			if ( is_numeric( $value ) ) {
+				$tag_ids[] = absint( $value );
+			} elseif ( $can_create ) {
+				$tag_ids[] = $this->insert_tag( TagsBox::strip_new_tag_prefix( $value ) );
+			}
+		}
+
+		return array_values( array_filter( $tag_ids ) );
+	}
+
+	/**
+	 * Create a tag, or find the existing tag WordPress matches to the name.
+	 *
+	 * @since 3.19.0
+	 *
+	 * @param string $name Tag name, unslashed.
+	 *
+	 * @return int Term ID, or 0 when no tag could be created.
+	 */
+	private function insert_tag( $name ) {
+
+		// wp_insert_term() unslashes the name it gets, which drops a backslash from an unslashed one.
+		$term = wp_insert_term( wp_slash( $name ), Helpers::get_tags_taxonomy_id() );
+
+		if ( ! is_wp_error( $term ) ) {
+			return (int) $term['term_id'];
+		}
+
+		// WordPress matches tag names without regard to case, so "jazz" finds "Jazz".
+		return $term->get_error_code() === 'term_exists' ? (int) $term->get_error_data() : 0;
 	}
 }
