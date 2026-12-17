@@ -74,7 +74,7 @@ class SettingsZapierTab extends Settings {
 				);
 
 				printf(
-					'<p class="desc">%1$s</p>',
+					'<p class="desc sc-page-description sc:text-[var(--sc-text-primary,#2c3338)]">%1$s</p>',
 					esc_html__( 'Zapier lets you connect Sugar Calendar with thousands of the most popular apps, so you can automate your work and have more time for what matters most.', 'sugar-calendar-lite' )
 				);
 

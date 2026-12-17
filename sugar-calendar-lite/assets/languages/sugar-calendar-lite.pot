@@ -6,19 +6,19 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-01T17:03:32+00:00\n"
-"Project-Id-Version: Sugar Calendar (Lite) 3.19.0\n"
+"POT-Creation-Date: 2026-12-17T14:20:24+00:00\n"
+"Project-Id-Version: Sugar Calendar (Lite) 3.20.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sugar-calendar-lite\n"
 "X-Domain: sugar-calendar-lite\n"
-"X-Generator: WP-CLI 3.0.0\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #. Author of the plugin
 #: sugar-calendar.php:3
 #: sugar-calendar.php:6
-#: src/Admin/Area.php:360
-#: src/Admin/Tools/DashboardWidget.php:120
-#: src/Block/Calendar/Loader.php:523
+#: src/Admin/Area.php:361
+#: src/Admin/Tools/DashboardWidget.php:124
+#: src/Block/Calendar/Loader.php:472
 #: src/Integrations/Elementor/Elementor.php:211
 #: src/SetupWizard/SetupWizardLandingPage.php:72
 #: src/SetupWizard/SetupWizardLandingPage.php:83
@@ -56,10 +56,10 @@ msgstr ""
 #: includes/admin/general.php:233
 #: includes/admin/help.php:34
 #: includes/admin/nav.php:25
-#: src/Admin/Area.php:361
+#: src/Admin/Area.php:362
 #: src/Admin/Dashboard/StatCards.php:64
-#: src/Admin/Events/Tables/Base.php:450
-#: src/Admin/Events/Tables/Base.php:3778
+#: src/Admin/Events/Tables/Base.php:468
+#: src/Admin/Events/Tables/Base.php:3765
 #: src/Admin/Pages/Calendars.php:474
 #: src/Admin/Pages/Events.php:53
 #: src/Admin/Pages/Events.php:157
@@ -254,14 +254,14 @@ msgstr ""
 #: includes/post/functions.php:132
 #: src/Admin/Dashboard/Widgets/UpcomingEvents.php:265
 #: src/Admin/Events/Metaboxes/Event.php:714
-#: src/Admin/Events/Tables/Base.php:3217
+#: src/Admin/Events/Tables/Base.php:3214
 #: src/Admin/Events/Tables/Basic.php:963
 #: src/Admin/Events/Tables/Day.php:287
-#: src/Admin/Events/Tables/Week.php:460
-#: src/Admin/Tools/DashboardWidget.php:253
+#: src/Admin/Events/Tables/Week.php:462
+#: src/Admin/Tools/DashboardWidget.php:257
 #: src/Block/Calendar/templates/week/multi-and-all-day-events-rows.php:43
 #: src/Block/Common/templates/popovers.php:147
-#: src/Helpers.php:654
+#: src/Helpers.php:571
 #: src/Integrations/Ai/Funnels.php:253
 msgid "All Day"
 msgstr ""
@@ -287,7 +287,7 @@ msgid "Protected"
 msgstr ""
 
 #: includes/admin/help.php:133
-#: src/Admin/Events/Tables/Base.php:535
+#: src/Admin/Events/Tables/Base.php:553
 #: src/Admin/Tools/ShortcodeHelper.php:90
 #: src/Block/Calendar/CalendarView/Block.php:92
 #: src/Integrations/Elementor/CalendarWidget.php:193
@@ -359,8 +359,8 @@ msgid "<code>0</code> through <code>365</code>"
 msgstr ""
 
 #: includes/admin/help.php:189
-#: src/Admin/Events/Tables/Base.php:534
-#: src/Admin/Events/Tables/Month.php:113
+#: src/Admin/Events/Tables/Base.php:552
+#: src/Admin/Events/Tables/Month.php:115
 #: src/Admin/Tools/ShortcodeHelper.php:89
 #: src/Block/Calendar/CalendarView/Block.php:91
 #: src/Integrations/Elementor/CalendarWidget.php:192
@@ -377,7 +377,7 @@ msgstr ""
 
 #: includes/admin/help.php:213
 #: includes/themes/legacy/calendar.php:159
-#: src/Admin/Events/Tables/Base.php:533
+#: src/Admin/Events/Tables/Base.php:551
 #: src/Admin/Tools/ShortcodeHelper.php:88
 #: src/Block/Calendar/CalendarView/Block.php:90
 #: src/Integrations/Elementor/CalendarWidget.php:191
@@ -768,6 +768,8 @@ msgid "Add New"
 msgstr ""
 
 #: includes/admin/menu.php:101
+#: src/Admin/Events/Tables/DayOverflow.php:100
+#: src/Admin/WhatsNew/WhatsNew.php:185
 msgid "Close"
 msgstr ""
 
@@ -822,13 +824,13 @@ msgid "Event draft updated."
 msgstr ""
 
 #: includes/admin/screen-options.php:117
-#: src/Admin/Events/Tables/Base.php:3875
+#: src/Admin/Events/Tables/Base.php:3862
 #: src/Admin/Pages/SettingsGeneralTab.php:91
 msgid "Maximum Events"
 msgstr ""
 
 #: includes/admin/screen-options.php:126
-#: src/Admin/Events/Tables/Base.php:3933
+#: src/Admin/Events/Tables/Base.php:3920
 #: src/Admin/Pages/SettingsGeneralTab.php:107
 msgid "Start of Week"
 msgstr ""
@@ -875,9 +877,9 @@ msgid "Floating"
 msgstr ""
 
 #: includes/admin/screen-options.php:248
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:193
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:603
-#: src/Features/Tags/Admin/Pages/Events.php:284
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:212
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:639
+#: src/Features/Tags/Admin/Pages/Events.php:274
 msgid "Update"
 msgstr ""
 
@@ -915,9 +917,9 @@ msgid "Sugar Calendar needs to perform an upgrade. Click <a href=\"%s\">here</a>
 msgstr ""
 
 #: includes/classes/database/events/Row.php:672
-#: includes/common/Features/EventTicketing/includes/common/functions.php:2171
-#: includes/common/Features/EventTicketing/includes/common/functions.php:2201
-#: includes/themes/legacy/event-display.php:165
+#: includes/common/Features/EventTicketing/includes/common/functions.php:2199
+#: includes/common/Features/EventTicketing/includes/common/functions.php:2229
+#: includes/themes/legacy/event-display.php:175
 #: includes/themes/legacy/events-list.php:216
 #: src/Admin/EmailNotifications.php:630
 #: src/Emails/AdminOrderRecord.php:341
@@ -952,11 +954,11 @@ msgstr ""
 msgid "Classic Editor"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/Feature.php:469
+#: includes/common/Features/EventTicketing/Feature.php:484
 msgid "Ticket Receipt"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/Feature.php:487
+#: includes/common/Features/EventTicketing/Feature.php:502
 msgid "Ticket Details"
 msgstr ""
 
@@ -981,14 +983,14 @@ msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/admin/meta-box.php:28
 #: includes/common/Features/EventTicketing/includes/admin/meta-box.php:57
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:562
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:160
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:563
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:161
 #: includes/common/Features/EventTicketing/includes/admin/view.php:168
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:707
-#: includes/common/Features/EventTicketing/src/Admin/Area.php:76
-#: includes/common/Features/EventTicketing/src/Admin/Area.php:77
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:106
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:376
+#: includes/common/Features/EventTicketing/src/Admin/Area.php:73
+#: includes/common/Features/EventTicketing/src/Admin/Area.php:74
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:127
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:404
 #: includes/common/Features/EventTicketing/src/Admin/Pages/Tickets.php:26
 #: includes/common/Features/EventTicketing/src/Admin/Pages/Tickets.php:109
 #: includes/common/Features/EventTicketing/src/Admin/Pages/Tickets.php:156
@@ -1118,117 +1120,118 @@ msgid "Orders"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:290
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:288
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:289
 #: src/Admin/Events/Metaboxes/Event.php:745
 #: src/Admin/Events/Metaboxes/Event.php:825
-#: src/Block/EventList/EventListView/EventView.php:179
-#: src/Block/EventList/EventListView/EventView.php:190
-#: src/Block/EventList/EventListView/EventView.php:250
+#: src/Block/EventList/EventListView/EventView.php:212
+#: src/Block/EventList/EventListView/EventView.php:223
+#: src/Block/EventList/EventListView/EventView.php:283
 msgid "at"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:429
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:430
 msgid "Edit order"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:429
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:430
 #: src/Admin/Pages/Settings/Emails/EmailsList.php:83
 #: src/Admin/Tools/ScheduledImportsEducation.php:345
 msgid "Edit"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:452
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:540
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:374
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:725
-#: src/Admin/Events/Tables/Base.php:2677
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:453
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:541
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:375
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:738
+#: src/Admin/Events/Tables/Base.php:2705
 #: src/Admin/Events/Tables/Basic.php:491
 msgid "Restore"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:472
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:473
 msgid "Are you sure you want to permanently delete this order? This action cannot be undone."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:473
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:541
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:394
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:726
-#: src/Admin/Events/Tables/Base.php:2682
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:474
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:542
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:395
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:739
+#: src/Admin/Events/Tables/Base.php:2710
 #: src/Admin/Events/Tables/Basic.php:492
 msgid "Delete Permanently"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:493
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:494
 msgid "Move this order to the Trash"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:494
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:107
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:414
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:495
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:108
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:415
 #: includes/common/Features/EventTicketing/includes/common/functions.php:666
 msgid "Trash"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:543
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:728
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:544
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:741
 #: src/Admin/Events/Tables/Basic.php:497
+#: src/Admin/Pages/Events.php:467
 msgid "Move to Trash"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:561
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:562
 #: includes/common/Features/EventTicketing/includes/classes/export/orders.php:65
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:321
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:349
 #: src/Admin/Dashboard/templates/widgets/activity-orders-table.php:28
 msgid "Total"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:563
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:564
 #: includes/common/Features/EventTicketing/includes/classes/export/orders.php:59
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:658
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:307
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:335
 #: src/Admin/Dashboard/templates/widgets/activity-orders-table.php:29
 #: src/Admin/Pages/Settings/Emails/EmailEditPage.php:165
 #: src/Admin/Tools/ScheduledImportsEducation.php:393
 msgid "Status"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:564
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:278
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:565
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:306
 msgid "Customer"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:565
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:566
 #: includes/common/Features/EventTicketing/includes/classes/export/orders.php:57
 #: includes/common/Features/EventTicketing/includes/classes/export/tickets.php:60
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:555
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:583
 #: src/SmartTags/Ticketing/DefaultTags.php:39
 msgid "Order ID"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:566
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:440
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:567
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:441
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:686
 #: includes/common/Features/EventTicketing/src/Admin/Pages/ListTabAbstract.php:295
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:292
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:320
 #: includes/common/Features/EventTicketing/src/Frontend/ReceiptCard.php:129
 #: src/Admin/Dashboard/templates/widgets/activity-attendees.php:50
 #: src/Admin/Dashboard/templates/widgets/activity-orders-table.php:26
 #: src/Admin/EmailNotifications.php:559
-#: src/Admin/Events/Tables/Base.php:451
+#: src/Admin/Events/Tables/Base.php:469
 #: src/Admin/Pages/Event.php:38
 #: src/Emails/Modern/MultiTicketEmail.php:109
 msgid "Event"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:567
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:441
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:568
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:442
 #: includes/common/Features/EventTicketing/includes/classes/export/orders.php:81
 #: src/SmartTags/Ticketing/DefaultTags.php:41
 msgid "Order Date"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:797
+#: includes/common/Features/EventTicketing/includes/admin/orders-list-table.php:796
 msgid "No Orders detected!"
 msgstr ""
 
@@ -1243,7 +1246,7 @@ msgid "Emails"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/admin/settings.php:173
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:567
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderProcessor.php:108
 #: src/Admin/Dashboard/Widgets/Integrations.php:203
 msgid "Stripe"
 msgstr ""
@@ -1476,7 +1479,7 @@ msgstr ""
 #: includes/common/Features/EventTicketing/includes/admin/settings.php:1196
 #: src/Admin/Pages/Integrations/GoogleCalendar.php:295
 #: src/Admin/Pages/Integrations/GoogleMaps.php:343
-#: src/Admin/Pages/SettingsGeneralTab.php:430
+#: src/Admin/Pages/SettingsGeneralTab.php:429
 #: src/Admin/Pages/SettingsMiscTab.php:229
 msgid "Settings saved."
 msgstr ""
@@ -1507,7 +1510,7 @@ msgstr ""
 msgid "%1$s fee per-transaction + Stripe fees. <a href=\"%2$s\">Upgrade to Pro</a> to remove additional fees and unlock powerful features."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:84
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:85
 #: includes/common/Features/EventTicketing/includes/common/functions.php:650
 #: includes/themes/legacy/widgets.php:172
 #: includes/themes/legacy/widgets.php:399
@@ -1515,41 +1518,41 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:147
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:148
 msgid "Search Attendee..."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:158
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:159
 msgid "ticket"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:159
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:160
 msgid "tickets"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:344
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:345
 #: src/Admin/EmailNotifications/EventRecentTicketsTable.php:116
 msgid "Send Email"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:352
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:353
 #: src/Admin/EmailNotifications/EventRecentTicketsTable.php:124
 msgid "View Order Details"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:393
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:394
 msgid "Are you sure you want to permanently delete this ticket? This action cannot be undone."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:413
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:414
 msgid "Move this ticket to the Trash"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:437
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:438
 #: includes/common/Features/EventTicketing/includes/admin/view.php:177
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:984
 #: includes/common/Features/EventTicketing/includes/front-end/print.php:167
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:383
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:411
 #: includes/common/Features/EventTicketing/src/Frontend/DetailsCard.php:188
 #: src/Admin/Dashboard/templates/widgets/activity-attendees.php:49
 #: src/Admin/EmailNotifications.php:546
@@ -1560,29 +1563,29 @@ msgstr ""
 msgid "Attendee"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:438
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:439
 #: includes/common/Features/EventTicketing/includes/admin/view.php:176
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:969
 #: includes/common/Features/EventTicketing/includes/front-end/print.php:150
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:382
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:410
 #: src/Emails/AdminOrderRecord.php:387
 msgid "Code"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:439
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:440
 #: includes/common/Features/EventTicketing/includes/classes/export/tickets.php:56
 #: src/Emails/AdminOrderRecord.php:386
 #: src/SmartTags/Ticketing/DefaultTags.php:50
 msgid "Ticket ID"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:729
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:742
 #: includes/common/Features/EventTicketing/includes/admin/view.php:229
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:469
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:497
 msgid "Resend Email"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:745
+#: includes/common/Features/EventTicketing/includes/admin/tickets-list-table.php:758
 msgid "No Tickets detected!"
 msgstr ""
 
@@ -1614,7 +1617,7 @@ msgid "Customer:"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/admin/view.php:102
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:364
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:367
 msgid "Total:"
 msgstr ""
 
@@ -1627,7 +1630,7 @@ msgid "Event:"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/admin/view.php:153
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:619
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:655
 msgid "Resend Email Receipt"
 msgstr ""
 
@@ -1641,14 +1644,14 @@ msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/admin/view.php:175
 #: includes/common/Features/EventTicketing/includes/classes/utilities/csv-export.php:79
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:381
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:409
 msgid "ID"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/admin/view.php:221
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1984
+#: includes/common/Features/EventTicketing/includes/common/functions.php:2012
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:754
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:462
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:490
 #: includes/common/Features/EventTicketing/src/Frontend/ReceiptCard.php:273
 #: src/Emails/Modern/MultiTicketEmail.php:262
 msgid "Print"
@@ -1662,7 +1665,7 @@ msgstr ""
 #: includes/common/Features/EventTicketing/includes/admin/view.php:501
 #: includes/common/Features/EventTicketing/includes/admin/view.php:567
 #: includes/common/Features/EventTicketing/includes/classes/utilities/csv-export.php:223
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:149
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:168
 #: includes/common/Features/EventTicketing/src/Admin/Pages/OrdersTab.php:162
 #: includes/common/Features/EventTicketing/src/Admin/Pages/TicketsTab.php:164
 #: src/Admin/Tools/Export/ExportRequest.php:141
@@ -1702,7 +1705,7 @@ msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/classes/export/orders.php:58
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:652
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:270
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:289
 #: includes/common/Features/EventTicketing/src/Frontend/ReceiptCard.php:126
 #: src/Emails/AdminOrderTagResolver.php:136
 #: src/Emails/Modern/MultiTicketEmail.php:84
@@ -1711,7 +1714,7 @@ msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/classes/export/orders.php:61
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:633
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:342
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:370
 #: includes/common/Features/EventTicketing/src/Frontend/ReceiptCard.php:121
 #: src/Emails/Modern/MultiTicketEmail.php:81
 msgid "Subtotal"
@@ -1720,7 +1723,7 @@ msgstr ""
 #: includes/common/Features/EventTicketing/includes/classes/export/orders.php:62
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:639
 #: includes/common/Features/EventTicketing/src/Admin/OrdersDiscountColumn.php:111
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:361
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:389
 #: includes/common/Features/EventTicketing/src/Frontend/ReceiptCard.php:122
 #: src/Emails/Modern/MultiTicketEmail.php:82
 msgid "Discount"
@@ -1736,17 +1739,17 @@ msgid "Tax"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/classes/export/orders.php:68
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:188
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:189
 msgid "First Name"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/classes/export/orders.php:69
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:192
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:193
 msgid "Last Name"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/classes/export/orders.php:70
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:226
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:227
 #: includes/common/Features/EventTicketing/src/Frontend/ReceiptCard.php:118
 #: src/Admin/Dashboard/templates/widgets/activity-attendees.php:51
 #: src/Emails/Modern/MultiTicketEmail.php:79
@@ -1867,239 +1870,239 @@ msgstr ""
 msgid "Paid"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1124
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1152
 msgid "US Dollar"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1125
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1153
 msgid "Euro"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1126
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1154
 msgid "Argentine Peso"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1127
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1155
 msgid "Australian Dollar"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1128
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1156
 msgid "Bangladeshi Taka"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1129
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1157
 msgid "Bitcoin"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1130
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1158
 msgid "Brazilian Real"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1131
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1159
 msgid "Bulgarian Lev"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1132
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1160
 msgid "Canadian Dollar"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1133
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1161
 msgid "Chilean Peso"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1134
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1162
 msgid "Chinese Yuan"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1135
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1163
 msgid "Colombian Peso"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1136
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1164
 msgid "Croatia Kuna"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1137
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1165
 msgid "Czech Koruna"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1138
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1166
 msgid "Danish Krone"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1139
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1167
 msgid "Dominican Peso"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1140
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1168
 msgid "Egyptian Pound"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1141
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1169
 msgid "Hong Kong Dollar"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1142
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1170
 msgid "Hungarian Forint"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1143
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1171
 msgid "Icelandic Krona"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1144
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1172
 msgid "Indonesia Rupiah"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1145
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1173
 msgid "Indian Rupee"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1146
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1174
 msgid "Israeli Shekel"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1147
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1175
 msgid "Iranian Rial"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1148
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1176
 msgid "Japanese Yen"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1149
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1177
 msgid "Kenyan Shilling"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1150
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1178
 msgid "Kazakhstani Tenge"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1151
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1179
 msgid "Lao Kip"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1152
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1180
 msgid "Malaysian Ringgit"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1153
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1181
 msgid "Mexican Peso"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1154
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1182
 msgid "Nepali Rupee"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1155
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1183
 msgid "Nigerian Naira"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1156
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1184
 msgid "Norwegian Krone"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1157
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1185
 msgid "New Zealand Dollar"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1158
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1186
 msgid "Pakistani Rupee"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1159
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1187
 msgid "Paraguayan Guaraní"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1160
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1188
 msgid "Philippine Peso"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1161
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1189
 msgid "Polish Zloty"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1162
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1190
 msgid "Pounds Sterling"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1163
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1191
 msgid "Romanian Leu"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1164
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1192
 msgid "Russian Ruble"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1165
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1193
 msgid "Saudi Arabian Riyal"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1166
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1194
 msgid "Singapore Dollar"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1167
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1195
 msgid "South African Rand"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1168
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1196
 msgid "South Korean Won"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1169
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1197
 msgid "Swedish Krona"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1170
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1198
 msgid "Swiss Franc"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1171
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1199
 msgid "Taiwan New Dollar"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1172
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1200
 msgid "Thai Baht"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1173
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1201
 msgid "Tunisian Dinar"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1174
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1202
 msgid "Turkish Lira"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1175
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1203
 msgid "United Arab Emirates Dirham"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1176
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1204
 msgid "Ukrainian Hryvnia"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1177
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1205
 msgid "Vietnamese Dong"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1612
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1640
 msgid "Free"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1758
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1786
 #: src/Emails/PreviewDocument.php:244
 #: src/Emails/PreviewDocument.php:370
 msgid "Order Receipt"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1868
+#: includes/common/Features/EventTicketing/includes/common/functions.php:1896
 #: src/Emails/PreviewDocument.php:243
 #: src/Emails/PreviewDocument.php:360
 msgid "Event Ticket"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:1985
+#: includes/common/Features/EventTicketing/includes/common/functions.php:2013
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:755
 #: src/Admin/ScreenOptions.php:60
 msgid "View"
@@ -2108,18 +2111,20 @@ msgstr ""
 #. translators: %1$s - event start date, %2$s - event start time.
 #. translators: %1$s - date, %2$s - time.
 #. translators: %1$s - date; %2$s - time.
+#. translators: 1: Date. 2: Time.
 #. translators: 1: Event start date. 2: Event start time.
 #. translators: 1: Purchase date. 2: Purchase time.
-#: includes/common/Features/EventTicketing/includes/common/functions.php:2396
+#: includes/common/Features/EventTicketing/includes/common/functions.php:2424
 #: includes/common/Features/EventTicketing/src/Frontend/ReceiptCardData.php:517
 #: src/Admin/Dashboard/ActivityRows.php:269
+#: src/Block/Calendar/Loader.php:124
 #: src/Emails/Modern/MultiTicketEmail.php:190
 #: src/Emails/OrderContext.php:308
 #, php-format
 msgid "%1$s at %2$s"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/common/functions.php:2670
+#: includes/common/Features/EventTicketing/includes/common/functions.php:2698
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:674
 #: includes/common/Features/EventTicketing/src/Frontend/ReceiptCard.php:133
 msgid "Online Meeting"
@@ -2299,7 +2304,7 @@ msgid "Ticket emailed successfully."
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:547
-#: includes/common/Features/EventTicketing/includes/front-end/assets.php:229
+#: includes/common/Features/EventTicketing/includes/front-end/assets.php:215
 msgid "Email Sent"
 msgstr ""
 
@@ -2339,7 +2344,6 @@ msgstr ""
 #: includes/common/Features/EventTicketing/includes/common/shortcodes.php:977
 #: includes/common/Features/EventTicketing/includes/front-end/print.php:158
 #: src/Admin/Events/Metaboxes/Event.php:157
-#: src/Admin/Events/Tables/Base.php:3335
 msgid "Location"
 msgstr ""
 
@@ -2390,140 +2394,144 @@ msgstr ""
 msgid "Event Details"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/assets.php:228
+#: includes/common/Features/EventTicketing/includes/front-end/assets.php:214
 msgid "Sending"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/assets.php:230
+#: includes/common/Features/EventTicketing/includes/front-end/assets.php:216
 msgid "Failed. Retry?"
 msgstr ""
 
 #. translators: %s - seconds remaining, e.g. 09s.
-#: includes/common/Features/EventTicketing/includes/front-end/assets.php:233
+#: includes/common/Features/EventTicketing/includes/front-end/assets.php:219
 #, php-format
 msgid "Try again in %s"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/assets.php:345
+#: includes/common/Features/EventTicketing/includes/front-end/assets.php:331
 msgid "You have reached the maximum number of tickets available to be purchased. No more tickets are available."
 msgstr ""
 
 #. translators: %1$d - maximum number of characters.
-#: includes/common/Features/EventTicketing/includes/front-end/assets.php:350
+#: includes/common/Features/EventTicketing/includes/front-end/assets.php:336
 #, php-format
 msgid "Please use %1$d characters or fewer for the name."
 msgstr ""
 
 #. translators: %1$d - maximum number of characters.
-#: includes/common/Features/EventTicketing/includes/front-end/assets.php:355
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:399
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:504
+#: includes/common/Features/EventTicketing/includes/front-end/assets.php:341
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:415
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:520
 #, php-format
 msgid "Please use an email address of %1$d characters or fewer."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:25
-#: src/Helpers.php:585
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:26
+#: src/Helpers.php:502
 msgid "Date/Time:"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:50
-#: includes/themes/legacy/event-display.php:152
-#: src/Helpers.php:588
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:51
+#: includes/themes/legacy/event-display.php:162
+#: src/Helpers.php:505
+#: src/Block/SingleEvent/src/details/index.js:52
 msgid "Date:"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:55
-#: includes/themes/legacy/event-display.php:198
-#: src/Frontend/Loader.php:454
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:56
+#: includes/themes/legacy/event-display.php:208
+#: src/Frontend/Loader.php:429
+#: src/Block/SingleEvent/src/details/index.js:58
 msgid "Time:"
 msgstr ""
 
 #. translators: %s: Optional text.
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:135
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:136
 #, php-format
 msgid "Enter the name and email of all attendees%s."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:171
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:172
 #: includes/common/Features/EventTicketing/includes/gateways/stripe.php:342
-#: includes/common/Features/EventTicketing/src/Renderer.php:442
+#: includes/common/Features/EventTicketing/src/Renderer.php:450
 #: src/Admin/Pages/EventAbstract.php:605
-#: src/Admin/Tools/DashboardWidget.php:533
+#: src/Admin/Tools/DashboardWidget.php:532
+#: src/Block/SingleEvent/src/registration/index.js:12
 msgid "Event Tickets"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:184
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:185
 msgid "Billing Details"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:189
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:190
 msgid "Your first name"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:193
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:194
 msgid "Your last name"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:198
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:199
 msgid "Email Address"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:199
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:200
 msgid "Enter email address"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:204
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:205
 msgid "Attendee Information"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:205
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:206
 msgid "Copy from Billing Details."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:225
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:226
 msgid "Full name"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:250
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:254
 msgid "Payment Card"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:286
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:289
 msgid "Event Summary"
 msgstr ""
 
 #. translators: %s: Event name.
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:292
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:295
 #, php-format
 msgid "<span>Event:</span> %s"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:319
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:322
 msgid "Order Summary"
 msgstr ""
 
 #. translators: %s: Tickets quantity.
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:325
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:328
 #, php-format
 msgid "<span>Tickets:</span> %s"
 msgstr ""
 
 #. translators: %s: Ticket Price.
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:342
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:345
 #, php-format
 msgid "<span>Ticket Price:</span> <strong>%s</strong>"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:367
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:378
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:370
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:381
 #: src/Features/Tags/Admin/TagsBox.php:242
 msgid "Loading..."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:379
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:712
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:734
+#: includes/common/Features/EventTicketing/includes/front-end/modal.php:382
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:739
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:761
+#: src/Admin/Pages/Events.php:462
 #: src/Admin/Pages/Integrations/GoogleCalendar.php:234
 #: src/Admin/Pages/Integrations/Zoom.php:106
 #: src/Admin/Pages/SettingsMiscTab.php:68
@@ -2532,16 +2540,12 @@ msgstr ""
 #: src/Admin/Tools/Importers.php:165
 #: src/Admin/Tools/ScheduledImportsEducation.php:266
 #: src/Features/Tags/Admin/Pages/EventAbstract.php:97
-#: src/Features/Tags/Admin/Pages/Events.php:281
+#: src/Features/Tags/Admin/Pages/Events.php:271
 #: src/Features/Tags/Admin/TagsBox.php:317
 #: src/Integrations/Ai/Admin/ChatShell.php:439
 #: assets/js/admin-event-metabox.js:520
 #: assets/js/admin-event-metabox.js:1260
 msgid "Cancel"
-msgstr ""
-
-#: includes/common/Features/EventTicketing/includes/front-end/modal.php:380
-msgid "Purchase"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/includes/front-end/print.php:33
@@ -2559,72 +2563,73 @@ msgstr ""
 msgid "URL"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/front-end/singular.php:57
+#: includes/common/Features/EventTicketing/includes/front-end/singular.php:65
+#: src/Block/SingleEvent/src/registration/index.js:28
 msgid "Go to Checkout"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:243
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:254
 msgid "Security token expired. Please refresh the page and try again."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:344
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:360
 msgid "Please enter your first name."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:348
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:364
 msgid "Please enter your last name."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:352
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:368
 msgid "Please enter a valid email address."
-msgstr ""
-
-#. translators: %1$d - maximum number of characters.
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:367
-#, php-format
-msgid "Please use %1$d characters or fewer for your first name."
 msgstr ""
 
 #. translators: %1$d - maximum number of characters.
 #: includes/common/Features/EventTicketing/includes/gateways/checkout.php:383
 #, php-format
+msgid "Please use %1$d characters or fewer for your first name."
+msgstr ""
+
+#. translators: %1$d - maximum number of characters.
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:399
+#, php-format
 msgid "Please use %1$d characters or fewer for your last name."
 msgstr ""
 
 #. translators: %d: number of available tickets.
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:428
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:444
 #, php-format
 msgid "Only %d tickets are available. Please reduce your purchase quantity."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:443
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:706
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:459
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:722
 msgid "The number of attendees exceeds the selected ticket quantity."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:461
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:477
 msgid "Please enter a valid attendee email address."
 msgstr ""
 
 #. translators: %1$d - maximum number of characters.
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:488
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:504
 #, php-format
 msgid "Please use %1$d characters or fewer for the attendee name."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:523
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:539
 msgid "Please complete attendee's information."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:593
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:609
 msgid "The gateway you have selected does not exist."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:744
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:760
 msgid "This event is currently busy. Please try again in a moment."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:802
+#: includes/common/Features/EventTicketing/includes/gateways/checkout.php:818
 msgid "Insufficient tickets available."
 msgstr ""
 
@@ -2700,10 +2705,10 @@ msgstr ""
 
 #: includes/common/Features/EventTicketing/src/Admin/ListTableAbstract.php:288
 #: includes/post/taxonomies.php:45
-#: src/Admin/Events/Tables/Base.php:3785
-#: src/Admin/Events/Tables/Base.php:3787
+#: src/Admin/Events/Tables/Base.php:3772
+#: src/Admin/Events/Tables/Base.php:3774
 #: src/Features/Tags/Common/Helpers.php:71
-#: src/Helpers/UI.php:1471
+#: src/Helpers/UI.php:1484
 #: src/Integrations/Ai/Admin/ChatShell.php:415
 #: assets/jsx/src/components/form/WysiwygEditor/SmartTagsDropdown/index.jsx:88
 msgid "Search"
@@ -2787,89 +2792,93 @@ msgid_plural "+%d more"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:89
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:109
 #: src/Admin/Pages/CalendarEdit.php:108
 #: src/Admin/Pages/Terms/TermEditAbstract.php:40
 msgid "You attempted to edit an item that does not exist. Perhaps it was deleted?"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:111
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:132
 msgid "Back to All Orders"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:148
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:167
 msgid "You do not have the necessary capabilities to view orders."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:166
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:185
 msgid "Edit Ticket"
 msgstr ""
 
 #. translators: %1$d - order id, %2$s - customer name.
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:259
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:278
 #, php-format
 msgid "#%1$d - Ticket for %2$s"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:547
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:575
 #: includes/common/Features/EventTicketing/src/Frontend/ReceiptCard.php:293
 #: src/Admin/Events/Metaboxes/Details.php:35
-#: src/Admin/Events/Tables/Base.php:3090
-#: src/Admin/Events/Tables/Base.php:3104
+#: src/Admin/Events/Tables/Base.php:3088
+#: src/Admin/Events/Tables/Base.php:3102
 #: src/Emails/Modern/MultiTicketEmail.php:271
 #: src/Integrations/Ai/Admin/ChatShell.php:408
+#: src/Integrations/Elementor/ListWidget.php:389
 msgid "Details"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:559
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:587
 #: includes/common/Features/EventTicketing/src/Frontend/ReceiptCard.php:119
 #: src/Emails/Modern/MultiTicketEmail.php:80
 msgid "Purchase Date"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:563
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:591
 msgid "Processor"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:596
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:711
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:632
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:738
+#: src/Admin/Pages/Events.php:473
 #: src/Admin/Pages/Terms/TermMessages.php:189
 #: src/Admin/Tools/ScheduledImportsEducation.php:347
 msgid "Delete"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:613
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:649
 #: src/Admin/Tools/ScheduledImportsEducation.php:297
 msgid "Actions"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:626
-msgid "View in Stripe"
+#. translators: %s - payment processor name, e.g. Stripe.
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:666
+#, php-format
+msgid "View in %s"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:709
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:736
 msgid "Delete this order?"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:710
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:737
 msgid "This removes the order, every ticket on it, and every registration answer collected for those tickets. There is no trash to restore from."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:725
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:752
 msgid "Resend the email receipt?"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:727
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:754
 msgid "The customer will be sent another copy of the receipt for this order."
 msgstr ""
 
 #. translators: %s - the customer's email address.
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:730
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:757
 #, php-format
 msgid "Another copy of the receipt for this order will be sent to %s."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:733
+#: includes/common/Features/EventTicketing/src/Admin/Pages/OrderEdit.php:760
 msgid "Resend"
 msgstr ""
 
@@ -3052,6 +3061,10 @@ msgstr ""
 msgid "123 Sample Street, Sampletown"
 msgstr ""
 
+#: includes/common/Features/EventTicketing/src/Frontend/ModalSeams.php:66
+msgid "Purchase"
+msgstr ""
+
 #: includes/common/Features/EventTicketing/src/Frontend/ReceiptCard.php:76
 msgid "Your Ticket Was Refunded"
 msgstr ""
@@ -3098,26 +3111,55 @@ msgstr ""
 msgid "Email Ticket"
 msgstr ""
 
+#: includes/common/Features/EventTicketing/src/Frontend/TicketDetail.php:228
+msgid "Sorry the event has passed"
+msgstr ""
+
+#: includes/common/Features/EventTicketing/src/Frontend/TicketDetail.php:264
+#: src/Admin/EmailNotifications.php:2024
+#: src/Admin/Events/Tables/Basic.php:1058
+msgid "View Tickets"
+msgstr ""
+
+#. translators: %s: the lowest ticket price, e.g. $12.00.
+#: includes/common/Features/EventTicketing/src/Frontend/TicketDetail.php:326
+#, php-format
+msgid "From %s"
+msgstr ""
+
+#: includes/common/Features/EventTicketing/src/Frontend/TicketDetail.php:347
+#: includes/common/Features/EventTicketing/src/Renderer.php:507
+msgid "Sold Out"
+msgstr ""
+
+#. translators: %s: number of spots left.
+#: includes/common/Features/EventTicketing/src/Frontend/TicketDetail.php:356
+#, php-format
+msgid "%s spot available"
+msgid_plural "%s spots available"
+msgstr[0] ""
+msgstr[1] ""
+
 #: includes/common/Features/EventTicketing/src/Helpers/UI.php:56
-#: src/Helpers/UI.php:90
+#: src/Helpers/UI.php:102
 msgid "Help"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/src/Helpers/UI.php:496
 #: src/Features/RegistrationForm/Admin/EditorStrings.php:52
-#: src/Helpers/UI.php:507
+#: src/Helpers/UI.php:520
 msgid "Custom"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/src/Helpers/UI.php:506
-#: src/Helpers/UI.php:517
+#: src/Helpers/UI.php:530
 msgid "Looks Like:"
 msgstr ""
 
 #: includes/common/Features/EventTicketing/src/Helpers/UI.php:537
 #: src/Admin/Events/Metaboxes.php:480
 #: src/Features/RegistrationForm/Admin/EditorStrings.php:28
-#: src/Helpers/UI.php:925
+#: src/Helpers/UI.php:938
 #: assets/jsx/src/components/form/FormToggle/index.jsx:31
 msgid "On"
 msgstr ""
@@ -3125,7 +3167,7 @@ msgstr ""
 #: includes/common/Features/EventTicketing/src/Helpers/UI.php:538
 #: src/Admin/Pages/SettingsGeneralTab.php:285
 #: src/Features/RegistrationForm/Admin/EditorStrings.php:29
-#: src/Helpers/UI.php:926
+#: src/Helpers/UI.php:939
 #: assets/jsx/src/components/form/FormToggle/index.jsx:32
 msgid "Off"
 msgstr ""
@@ -3201,40 +3243,38 @@ msgid "%1$s (%2$s)"
 msgstr ""
 
 #. translators: %1$s is the price of the ticket.
-#: includes/common/Features/EventTicketing/src/Renderer.php:147
-#: includes/common/Features/EventTicketing/src/Renderer.php:235
+#: includes/common/Features/EventTicketing/src/Renderer.php:149
+#: includes/common/Features/EventTicketing/src/Renderer.php:243
 #, php-format
 msgid "Buy Tickets - %1$s"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Renderer.php:228
+#: includes/common/Features/EventTicketing/src/Renderer.php:236
 msgid "Buy Tickets"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Renderer.php:460
+#: includes/common/Features/EventTicketing/src/Renderer.php:468
 msgid "This event has past so tickets are no longer available."
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Renderer.php:467
+#: includes/common/Features/EventTicketing/src/Renderer.php:475
+#: src/Block/SingleEvent/src/registration/index.js:19
 msgid "Qty"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Renderer.php:474
+#: includes/common/Features/EventTicketing/src/Renderer.php:482
+#: src/Block/SingleEvent/src/registration/index.js:21
 msgid "Quantity"
 msgstr ""
 
 #. translators: %s: price.
-#: includes/common/Features/EventTicketing/src/Renderer.php:485
+#: includes/common/Features/EventTicketing/src/Renderer.php:493
 #, php-format
 msgid "%s per ticket"
 msgstr ""
 
-#: includes/common/Features/EventTicketing/src/Renderer.php:499
-msgid "Sold Out"
-msgstr ""
-
 #. translators: %d: number of available tickets.
-#: includes/common/Features/EventTicketing/src/Renderer.php:506
+#: includes/common/Features/EventTicketing/src/Renderer.php:514
 #, php-format
 msgid "%d available"
 msgstr ""
@@ -3255,10 +3295,10 @@ msgstr ""
 #: src/Admin/Tools/Export/ExportRequest.php:140
 #: src/Admin/Tools/Importers.php:86
 #: src/Admin/Tools/Importers.php:206
+#: src/Block/Calendar/Loader.php:281
 #: src/Block/Calendar/Loader.php:291
-#: src/Block/Calendar/Loader.php:301
-#: src/Block/Calendar/Loader.php:452
-#: src/Block/EventList/Loader.php:208
+#: src/Block/Calendar/Loader.php:401
+#: src/Block/EventList/Loader.php:194
 msgid "Invalid request."
 msgstr ""
 
@@ -3374,6 +3414,7 @@ msgstr ""
 #: includes/common/time.php:295
 #: src/Admin/Tools/ScheduledImportsEducation.php:224
 #: src/Admin/Tools/ScheduledImportsEducation.php:476
+#: src/Block/SingleEvent/src/details/index.js:59
 msgid "Weekly"
 msgstr ""
 
@@ -3529,7 +3570,7 @@ msgid "New Event"
 msgstr ""
 
 #: includes/post/types.php:71
-#: src/Block/Calendar/Loader.php:364
+#: src/Block/Calendar/PopoverDetails.php:208
 msgid "View Event"
 msgstr ""
 
@@ -3650,13 +3691,14 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: includes/themes/legacy/event-display.php:241
-#: src/Admin/Events/Tables/Base.php:4521
+#: includes/themes/legacy/event-display.php:251
+#: src/Admin/Events/Tables/Base.php:4508
 msgid "to"
 msgstr ""
 
-#: includes/themes/legacy/event-display.php:279
-#: src/Frontend/Loader.php:490
+#: includes/themes/legacy/event-display.php:289
+#: src/Frontend/Loader.php:465
+#: src/Block/SingleEvent/src/details/index.js:65
 msgid "Location:"
 msgstr ""
 
@@ -3725,7 +3767,8 @@ msgstr ""
 
 #: includes/themes/legacy/widgets.php:170
 #: includes/themes/legacy/widgets.php:413
-#: src/Frontend/Loader.php:526
+#: src/Frontend/Loader.php:501
+#: src/Block/SingleEvent/src/details/index.js:71
 msgid "Calendar:"
 msgstr ""
 
@@ -3861,9 +3904,13 @@ msgid "Sugar Calendar Requirements"
 msgstr ""
 
 #. translators: %s - addon name.
-#: src/Admin/Addons/Addons.php:429
+#: src/Admin/Addons/Addons.php:431
 #, php-format
 msgid "%s addon"
+msgstr ""
+
+#: src/Admin/Addons/Cache.php:92
+msgid "Call invalidate(), then update()."
 msgstr ""
 
 #. translators: 1: Addon name, 2: Required Sugar Calendar version.
@@ -3932,30 +3979,30 @@ msgstr ""
 msgid "an older version of %1$s than %2$s"
 msgstr ""
 
-#: src/Admin/Area.php:124
+#: src/Admin/Area.php:125
 msgid "Invalid request!"
 msgstr ""
 
-#: src/Admin/Area.php:128
+#: src/Admin/Area.php:129
 msgid "Status is required"
 msgstr ""
 
-#: src/Admin/Area.php:134
+#: src/Admin/Area.php:135
 msgid "Status invalid!"
 msgstr ""
 
-#: src/Admin/Area.php:488
+#: src/Admin/Area.php:489
 #: src/Admin/Pages/SMTP.php:91
-#: src/Admin/Pages/SMTP.php:720
+#: src/Admin/Pages/SMTP.php:717
 msgid "SMTP"
 msgstr ""
 
-#: src/Admin/Area.php:489
+#: src/Admin/Area.php:490
 msgid "Email issues?"
 msgstr ""
 
-#: src/Admin/Area.php:542
 #: src/Admin/Area.php:543
+#: src/Admin/Area.php:544
 #: src/Admin/Dashboard/ActivityCards.php:153
 #: src/Admin/Dashboard/Widgets/License.php:156
 #: src/Admin/Dashboard/Widgets/ProUpsell.php:157
@@ -3967,24 +4014,28 @@ msgstr ""
 #: src/Admin/Pages/ToolsAiTab.php:427
 #: src/Admin/SetupChecklist/PromotionsRenderer.php:62
 #: src/Admin/Tools/ScheduledImportsEducation.php:566
-#: src/Helpers.php:2089
+#: src/Helpers.php:2006
 #: src/Integrations/Ai/Credits/AiUsageService.php:226
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: src/Admin/Area.php:1104
+#: src/Admin/Area.php:1073
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: src/Admin/Area.php:1121
 msgid "Sorry, you are not allowed to change these settings."
 msgstr ""
 
-#: src/Admin/Area.php:1148
+#: src/Admin/Area.php:1165
 msgid "Security check failed. Please try again."
 msgstr ""
 
-#: src/Admin/Area.php:1165
+#: src/Admin/Area.php:1182
 msgid "Missing required data. Please try again."
 msgstr ""
 
-#: src/Admin/Area.php:1197
+#: src/Admin/Area.php:1214
 msgid "RSVP add-on installed and activated successfully."
 msgstr ""
 
@@ -4095,7 +4146,7 @@ msgstr ""
 
 #: src/Admin/Dashboard/ActivityRows.php:228
 #: src/Admin/Dashboard/Widgets/UpcomingEvents.php:244
-#: src/Admin/Events/Tables/Base.php:2042
+#: src/Admin/Events/Tables/Base.php:2061
 #: src/Integrations/Google/GoogleItemMapper.php:179
 msgid "(No title)"
 msgstr ""
@@ -4127,7 +4178,7 @@ msgid "Something went wrong while loading that date range."
 msgstr ""
 
 #: src/Admin/Dashboard/Assets.php:99
-#: src/Admin/Pages/SMTP.php:345
+#: src/Admin/Pages/SMTP.php:347
 #: src/Admin/Pages/ToolsAiTab.php:172
 #: src/SetupChecklist/Config.php:247
 #: src/SetupChecklist/Config.php:273
@@ -4137,7 +4188,7 @@ msgstr ""
 
 #: src/Admin/Dashboard/Assets.php:100
 #: src/Admin/Pages/SetupChecklist.php:234
-#: src/Admin/Pages/SMTP.php:346
+#: src/Admin/Pages/SMTP.php:348
 #: src/Admin/Pages/ToolsAiTab.php:173
 #: src/SetupChecklist/Config.php:248
 #: src/SetupChecklist/Config.php:274
@@ -4166,7 +4217,6 @@ msgstr ""
 #: src/Admin/Dashboard/StatCards.php:65
 #: src/Admin/Dashboard/Widgets/Activity.php:171
 #: src/Admin/Dashboard/Widgets/Activity.php:211
-#: src/Admin/Events/Tables/Base.php:3064
 msgid "Attendees"
 msgstr ""
 
@@ -4191,8 +4241,8 @@ msgid "%s%%"
 msgstr ""
 
 #: src/Admin/Dashboard/templates/inline-card.php:31
-#: src/Admin/Tools/DashboardWidget.php:581
-#: src/Admin/Tools/DashboardWidget.php:637
+#: src/Admin/Tools/DashboardWidget.php:586
+#: src/Admin/Tools/DashboardWidget.php:642
 #: assets/jsx/src/features/NotifyForm/index.jsx:661
 msgid "Dismiss"
 msgstr ""
@@ -4278,7 +4328,7 @@ msgid "Launch Setup Wizard"
 msgstr ""
 
 #: src/Admin/Dashboard/templates/widgets/upcoming-events.php:23
-#: src/Admin/Tools/DashboardWidget.php:223
+#: src/Admin/Tools/DashboardWidget.php:227
 msgid "No Upcoming Events!"
 msgstr ""
 
@@ -4402,7 +4452,7 @@ msgid "Plus dozens of other powerful features to help your events succeed."
 msgstr ""
 
 #: src/Admin/Dashboard/Widgets/UpcomingEvents.php:73
-#: src/Admin/Tools/DashboardWidget.php:171
+#: src/Admin/Tools/DashboardWidget.php:175
 #: src/Integrations/Ai/Funnels.php:313
 msgid "Upcoming Events"
 msgstr ""
@@ -4662,15 +4712,39 @@ msgstr ""
 msgid "Total Revenue"
 msgstr ""
 
-#: src/Admin/EmailNotifications.php:2024
-#: src/Admin/Events/Tables/Base.php:3068
-#: src/Admin/Events/Tables/Basic.php:1058
-msgid "View Tickets"
-msgstr ""
-
-#: src/Admin/Events/Events.php:142
+#: src/Admin/Events/Events.php:144
 msgid "Event name is required."
 msgstr ""
+
+#. translators: %s: Number of events.
+#. translators: %s: Number of events trashed.
+#: src/Admin/Events/Events.php:165
+#: src/Admin/Events/Tables/Basic.php:167
+#, php-format
+msgid "%s event moved to the Trash."
+msgid_plural "%s events moved to the Trash."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Number of events.
+#. translators: %s: Number of events restored.
+#: src/Admin/Events/Events.php:167
+#: src/Admin/Events/Tables/Basic.php:197
+#, php-format
+msgid "%s event restored."
+msgid_plural "%s events restored."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Number of events.
+#. translators: %s: Number of events deleted.
+#: src/Admin/Events/Events.php:169
+#: src/Admin/Events/Tables/Basic.php:181
+#, php-format
+msgid "%s event permanently deleted."
+msgid_plural "%s events permanently deleted."
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Admin/Events/Metaboxes.php:402
 msgid "Recurrence"
@@ -4794,13 +4868,13 @@ msgid "NO"
 msgstr ""
 
 #: src/Admin/Events/Metaboxes/Event.php:733
-#: src/Admin/Events/Tables/Base.php:3195
-#: src/Admin/Events/Tables/Base.php:3202
-#: src/Admin/Events/Tables/Base.php:3209
-#: src/Admin/Events/Tables/Base.php:3230
-#: src/Admin/Events/Tables/Base.php:3237
-#: src/Admin/Events/Tables/Base.php:3264
-#: src/Admin/Events/Tables/Base.php:3283
+#: src/Admin/Events/Tables/Base.php:3192
+#: src/Admin/Events/Tables/Base.php:3199
+#: src/Admin/Events/Tables/Base.php:3206
+#: src/Admin/Events/Tables/Base.php:3227
+#: src/Admin/Events/Tables/Base.php:3234
+#: src/Admin/Events/Tables/Base.php:3261
+#: src/Admin/Events/Tables/Base.php:3280
 #: src/Integrations/Elementor/Widgets/EventBuyTicketButton.php:108
 msgid "Start"
 msgstr ""
@@ -4816,13 +4890,13 @@ msgid "PM"
 msgstr ""
 
 #: src/Admin/Events/Metaboxes/Event.php:813
-#: src/Admin/Events/Tables/Base.php:3197
-#: src/Admin/Events/Tables/Base.php:3204
-#: src/Admin/Events/Tables/Base.php:3211
-#: src/Admin/Events/Tables/Base.php:3232
-#: src/Admin/Events/Tables/Base.php:3239
-#: src/Admin/Events/Tables/Base.php:3266
-#: src/Admin/Events/Tables/Base.php:3296
+#: src/Admin/Events/Tables/Base.php:3194
+#: src/Admin/Events/Tables/Base.php:3201
+#: src/Admin/Events/Tables/Base.php:3208
+#: src/Admin/Events/Tables/Base.php:3229
+#: src/Admin/Events/Tables/Base.php:3236
+#: src/Admin/Events/Tables/Base.php:3263
+#: src/Admin/Events/Tables/Base.php:3293
 #: src/Integrations/Elementor/Widgets/EventBuyTicketButton.php:116
 msgid "End"
 msgstr ""
@@ -4881,15 +4955,15 @@ msgstr ""
 msgid "to create reusable speaker & performer profiles with full details!"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:536
-#: src/Admin/Tools/ShortcodeHelper.php:128
-#: src/Block/EventList/EventListView/Block.php:199
+#: src/Admin/Events/Tables/Base.php:554
+#: src/Admin/Tools/ShortcodeHelper.php:148
+#: src/Block/EventList/EventListView/Block.php:129
 #: src/Integrations/Elementor/ListWidget.php:235
 msgid "List"
 msgstr ""
 
 #. translators: %s - Item count.
-#: src/Admin/Events/Tables/Base.php:1649
+#: src/Admin/Events/Tables/Base.php:1667
 #, php-format
 msgctxt "List table: all statuses (excluding trash)"
 msgid "All <span class=\"count\">(%s)</span>"
@@ -4898,146 +4972,122 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of additional events hidden in this day.
-#: src/Admin/Events/Tables/Base.php:1977
+#: src/Admin/Events/Tables/Base.php:1995
 #, php-format
 msgid "+%d More"
 msgid_plural "+%d More"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Events/Tables/Base.php:2045
+#: src/Admin/Events/Tables/Base.php:2064
 #: src/Admin/Tools/ScheduledImportsEducation.php:243
 msgid "Draft"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:2690
+#: src/Admin/Events/Tables/Base.php:2718
 msgctxt "verb"
 msgid "Edit"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:2694
+#: src/Admin/Events/Tables/Base.php:2722
 msgctxt "verb"
 msgid "Trash"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:2699
-#: src/Admin/Events/Tables/Base.php:4556
+#: src/Admin/Events/Tables/Base.php:2727
+#: src/Admin/Events/Tables/Base.php:4543
 msgctxt "verb"
 msgid "View"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:3091
+#: src/Admin/Events/Tables/Base.php:3089
 msgid "Password protected"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:3776
+#: src/Admin/Events/Tables/Base.php:3763
 msgid "event"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:3777
+#: src/Admin/Events/Tables/Base.php:3764
 msgid "events"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:3786
+#: src/Admin/Events/Tables/Base.php:3773
 msgid "Search Events..."
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:3874
+#: src/Admin/Events/Tables/Base.php:3861
 msgid "Maximum Events Per Day"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:3892
+#: src/Admin/Events/Tables/Base.php:3879
 #: src/Admin/Pages/Calendars.php:557
-#: src/Helpers/UI.php:1859
+#: src/Helpers/UI.php:1872
 #: src/Integrations/Elementor/Widgets/EventDetails.php:94
 msgid "Columns"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:3949
+#: src/Admin/Events/Tables/Base.php:3936
 #: src/Admin/Pages/Calendars.php:574
-#: src/Helpers/UI.php:1893
+#: src/Helpers/UI.php:1906
 msgid "Save Options"
 msgstr ""
 
 #. translators: %s taxonomy label.
-#: src/Admin/Events/Tables/Base.php:4410
+#: src/Admin/Events/Tables/Base.php:4397
 #, php-format
 msgid "Filter by %s"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:4480
+#: src/Admin/Events/Tables/Base.php:4467
 msgid "Switch to this month"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:4500
+#: src/Admin/Events/Tables/Base.php:4487
 msgid "Set the day"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:4519
+#: src/Admin/Events/Tables/Base.php:4506
 msgid "Set the first year"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:4522
+#: src/Admin/Events/Tables/Base.php:4509
 msgid "Set the last year"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:4531
+#: src/Admin/Events/Tables/Base.php:4518
 msgid "Set the year"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:4560
+#: src/Admin/Events/Tables/Base.php:4547
 msgid "Empty Trash"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:4606
+#: src/Admin/Events/Tables/Base.php:4593
 #: src/Admin/Events/Tables/Basic.php:1078
 #: src/Admin/Events/Tables/Day.php:163
-#: src/Admin/Events/Tables/Month.php:304
-#: src/Admin/Events/Tables/Week.php:161
+#: src/Admin/Events/Tables/Month.php:306
+#: src/Admin/Events/Tables/Week.php:163
 #: src/Block/Calendar/CalendarView/Block.php:139
-#: src/Block/Calendar/Loader.php:129
+#: src/Block/Calendar/Loader.php:127
 msgid "Today"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:4607
+#: src/Admin/Events/Tables/Base.php:4594
 msgid "Next month"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:4608
+#: src/Admin/Events/Tables/Base.php:4595
 msgid "Next year"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:4609
+#: src/Admin/Events/Tables/Base.php:4596
 msgid "Previous month"
 msgstr ""
 
-#: src/Admin/Events/Tables/Base.php:4610
+#: src/Admin/Events/Tables/Base.php:4597
 msgid "Previous year"
 msgstr ""
-
-#. translators: %s: Number of events trashed.
-#: src/Admin/Events/Tables/Basic.php:167
-#, php-format
-msgid "%s event moved to the Trash."
-msgid_plural "%s events moved to the Trash."
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %s: Number of events deleted.
-#: src/Admin/Events/Tables/Basic.php:181
-#, php-format
-msgid "%s event permanently deleted."
-msgid_plural "%s events permanently deleted."
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %s: Number of events restored.
-#: src/Admin/Events/Tables/Basic.php:197
-#, php-format
-msgid "%s event restored."
-msgid_plural "%s events restored."
-msgstr[0] ""
-msgstr[1] ""
 
 #: src/Admin/Events/Tables/Basic.php:390
 msgctxt "Noun"
@@ -5087,32 +5137,32 @@ msgid "Event Attendees"
 msgstr ""
 
 #: src/Admin/Events/Tables/Basic.php:1079
-#: src/Admin/Events/Tables/Month.php:305
-#: src/Admin/Events/Tables/Week.php:163
+#: src/Admin/Events/Tables/Month.php:307
+#: src/Admin/Events/Tables/Week.php:165
 #: src/Block/Calendar/CalendarView/Block.php:173
 msgid "Next Month"
 msgstr ""
 
 #: src/Admin/Events/Tables/Basic.php:1080
-#: src/Admin/Events/Tables/Month.php:306
+#: src/Admin/Events/Tables/Month.php:308
 msgid "Next Year"
 msgstr ""
 
 #: src/Admin/Events/Tables/Basic.php:1081
-#: src/Admin/Events/Tables/Month.php:307
-#: src/Admin/Events/Tables/Week.php:165
+#: src/Admin/Events/Tables/Month.php:309
+#: src/Admin/Events/Tables/Week.php:167
 #: src/Block/Calendar/CalendarView/Block.php:199
 msgid "Previous Month"
 msgstr ""
 
 #: src/Admin/Events/Tables/Basic.php:1082
-#: src/Admin/Events/Tables/Month.php:308
+#: src/Admin/Events/Tables/Month.php:310
 msgid "Previous Year"
 msgstr ""
 
 #. translators: %s - week number.
 #: src/Admin/Events/Tables/Day.php:131
-#: src/Admin/Events/Tables/Week.php:82
+#: src/Admin/Events/Tables/Week.php:84
 #, php-format
 msgctxt "Week number"
 msgid "Week %s"
@@ -5123,9 +5173,9 @@ msgid "Tomorrow"
 msgstr ""
 
 #: src/Admin/Events/Tables/Day.php:165
-#: src/Admin/Events/Tables/Week.php:162
+#: src/Admin/Events/Tables/Week.php:164
 #: src/Block/Calendar/CalendarView/Block.php:169
-#: src/Block/EventList/EventListView/Block.php:308
+#: src/Block/EventList/EventListView/Block.php:212
 #: src/Block/EventList/templates/base.php:43
 msgid "Next Week"
 msgstr ""
@@ -5135,15 +5185,15 @@ msgid "Yesterday"
 msgstr ""
 
 #: src/Admin/Events/Tables/Day.php:167
-#: src/Admin/Events/Tables/Week.php:164
+#: src/Admin/Events/Tables/Week.php:166
 #: src/Block/Calendar/CalendarView/Block.php:195
-#: src/Block/EventList/EventListView/Block.php:320
+#: src/Block/EventList/EventListView/Block.php:224
 #: src/Block/EventList/templates/base.php:42
 msgid "Previous Week"
 msgstr ""
 
 #: src/Admin/Events/Tables/Day.php:291
-#: src/Admin/Events/Tables/Week.php:464
+#: src/Admin/Events/Tables/Week.php:466
 msgid "Multiple Days"
 msgstr ""
 
@@ -5163,23 +5213,23 @@ msgstr ""
 msgid "Suggest a Feature"
 msgstr ""
 
-#: src/Admin/Notifications.php:515
+#: src/Admin/Notifications.php:516
 msgid "Notifications"
 msgstr ""
 
-#: src/Admin/Notifications.php:519
+#: src/Admin/Notifications.php:520
 msgid "Dismiss this message"
 msgstr ""
 
-#: src/Admin/Notifications.php:524
+#: src/Admin/Notifications.php:525
 msgid "Previous message"
 msgstr ""
 
-#: src/Admin/Notifications.php:528
+#: src/Admin/Notifications.php:529
 msgid "Next message"
 msgstr ""
 
-#: src/Admin/Notifications.php:608
+#: src/Admin/Notifications.php:609
 msgid "Watch Video"
 msgstr ""
 
@@ -5280,7 +5330,7 @@ msgid "Add Calendar"
 msgstr ""
 
 #: src/Admin/Pages/Calendars.php:547
-#: src/Helpers/UI.php:1847
+#: src/Helpers/UI.php:1860
 msgid "Change columns to display"
 msgstr ""
 
@@ -5327,7 +5377,7 @@ msgid "To sell tickets, enable ticketing here, but ensure your Stripe account is
 msgstr ""
 
 #: src/Admin/Pages/EventAbstract.php:391
-#: src/Admin/Tools/DashboardWidget.php:630
+#: src/Admin/Tools/DashboardWidget.php:635
 #: src/SetupChecklist/Config.php:192
 msgid "Learn More"
 msgstr ""
@@ -5448,6 +5498,22 @@ msgstr ""
 #: src/Admin/Pages/ToolsExportTab.php:145
 #: src/Admin/Tools/ScheduledImportsEducation.php:569
 msgid "feature"
+msgstr ""
+
+#: src/Admin/Pages/Events.php:465
+msgid "Move this event to the Trash?"
+msgstr ""
+
+#: src/Admin/Pages/Events.php:466
+msgid "You can restore it from the Trash later."
+msgstr ""
+
+#: src/Admin/Pages/Events.php:471
+msgid "Delete this event?"
+msgstr ""
+
+#: src/Admin/Pages/Events.php:472
+msgid "This action cannot be undone."
 msgstr ""
 
 #: src/Admin/Pages/Integrations/AbstractOAuthIntegrationPage.php:307
@@ -5650,6 +5716,7 @@ msgstr ""
 #: src/Admin/Pages/Integrations/IntegrationPageRegistry.php:103
 #: src/Admin/Pages/SettingsFeedsTab.php:171
 #: src/Integrations/Google/GoogleWebhookEventHandler.php:36
+#: src/Block/SingleEvent/src/details/index.js:29
 msgid "Google Calendar"
 msgstr ""
 
@@ -5927,7 +5994,7 @@ msgid "Hide Sugar Calendar Branding"
 msgstr ""
 
 #: src/Admin/Pages/Settings/EmailsConfigTab.php:106
-#: src/Helpers.php:2090
+#: src/Helpers.php:2007
 msgid "Already purchased?"
 msgstr ""
 
@@ -6008,10 +6075,12 @@ msgid "Select the feeds to show on Calendars, Event Archives, and Single Events.
 msgstr ""
 
 #: src/Admin/Pages/SettingsFeedsTab.php:172
+#: src/Block/SingleEvent/src/details/index.js:30
 msgid "Microsoft Outlook"
 msgstr ""
 
 #: src/Admin/Pages/SettingsFeedsTab.php:173
+#: src/Block/SingleEvent/src/details/index.js:31
 msgid "Apple Calendar"
 msgstr ""
 
@@ -6020,6 +6089,7 @@ msgid "WebCal"
 msgstr ""
 
 #: src/Admin/Pages/SettingsFeedsTab.php:175
+#: src/Block/SingleEvent/src/details/index.js:32
 msgid "Download"
 msgstr ""
 
@@ -6029,7 +6099,7 @@ msgstr ""
 
 #: src/Admin/Pages/SettingsGeneralTab.php:79
 #: src/Admin/Tools/ShortcodeHelper.php:85
-#: src/Admin/Tools/ShortcodeHelper.php:125
+#: src/Admin/Tools/ShortcodeHelper.php:145
 #: src/Integrations/Elementor/CalendarWidget.php:179
 #: src/Integrations/Elementor/ListWidget.php:223
 msgid "Display"
@@ -6065,13 +6135,13 @@ msgstr ""
 
 #: src/Admin/Pages/SettingsGeneralTab.php:193
 #: src/Integrations/Elementor/CalendarWidget.php:281
-#: src/Integrations/Elementor/ListWidget.php:379
+#: src/Integrations/Elementor/ListWidget.php:356
 msgid "Light"
 msgstr ""
 
 #: src/Admin/Pages/SettingsGeneralTab.php:194
 #: src/Integrations/Elementor/CalendarWidget.php:282
-#: src/Integrations/Elementor/ListWidget.php:380
+#: src/Integrations/Elementor/ListWidget.php:357
 msgid "Dark"
 msgstr ""
 
@@ -6249,7 +6319,7 @@ msgid "Hide Announcements"
 msgstr ""
 
 #: src/Admin/Pages/SettingsMiscTab.php:155
-msgid "Hide plugin announcements and update details."
+msgid "Hide plugin announcements and stop the What’s New modal from opening automatically."
 msgstr ""
 
 #: src/Admin/Pages/SettingsMiscTab.php:170
@@ -6348,7 +6418,7 @@ msgid "Edit this page normally."
 msgstr ""
 
 #: src/Admin/Pages/SetupChecklist.php:236
-#: src/Admin/Tools/DashboardWidget.php:627
+#: src/Admin/Tools/DashboardWidget.php:632
 #: src/SetupChecklist/Checklist.php:231
 #: src/SetupChecklist/Config.php:461
 msgid "Install"
@@ -6389,121 +6459,121 @@ msgid "Plugin unavailable."
 msgstr ""
 
 #. translators: %s - Lite plugin download URL.
-#: src/Admin/Pages/SMTP.php:322
+#: src/Admin/Pages/SMTP.php:324
 #, php-format
 msgid "Could not install the plugin automatically. Please <a href=\"%s\">download</a> it and install it manually."
 msgstr ""
 
 #. translators: %s - Lite plugin download URL.
-#: src/Admin/Pages/SMTP.php:334
+#: src/Admin/Pages/SMTP.php:336
 #, php-format
 msgid "Could not activate the plugin. Please activate it on the <a href=\"%s\">Plugins page</a>."
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:347
-#: src/Admin/Pages/SMTP.php:595
+#: src/Admin/Pages/SMTP.php:349
+#: src/Admin/Pages/SMTP.php:592
 msgid "WP Mail SMTP Installed & Activated"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:348
+#: src/Admin/Pages/SMTP.php:350
 msgid "Install Now"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:349
+#: src/Admin/Pages/SMTP.php:351
 msgid "Activate Now"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:350
+#: src/Admin/Pages/SMTP.php:352
 msgid "Download Now"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:351
+#: src/Admin/Pages/SMTP.php:353
 msgid "Go to Plugins page"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:356
-#: src/Admin/Pages/SMTP.php:629
+#: src/Admin/Pages/SMTP.php:358
+#: src/Admin/Pages/SMTP.php:626
 msgid "Go to SMTP settings"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:357
-#: src/Admin/Pages/SMTP.php:620
+#: src/Admin/Pages/SMTP.php:359
+#: src/Admin/Pages/SMTP.php:617
 msgid "Open Setup Wizard"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:398
+#: src/Admin/Pages/SMTP.php:400
 msgid "Sugar Calendar ♥ WP Mail SMTP"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:399
+#: src/Admin/Pages/SMTP.php:401
 msgid "Making Email Deliverability Easy for WordPress"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:400
+#: src/Admin/Pages/SMTP.php:402
 msgid "WP Mail SMTP fixes deliverability problems with your WordPress emails and event notifications. It's built by the same folks behind Sugar Calendar and is used by more than 4 million websites."
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:425
+#: src/Admin/Pages/SMTP.php:427
 msgid "WP Mail SMTP screenshot"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:427
+#: src/Admin/Pages/SMTP.php:429
 msgid "Resolves email deliverability for your site."
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:428
+#: src/Admin/Pages/SMTP.php:430
 msgid "Email logs allow you to resend failed emails, alerts notify you about failures and you can set a backup provider for total peace of mind."
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:429
+#: src/Admin/Pages/SMTP.php:431
 msgid "Choose from many providers: SendLayer, SMTP.com, Brevo, Gmail, Outlook, SES, and more."
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:512
+#: src/Admin/Pages/SMTP.php:509
 msgid "Step 1"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:546
+#: src/Admin/Pages/SMTP.php:543
 msgid "Step 2"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:547
+#: src/Admin/Pages/SMTP.php:544
 #: src/SetupChecklist/Config.php:243
 msgid "Set Up WP Mail SMTP"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:548
+#: src/Admin/Pages/SMTP.php:545
 msgid "Select and configure your mailer."
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:566
+#: src/Admin/Pages/SMTP.php:563
 msgid "Install and Activate WP Mail SMTP"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:567
+#: src/Admin/Pages/SMTP.php:564
 msgid "Install WP Mail SMTP from the WordPress.org plugin repository."
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:580
+#: src/Admin/Pages/SMTP.php:577
 #: src/SetupChecklist/Config.php:245
 msgid "Install WP Mail SMTP"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:586
-#: src/Admin/Tools/DashboardWidget.php:758
+#: src/Admin/Pages/SMTP.php:583
+#: src/Admin/Tools/DashboardWidget.php:763
 msgid "WP Mail SMTP"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:588
+#: src/Admin/Pages/SMTP.php:585
 msgid "WP Mail SMTP on WordPress.org"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:595
+#: src/Admin/Pages/SMTP.php:592
 #: src/SetupChecklist/Config.php:246
 msgid "Activate WP Mail SMTP"
 msgstr ""
 
-#: src/Admin/Pages/SMTP.php:624
+#: src/Admin/Pages/SMTP.php:621
 msgid "Start Setup"
 msgstr ""
 
@@ -7077,33 +7147,33 @@ msgstr ""
 msgid "%1$s%2$s OFF%3$s for Sugar Calendar Lite users!"
 msgstr ""
 
-#: src/Admin/Tools/DashboardWidget.php:175
+#: src/Admin/Tools/DashboardWidget.php:179
 msgid "Create New Event"
 msgstr ""
 
-#: src/Admin/Tools/DashboardWidget.php:220
+#: src/Admin/Tools/DashboardWidget.php:224
 msgid "Calendar Icon"
 msgstr ""
 
 #. translators: %1$s is the URL for the upgrade link, %2$s is the link text.
-#: src/Admin/Tools/DashboardWidget.php:570
+#: src/Admin/Tools/DashboardWidget.php:575
 #, php-format
 msgid "Upgrade to <strong>Sugar Calendar Pro</strong> and get access to powerful features like Venues, Speakers, Recurring Events, and much more! <a href=\"%1$s\">%2$s</a>"
 msgstr ""
 
-#: src/Admin/Tools/DashboardWidget.php:572
+#: src/Admin/Tools/DashboardWidget.php:577
 msgid "Get Pro"
 msgstr ""
 
-#: src/Admin/Tools/DashboardWidget.php:622
+#: src/Admin/Tools/DashboardWidget.php:627
 msgid "Recommended Plugin:"
 msgstr ""
 
-#: src/Admin/Tools/DashboardWidget.php:777
+#: src/Admin/Tools/DashboardWidget.php:782
 msgid "WPForms"
 msgstr ""
 
-#: src/Admin/Tools/DashboardWidget.php:796
+#: src/Admin/Tools/DashboardWidget.php:801
 #: src/SetupChecklist/Config.php:480
 msgid "AIOSEO"
 msgstr ""
@@ -7619,89 +7689,119 @@ msgid "Manual"
 msgstr ""
 
 #: src/Admin/Tools/ShortcodeHelper.php:79
-#: src/Admin/Tools/ShortcodeHelper.php:118
+#: src/Admin/Tools/ShortcodeHelper.php:138
 msgid "Select Calendar to display"
 msgstr ""
 
 #: src/Admin/Tools/ShortcodeHelper.php:94
-#: src/Admin/Tools/ShortcodeHelper.php:146
+#: src/Admin/Tools/ShortcodeHelper.php:166
 #: src/Integrations/Elementor/CalendarWidget.php:204
 #: src/Integrations/Elementor/ListWidget.php:248
 msgid "Show Block Header"
 msgstr ""
 
 #: src/Admin/Tools/ShortcodeHelper.php:98
-#: src/Admin/Tools/ShortcodeHelper.php:150
+#: src/Admin/Tools/ShortcodeHelper.php:170
 #: src/Integrations/Elementor/CalendarWidget.php:217
 #: src/Integrations/Elementor/ListWidget.php:261
 msgid "Allow Users to Change Display"
 msgstr ""
 
 #: src/Admin/Tools/ShortcodeHelper.php:102
-#: src/Admin/Tools/ShortcodeHelper.php:154
+#: src/Admin/Tools/ShortcodeHelper.php:174
 #: src/Integrations/Elementor/CalendarWidget.php:231
 #: src/Integrations/Elementor/ListWidget.php:275
 msgid "Show Filters"
 msgstr ""
 
 #: src/Admin/Tools/ShortcodeHelper.php:106
-#: src/Admin/Tools/ShortcodeHelper.php:158
+#: src/Admin/Tools/ShortcodeHelper.php:178
 #: src/Integrations/Elementor/CalendarWidget.php:245
 #: src/Integrations/Elementor/ListWidget.php:289
 msgid "Show Search"
 msgstr ""
 
 #: src/Admin/Tools/ShortcodeHelper.php:110
-#: src/Admin/Tools/ShortcodeHelper.php:162
+#: src/Admin/Tools/ShortcodeHelper.php:182
 msgid "Featured Events Only"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:129
-#: src/Block/EventList/EventListView/Block.php:200
+#: src/Admin/Tools/ShortcodeHelper.php:114
+#: src/Admin/Tools/ShortcodeHelper.php:194
+#: src/Integrations/Elementor/CalendarWidget.php:313
+#: src/Integrations/Elementor/ListWidget.php:398
+#: src/Block/Common/assets/js/details-panel.js:20
+msgid "Show Featured Images"
+msgstr ""
+
+#: src/Admin/Tools/ShortcodeHelper.php:118
+#: src/Admin/Tools/ShortcodeHelper.php:190
+#: src/Integrations/Elementor/CalendarWidget.php:323
+#: src/Integrations/Elementor/ListWidget.php:411
+#: src/Block/Common/assets/js/details-panel.js:26
+msgid "Show Descriptions"
+msgstr ""
+
+#: src/Admin/Tools/ShortcodeHelper.php:122
+#: src/Admin/Tools/ShortcodeHelper.php:198
+#: src/Integrations/Elementor/CalendarWidget.php:333
+#: src/Integrations/Elementor/ListWidget.php:421
+#: src/Block/Common/assets/js/details-panel.js:31
+msgid "Show Tags"
+msgstr ""
+
+#: src/Admin/Tools/ShortcodeHelper.php:126
+#: src/Admin/Tools/ShortcodeHelper.php:202
+#: src/Integrations/Elementor/CalendarWidget.php:347
+#: src/Integrations/Elementor/ListWidget.php:435
+#: src/Block/Common/assets/js/details-panel.js:37
+msgid "Show Speakers"
+msgstr ""
+
+#: src/Admin/Tools/ShortcodeHelper.php:130
+#: src/Admin/Tools/ShortcodeHelper.php:206
+#: src/Integrations/Elementor/CalendarWidget.php:357
+#: src/Integrations/Elementor/ListWidget.php:445
+#: src/Block/Common/assets/js/details-panel.js:44
+msgid "Show Organizers"
+msgstr ""
+
+#: src/Admin/Tools/ShortcodeHelper.php:149
+#: src/Block/EventList/EventListView/Block.php:130
 #: src/Integrations/Elementor/ListWidget.php:236
 msgid "Grid"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:130
-#: src/Block/EventList/EventListView/Block.php:201
+#: src/Admin/Tools/ShortcodeHelper.php:150
+#: src/Block/EventList/EventListView/Block.php:131
 #: src/Integrations/Elementor/ListWidget.php:237
 msgid "Plain"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:134
+#: src/Admin/Tools/ShortcodeHelper.php:154
 msgid "Group events per week"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:138
+#: src/Admin/Tools/ShortcodeHelper.php:158
 #: src/Integrations/Elementor/ListWidget.php:194
 msgid "Events per page"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:142
+#: src/Admin/Tools/ShortcodeHelper.php:162
 msgid "Maximum events to show"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:166
+#: src/Admin/Tools/ShortcodeHelper.php:186
 #: src/Integrations/Elementor/ListWidget.php:314
 msgid "Show Date Cards"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:170
-#: src/Integrations/Elementor/ListWidget.php:327
-msgid "Show Descriptions"
-msgstr ""
-
-#: src/Admin/Tools/ShortcodeHelper.php:174
-#: src/Integrations/Elementor/ListWidget.php:337
-msgid "Show Featured Images"
-msgstr ""
-
-#: src/Admin/Tools/ShortcodeHelper.php:178
+#: src/Admin/Tools/ShortcodeHelper.php:210
 msgid "Image Position"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:181
-#: src/Integrations/Elementor/ListWidget.php:352
+#: src/Admin/Tools/ShortcodeHelper.php:213
+#: src/Integrations/Elementor/ListWidget.php:329
 #: src/Integrations/Elementor/Widgets/BaseEventText.php:87
 #: src/Integrations/Elementor/Widgets/EventDetails.php:179
 #: src/Integrations/Elementor/Widgets/EventLocation.php:91
@@ -7709,8 +7809,8 @@ msgstr ""
 msgid "Left"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:182
-#: src/Integrations/Elementor/ListWidget.php:353
+#: src/Admin/Tools/ShortcodeHelper.php:214
+#: src/Integrations/Elementor/ListWidget.php:330
 #: src/Integrations/Elementor/Widgets/BaseEventText.php:95
 #: src/Integrations/Elementor/Widgets/EventDetails.php:187
 #: src/Integrations/Elementor/Widgets/EventLocation.php:99
@@ -7718,51 +7818,80 @@ msgstr ""
 msgid "Right"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:233
+#: src/Admin/Tools/ShortcodeHelper.php:265
 msgid "Insert Sugar Calendar"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:320
+#: src/Admin/Tools/ShortcodeHelper.php:352
 msgid "Select what you would like to insert"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:321
+#: src/Admin/Tools/ShortcodeHelper.php:353
 msgid "Insert options"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:322
+#: src/Admin/Tools/ShortcodeHelper.php:354
 #: src/Integrations/Elementor/CalendarWidget.php:39
 #: src/Integrations/Elementor/CalendarWidget.php:117
 msgid "Events Calendar"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:323
+#: src/Admin/Tools/ShortcodeHelper.php:355
 #: src/Integrations/Elementor/ListWidget.php:42
 #: src/Integrations/Elementor/ListWidget.php:121
 msgid "Events List"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:335
+#: src/Admin/Tools/ShortcodeHelper.php:367
 msgid "Display events from all calendars"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:378
+#: src/Admin/Tools/ShortcodeHelper.php:431
 msgid "Add Shortcode"
 msgstr ""
 
-#: src/Admin/Tools/ShortcodeHelper.php:401
+#: src/Admin/Tools/ShortcodeHelper.php:454
 msgid "Add Sugar Calendar"
 msgstr ""
 
+#: src/Admin/WhatsNew/Blocks.php:244
+msgid "Update Now"
+msgstr ""
+
+#: src/Admin/WhatsNew/Renderer.php:85
+msgid "What’s New in Sugar Calendar"
+msgstr ""
+
+#: src/Admin/WhatsNew/Renderer.php:86
+msgid "Since your last update, we’ve added new features to help you manage events and grow your attendance. Here are the highlights."
+msgstr ""
+
+#: src/Admin/WhatsNew/Renderer.php:113
+msgid "New Feature"
+msgstr ""
+
+#: src/Admin/WhatsNew/Renderer.php:179
+msgid "These are just the highlights. See everything that’s new in Sugar Calendar!"
+msgstr ""
+
+#: src/Admin/WhatsNew/Renderer.php:180
+msgid "View All Updates"
+msgstr ""
+
+#: src/Admin/WhatsNew/WhatsNew.php:78
+#: src/Admin/WhatsNew/WhatsNew.php:79
+msgid "What’s New"
+msgstr ""
+
 #: src/Block/Calendar/CalendarView/Block.php:143
-#: src/Block/Calendar/Loader.php:128
-#: src/Block/EventList/EventListView/Block.php:296
-#: src/Block/Loader.php:117
+#: src/Block/Calendar/Loader.php:126
+#: src/Block/EventList/EventListView/Block.php:200
+#: src/Block/Loader.php:119
 msgid "This Week"
 msgstr ""
 
 #: src/Block/Calendar/CalendarView/Block.php:147
-#: src/Block/Calendar/Loader.php:127
+#: src/Block/Calendar/Loader.php:125
 msgid "This Month"
 msgstr ""
 
@@ -7775,14 +7904,20 @@ msgid "Previous Day"
 msgstr ""
 
 #. translators: %s: Month name and the date. E.g January 1.
-#: src/Block/Calendar/Loader.php:124
+#: src/Block/Calendar/Loader.php:120
 #, php-format
 msgid "Events on %s"
 msgstr ""
 
-#: src/Block/Calendar/Loader.php:316
-#: src/Block/Calendar/Loader.php:331
+#: src/Block/Calendar/Loader.php:306
+#: src/Block/Calendar/Loader.php:321
 msgid "Event does not exists."
+msgstr ""
+
+#: src/Block/Calendar/templates/base.php:43
+#: src/Block/EventList/EventListView/Block.php:354
+#: src/Block/EventList/Loader.php:150
+msgid "There are no events scheduled that match your criteria."
 msgstr ""
 
 #: src/Block/Calendar/templates/day/all-day-events-row.php:16
@@ -7825,20 +7960,15 @@ msgstr ""
 msgid "Clear All"
 msgstr ""
 
-#: src/Block/EventList/EventListView/Block.php:439
+#: src/Block/EventList/EventListView/Block.php:343
 msgid "There are no past events that match your criteria."
 msgstr ""
 
-#: src/Block/EventList/EventListView/Block.php:442
+#: src/Block/EventList/EventListView/Block.php:346
 msgid "There are no past events."
 msgstr ""
 
-#: src/Block/EventList/EventListView/Block.php:450
-#: src/Block/EventList/Loader.php:164
-msgid "There are no events scheduled that match your criteria."
-msgstr ""
-
-#: src/Block/EventList/EventListView/Block.php:453
+#: src/Block/EventList/EventListView/Block.php:357
 msgid "There are no events scheduled this week."
 msgstr ""
 
@@ -8012,6 +8142,7 @@ msgid "Show on map"
 msgstr ""
 
 #: src/Emails/Modern/SingleEventEmail.php:302
+#: src/Block/SingleEvent/src/details/index.js:28
 msgid "Add to Calendar"
 msgstr ""
 
@@ -8258,8 +8389,10 @@ msgid "Featured Event"
 msgstr ""
 
 #: src/Features/FeaturedEvents/Common/Markup.php:49
-#: src/Helpers/UI.php:1628
+#: src/Helpers/UI.php:1641
 #: src/Integrations/Ai/Admin/ChatShell.php:501
+#: src/Block/SingleEvent/src/details/index.js:45
+#: src/Block/SingleEvent/src/title/index.js:13
 msgid "Featured"
 msgstr ""
 
@@ -8591,69 +8724,78 @@ msgstr ""
 msgid "Manage Tags"
 msgstr ""
 
+#: src/Frontend/SingleEvent/Template.php:118
+#: src/Integrations/Elementor/Documents/Event.php:56
+msgid "Single Event"
+msgstr ""
+
+#: src/Frontend/SingleEvent/Template.php:119
+msgid "Displays a single event."
+msgstr ""
+
 #. translators: %s: All items label.
-#: src/Helper.php:742
+#: src/Helper.php:743
 #, php-format
 msgid "Clear search and return to All %s"
 msgstr ""
 
 #. translators: 1: start date, 2: end date.
-#: src/Helpers.php:615
+#: src/Helpers.php:532
 #, php-format
 msgid "%1$s - %2$s"
 msgstr ""
 
-#: src/Helpers.php:1756
+#: src/Helpers.php:1673
 msgid "There are no events to display."
 msgstr ""
 
-#: src/Helpers.php:1760
+#: src/Helpers.php:1677
 msgid "There are no upcoming events to display."
 msgstr ""
 
-#: src/Helpers.php:1764
+#: src/Helpers.php:1681
 msgid "There are no past events to display."
 msgstr ""
 
 #. translators: %1$s - Bonus label, %2$s - discount percentage.
-#: src/Helpers.php:2078
+#: src/Helpers.php:1995
 #, php-format
 msgid "%1$s Sugar Calendar Lite users get <span>%2$s off</span> regular price, automatically applied at checkout."
 msgstr ""
 
-#: src/Helpers.php:2079
+#: src/Helpers.php:1996
 msgid "<strong>Bonus:</strong>"
 msgstr ""
 
-#: src/Helpers.php:2087
+#: src/Helpers.php:2004
 msgid "is a Pro Feature"
 msgstr ""
 
-#: src/Helpers.php:2088
+#: src/Helpers.php:2005
 msgid "We're sorry, the [feat-name] is not available on your plan. Please upgrade to the Pro plan to unlock all these awesome features."
 msgstr ""
 
 #. translators: %1$s - contact URL.
-#: src/Helpers.php:2114
+#: src/Helpers.php:2031
 #, php-format
 msgid "If you have any questions or issues just <a class=\"sce-upgrade-thank-you-modal-contact-link\" href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">let us know</a>."
 msgstr ""
 
-#: src/Helpers.php:2118
+#: src/Helpers.php:2035
 msgid "After purchasing a license, just <strong>enter your license key on the Sugar Calendar Settings page</strong>. This will let your site automatically upgrade to Sugar Calendar Pro! (Don't worry, all your events and settings will be preserved.)"
 msgstr ""
 
 #. translators: %1$s - documentation URL.
-#: src/Helpers.php:2130
+#: src/Helpers.php:2047
 #, php-format
 msgid "Check out <a class=\"sce-upgrade-thank-you-modal-documentation-link\" href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">our documentation</a> for step-by-step instructions."
 msgstr ""
 
-#: src/Helpers.php:2152
+#: src/Helpers.php:2069
 msgid "Thank you for your interest in <br/>Sugar Calendar Pro!"
 msgstr ""
 
-#: src/Helpers.php:2158
+#: src/Helpers.php:2075
 msgid "Ok"
 msgstr ""
 
@@ -8668,40 +8810,40 @@ msgctxt "Time Time Zone"
 msgid "%1$s %2$s"
 msgstr ""
 
-#: src/Helpers/UI.php:88
+#: src/Helpers/UI.php:91
 msgid "Sugar Calendar Logo"
 msgstr ""
 
-#: src/Helpers/UI.php:754
+#: src/Helpers/UI.php:767
 msgid "Upload"
 msgstr ""
 
-#: src/Helpers/UI.php:775
+#: src/Helpers/UI.php:788
 msgid "Remove Image"
 msgstr ""
 
-#: src/Helpers/UI.php:1470
-#: src/Helpers/UI.php:1472
+#: src/Helpers/UI.php:1483
+#: src/Helpers/UI.php:1485
 #: assets/jsx/src/components/form/FormPlaceholderInput/index.jsx:190
 #: assets/jsx/src/components/form/FormPlaceholderInput/index.jsx:192
 #: assets/jsx/src/components/form/WysiwygEditor/index.jsx:173
 msgid "Smart Tags"
 msgstr ""
 
-#: src/Helpers/UI.php:1473
+#: src/Helpers/UI.php:1486
 msgid "No tags found."
 msgstr ""
 
-#: src/Helpers/UI.php:1619
+#: src/Helpers/UI.php:1632
 msgid "Recommended"
 msgstr ""
 
-#: src/Helpers/UI.php:1624
+#: src/Helpers/UI.php:1637
 msgid "New"
 msgstr ""
 
 #. translators: %s - panel title.
-#: src/Helpers/UI.php:2008
+#: src/Helpers/UI.php:2021
 #, php-format
 msgid "Toggle panel: %s"
 msgstr ""
@@ -9935,22 +10077,22 @@ msgid "Show only Featured Events"
 msgstr ""
 
 #: src/Integrations/Elementor/CalendarWidget.php:269
-#: src/Integrations/Elementor/ListWidget.php:367
+#: src/Integrations/Elementor/ListWidget.php:344
 msgid "Styles"
 msgstr ""
 
 #: src/Integrations/Elementor/CalendarWidget.php:279
-#: src/Integrations/Elementor/ListWidget.php:377
+#: src/Integrations/Elementor/ListWidget.php:354
 msgid "Appearance"
 msgstr ""
 
 #: src/Integrations/Elementor/CalendarWidget.php:294
-#: src/Integrations/Elementor/ListWidget.php:392
+#: src/Integrations/Elementor/ListWidget.php:369
 msgid "Accent Color"
 msgstr ""
 
-#: src/Integrations/Elementor/Documents/Event.php:56
-msgid "Single Event"
+#: src/Integrations/Elementor/CalendarWidget.php:304
+msgid "Event Popup Details"
 msgstr ""
 
 #: src/Integrations/Elementor/Documents/Event.php:68
@@ -9981,11 +10123,11 @@ msgstr ""
 msgid "Max events to show"
 msgstr ""
 
-#: src/Integrations/Elementor/ListWidget.php:350
+#: src/Integrations/Elementor/ListWidget.php:327
 msgid "Image position"
 msgstr ""
 
-#: src/Integrations/Elementor/ListWidget.php:402
+#: src/Integrations/Elementor/ListWidget.php:379
 msgid "Links Color"
 msgstr ""
 
@@ -10496,44 +10638,44 @@ msgstr ""
 msgid "Plugin installation is not available on this site."
 msgstr ""
 
-#: src/PartnerPlugins/Installer.php:92
+#: src/PartnerPlugins/Installer.php:94
 msgid "The plugin was installed, but setup did not finish. Try activating it."
 msgstr ""
 
-#: src/PartnerPlugins/Installer.php:95
+#: src/PartnerPlugins/Installer.php:97
 msgid "The plugin could not be installed. Please try again."
 msgstr ""
 
-#: src/PartnerPlugins/Installer.php:99
+#: src/PartnerPlugins/Installer.php:101
 msgid "The downloaded package did not match the selected plugin."
 msgstr ""
 
-#: src/PartnerPlugins/Installer.php:103
+#: src/PartnerPlugins/Installer.php:105
 msgid "The plugin installation could not be verified. Please try again."
 msgstr ""
 
-#: src/PartnerPlugins/Installer.php:107
+#: src/PartnerPlugins/Installer.php:111
 msgid "Plugin installed and activated."
 msgstr ""
 
-#: src/PartnerPlugins/Installer.php:111
+#: src/PartnerPlugins/Installer.php:115
 msgid "Plugin installed. An administrator with plugin access can activate it."
 msgstr ""
 
-#: src/PartnerPlugins/Installer.php:129
+#: src/PartnerPlugins/Installer.php:133
 msgid "You are not allowed to activate plugins on this site."
 msgstr ""
 
-#: src/PartnerPlugins/Installer.php:135
+#: src/PartnerPlugins/Installer.php:139
 msgid "The selected plugin is not installed."
 msgstr ""
 
-#: src/PartnerPlugins/Installer.php:164
-#: src/PartnerPlugins/Installer.php:168
+#: src/PartnerPlugins/Installer.php:170
+#: src/PartnerPlugins/Installer.php:174
 msgid "The plugin could not be activated. Please activate it from the Plugins page."
 msgstr ""
 
-#: src/PartnerPlugins/Installer.php:171
+#: src/PartnerPlugins/Installer.php:177
 msgid "Plugin activated."
 msgstr ""
 
@@ -11082,11 +11224,11 @@ msgstr ""
 msgid "Usage tracking could not be verified. Please try again."
 msgstr ""
 
-#: sugar-calendar-plugin.php:658
+#: sugar-calendar-plugin.php:665
 msgid "My Calendar"
 msgstr ""
 
-#: sugar-calendar-plugin.php:661
+#: sugar-calendar-plugin.php:668
 msgid "The default calendar events will be added to."
 msgstr ""
 
@@ -11371,4 +11513,114 @@ msgstr ""
 
 #: assets/jsx/src/utils/validation.js:46
 msgid "This field must be an integer."
+msgstr ""
+
+#: src/Block/SingleEvent/src/details/index.js:46
+msgid "Tag 1"
+msgstr ""
+
+#: src/Block/SingleEvent/src/details/index.js:47
+msgid "Tag 2"
+msgstr ""
+
+#: src/Block/SingleEvent/src/details/index.js:54
+msgid "Sunday, January 21, 2024"
+msgstr ""
+
+#: src/Block/SingleEvent/src/details/index.js:58
+msgid "12:00 PM - 2:00 PM"
+msgstr ""
+
+#: src/Block/SingleEvent/src/details/index.js:59
+msgid "Recurrence:"
+msgstr ""
+
+#: src/Block/SingleEvent/src/details/index.js:61
+msgid "Speakers:"
+msgstr ""
+
+#: src/Block/SingleEvent/src/details/index.js:62
+msgid "Gregor"
+msgstr ""
+
+#: src/Block/SingleEvent/src/details/index.js:62
+msgid "Shub R"
+msgstr ""
+
+#: src/Block/SingleEvent/src/details/index.js:65
+msgid "Venue Name, 123 Fake St, Boringville BC, VOS 1N0"
+msgstr ""
+
+#: src/Block/SingleEvent/src/details/index.js:67
+msgid "Link:"
+msgstr ""
+
+#: src/Block/SingleEvent/src/details/index.js:72
+msgid "Food & Drink"
+msgstr ""
+
+#: src/Block/SingleEvent/src/registration/index.js:23
+msgid "$10.00 per ticket"
+msgstr ""
+
+#: src/Block/SingleEvent/src/registration/index.js:31
+msgid "15 available"
+msgstr ""
+
+#: src/Block/SingleEvent/src/title/index.js:15
+msgid "Lunch Special"
+msgstr ""
+
+#: src/Block/SingleEvent/src/title/index.js:23
+msgid "Buy Tickets - $10.00"
+msgstr ""
+
+#: src/Block/SingleEvent/src/description/block.json
+msgctxt "block title"
+msgid "Event Description"
+msgstr ""
+
+#: src/Block/SingleEvent/src/description/block.json
+msgctxt "block description"
+msgid "The event description."
+msgstr ""
+
+#: src/Block/SingleEvent/src/details/block.json
+msgctxt "block title"
+msgid "Event Details"
+msgstr ""
+
+#: src/Block/SingleEvent/src/details/block.json
+msgctxt "block description"
+msgid "The event badges and detail rows."
+msgstr ""
+
+#: src/Block/SingleEvent/src/image/block.json
+msgctxt "block title"
+msgid "Event Image"
+msgstr ""
+
+#: src/Block/SingleEvent/src/registration/block.json
+msgctxt "block title"
+msgid "Event Registration"
+msgstr ""
+
+#: src/Block/SingleEvent/src/registration/block.json
+msgctxt "block description"
+msgid "The ticket box or RSVP form, shown after the description."
+msgstr ""
+
+#: src/Block/SingleEvent/src/single-event/block.json
+msgctxt "block title"
+msgid "Single Event"
+msgstr ""
+
+#: src/Block/SingleEvent/src/title/block.json
+msgctxt "block title"
+msgid "Event Title"
+msgstr ""
+
+#: src/Block/SingleEvent/src/title/block.json
+msgctxt "block description"
+msgid "The event title, with the buttons on its right."
 msgstr ""

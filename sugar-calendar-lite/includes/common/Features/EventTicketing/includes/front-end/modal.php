@@ -2,6 +2,7 @@
 namespace Sugar_Calendar\AddOn\Ticketing\Frontend\Modal;
 
 use Sugar_Calendar\AddOn\Ticketing\Common\Functions;
+use Sugar_Calendar\AddOn\Ticketing\Frontend\ModalSeams;
 use Sugar_Calendar\AddOn\Ticketing\Gateways\Checkout;
 use Sugar_Calendar\AddOn\Ticketing\Settings;
 use Sugar_Calendar\Event;
@@ -243,22 +244,24 @@ function display() {
 								</fieldset>
 
 								<?php
-								$payment_fieldset_display = $is_ticket_free ? 'display:none' : '';
-								?>
+								$payment_fieldset_display    = $is_ticket_free ? 'display:none' : '';
+								$sc_et_modal_payment_section = ModalSeams::payment_section( $event );
+
+								if ( $sc_et_modal_payment_section !== '' ) :
+									?>
 
 								<fieldset id="sc-event-ticketing-modal-payment-fieldset" class="sc-et-fieldset" style="<?php echo esc_attr( $payment_fieldset_display ); ?>">
 									<legend class="sc-et-legend"><?php esc_html_e( 'Payment Card', 'sugar-calendar-lite' ); ?></legend>
 									<div class="sc-et-form-group">
 										<div class="sc-et-input-group">
-											<div id="sc-event-ticketing-card-element" class="sc-et-form-control">
-												<!-- Elements will create input elements here -->
-											</div>
+											<?php echo wp_kses_post( $sc_et_modal_payment_section ); ?>
 										</div>
 										<div id="sc-event-ticketing-card-errors" role="alert">
 											<!-- We'll put the error messages in this element -->
 										</div>
 									</div>
 								</fieldset>
+								<?php endif; ?>
 
 								<?php
 								/**
@@ -377,11 +380,11 @@ function display() {
 						<div class="sc-et-row modal-footer">
 							<div class="sc-et-spinner-border" role="status" style="display:none;"><span class="sr-only"><?php esc_html_e( 'Loading...', 'sugar-calendar-lite' ); ?></span></div>
 							<button type="button" class="sc-et-btn sc-et-btn-secondary" id="sc-event-ticketing-cancel" data-dismiss="modal"><?php esc_html_e( 'Cancel', 'sugar-calendar-lite' ); ?></button>
-							<button type="button" class="sc-et-btn sc-et-btn-primary" id="sc-event-ticketing-purchase"><?php esc_html_e( 'Purchase', 'sugar-calendar-lite' ); ?></button>
+							<button type="button" class="sc-et-btn sc-et-btn-primary" id="sc-event-ticketing-purchase"><?php echo esc_html( ModalSeams::submit_label( $event ) ); ?></button>
 							<input type="hidden" name="sc_et_event_id" id="sc_et_event_id" value="<?php echo absint( $event->id ); ?>" />
 							<input type="hidden" name="sc_et_quantity" id="sc_et_quantity" value="1" />
 							<input type="hidden" id="sc_et_ticket_price" value="<?php echo esc_attr( $price ); ?>" />
-							<input type="hidden" name="sc_et_gateway" value="stripe" />
+							<input type="hidden" name="sc_et_gateway" value="<?php echo esc_attr( ModalSeams::gateway( $event ) ); ?>" />
 							<input type="hidden" name="sc_et_action" value="checkout" />
 							<input type="hidden" id="sc_et_nonce" name="sc_et_nonce" value="<?php echo esc_attr( wp_create_nonce( Checkout::NONCE_KEY ) ); ?>" />
 							<?php

@@ -159,6 +159,9 @@ class WP {
 
 		<?php
 		endforeach;
+
+		// Shown once: a later call on the same screen would repeat them.
+		self::$admin_notices = [];
 	}
 
 	/**
@@ -187,6 +190,36 @@ class WP {
 		 *                       'http' or 'https' can be passed to force those schemes.
 		 */
 		return apply_filters( 'sugar_calendar_admin_url', admin_url( $path, $scheme ), $path, $scheme ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
+	}
+
+	/**
+	 * Core URL that updates a plugin, unescaped: callers escape on output.
+	 *
+	 * Built with add_query_arg() and wp_create_nonce(), not wp_nonce_url(): its `&amp;`
+	 * breaks core's nonce check once a caller escapes the URL again.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @param string $basename Plugin basename.
+	 *
+	 * @return string Empty when the user cannot update plugins.
+	 */
+	public static function get_plugin_update_url( string $basename ): string {
+
+		// Also false for a subsite admin and under DISALLOW_FILE_MODS, where core offers no update.
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			return '';
+		}
+
+		// Plugin files belong to the network, so its admin runs the update.
+		return add_query_arg(
+			[
+				'action'   => 'upgrade-plugin',
+				'plugin'   => rawurlencode( $basename ),
+				'_wpnonce' => wp_create_nonce( 'upgrade-plugin_' . $basename ),
+			],
+			is_multisite() ? network_admin_url( 'update.php' ) : self::admin_url( 'update.php' )
+		);
 	}
 
 	/**

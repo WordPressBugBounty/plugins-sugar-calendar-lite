@@ -1,0 +1,25 @@
+/* Ported from DS: event-image */
+/* Source mtime: 2026-10-29T08:26:39.905Z */
+.sc-event-image {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--sc-event-image-width, 100%);
+  height: var(--sc-event-image-height, 200px);
+  /* Figma binds radius/table (4px) on every image frame. */
+  border-radius: var(--sc-event-image-radius, var(--sc-radius-table));
+  object-fit: cover;
+  overflow: clip;
+  /* Figma: surface/background-light under the image fill. It shows behind a
+     photo while it loads and is the placeholder's surface. */
+  background: var(--sc-calendar-surface-background-light);
+}
+
+/* Placeholder glyph (fa6-solid image), shown when there is no image URL.
+   Figma's placeholder art is the same glyph in a light grey. */
+.sc-event-image__placeholder-icon {
+  font-size: var(--sc-event-image-icon-size, 56px);
+  color: var(--sc-calendar-surface-border);
+}
+/*# sourceMappingURL=data:application/json;charset=utf8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImFzc2V0cy9zY3NzL2NvbXBvbmVudHMvZnJvbnRlbmQvZXZlbnQtaW1hZ2Uuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtBQUNBO0FBS0E7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7QUFDQTtFQUNBO0VBQ0E7RUFDQTtBQUNBO0FBQUE7RUFFQTs7O0FBR0Y7QUFBQTtBQUVBO0VBQ0U7RUFDQSIsImZpbGUiOiJhc3NldHMvY3NzL2NvbXBvbmVudHMvZnJvbnRlbmQvZXZlbnQtaW1hZ2UuY3NzIiwic291cmNlc0NvbnRlbnQiOlsiLyogUG9ydGVkIGZyb20gRFM6IGV2ZW50LWltYWdlICovXG4vKiBTb3VyY2UgbXRpbWU6IDIwMjYtMTAtMjlUMDg6MjY6MzkuOTA1WiAqL1xuXG4vLyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PVxuLy8gUG9ydGVkIGZyb20gRFMgKGRvIG5vdCBlZGl0IOKAlCByZS1wb3J0IGlmIERTIHNvdXJjZSBjaGFuZ2VzKVxuLy8gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT1cbi5zYy1ldmVudC1pbWFnZSB7XG4gIGJveC1zaXppbmc6IGJvcmRlci1ib3g7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICB3aWR0aDogdmFyKC0tc2MtZXZlbnQtaW1hZ2Utd2lkdGgsIDEwMCUpO1xuICBoZWlnaHQ6IHZhcigtLXNjLWV2ZW50LWltYWdlLWhlaWdodCwgMjAwcHgpO1xuICAvKiBGaWdtYSBiaW5kcyByYWRpdXMvdGFibGUgKDRweCkgb24gZXZlcnkgaW1hZ2UgZnJhbWUuICovXG4gIGJvcmRlci1yYWRpdXM6IHZhcigtLXNjLWV2ZW50LWltYWdlLXJhZGl1cywgdmFyKC0tc2MtcmFkaXVzLXRhYmxlKSk7XG4gIG9iamVjdC1maXQ6IGNvdmVyO1xuICBvdmVyZmxvdzogY2xpcDtcbiAgLyogRmlnbWE6IHN1cmZhY2UvYmFja2dyb3VuZC1saWdodCB1bmRlciB0aGUgaW1hZ2UgZmlsbC4gSXQgc2hvd3MgYmVoaW5kIGFcbiAgICAgcGhvdG8gd2hpbGUgaXQgbG9hZHMgYW5kIGlzIHRoZSBwbGFjZWhvbGRlcidzIHN1cmZhY2UuICovXG4gIGJhY2tncm91bmQ6IHZhcigtLXNjLWNhbGVuZGFyLXN1cmZhY2UtYmFja2dyb3VuZC1saWdodCk7XG59XG5cbi8qIFBsYWNlaG9sZGVyIGdseXBoIChmYTYtc29saWQgaW1hZ2UpLCBzaG93biB3aGVuIHRoZXJlIGlzIG5vIGltYWdlIFVSTC5cbiAgIEZpZ21hJ3MgcGxhY2Vob2xkZXIgYXJ0IGlzIHRoZSBzYW1lIGdseXBoIGluIGEgbGlnaHQgZ3JleS4gKi9cbi5zYy1ldmVudC1pbWFnZV9fcGxhY2Vob2xkZXItaWNvbiB7XG4gIGZvbnQtc2l6ZTogdmFyKC0tc2MtZXZlbnQtaW1hZ2UtaWNvbi1zaXplLCA1NnB4KTtcbiAgY29sb3I6IHZhcigtLXNjLWNhbGVuZGFyLXN1cmZhY2UtYm9yZGVyKTtcbn1cblxuLy8gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT1cbi8vIFBsdWdpbiBvdmVycmlkZXMg4oCUIGNvbmZsaWN0cyBhbmQgZml4ZXMgZm9yIFRISVMgcGx1Z2luXG4vLyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PVxuIl19 */

@@ -26,6 +26,7 @@ use Sugar_Calendar\Shortcodes\ModernShortcodes;
 use Sugar_Calendar\Admin\Tools\DashboardWidget;
 use Sugar_Calendar\Admin\Tools\ShortcodeHelper;
 use Sugar_Calendar\Admin\EmailNotifications;
+use Sugar_Calendar\Admin\WhatsNew\Listeners as WhatsNewListeners;
 
 // Exit if accessed directly
 defined( 'ABSPATH' ) || exit;
@@ -478,6 +479,9 @@ final class Plugin {
 		require_once SC_PLUGIN_DIR . 'includes/themes/legacy/ajax.php';
 		require_once SC_PLUGIN_DIR . 'includes/themes/legacy/calendar.php';
 		require_once SC_PLUGIN_DIR . 'includes/themes/legacy/event-display.php';
+
+		// Single Event page file functions.
+		require_once SC_PLUGIN_DIR . 'src/Frontend/SingleEvent/functions.php';
 	}
 
 	/**
@@ -595,6 +599,7 @@ final class Plugin {
 	 * @since 3.0.0
 	 * @since 3.5.0 Add the `perform_post_upgrade` hook.
 	 * @since 3.12.0 Register the orphaned-events cleanup task.
+	 * @since 3.20.0 Boot the What's New listeners.
 	 */
 	public function hooks() {
 
@@ -606,6 +611,8 @@ final class Plugin {
 
 		// Register the orphaned-events cleanup task (removes ghost events).
 		add_filter( 'sugar_calendar_tasks_get_tasks', [ $this, 'register_orphaned_events_cleanup_task' ] );
+
+		( new WhatsNewListeners() )->hooks();
 
 		add_action( 'plugins_loaded', [ $this, 'get_migrations' ] );
 		add_action( 'plugins_loaded', [ $this, 'get_usage_tracking' ] );
@@ -735,6 +742,7 @@ final class Plugin {
 	 *
 	 * @since 3.5.0
 	 * @since 3.6.0 Added `maybe_flush_rewrite_rules` method.
+	 * @since 3.20.0 Pass the previous version to the `sugar_calendar_post_upgrade` action.
 	 */
 	public function perform_post_upgrade() {
 
@@ -757,8 +765,12 @@ final class Plugin {
 		 * Post upgrade action.
 		 *
 		 * @since 3.5.0
+		 * @since 3.20.0 Added the `$old_version` parameter.
+		 *
+		 * @param string|false $old_version Version before the upgrade, or false when none is stored: a fresh install,
+		 *                                  or an update from before 3.5.0 (`sugar_calendar_is_first_activation` tells them apart).
 		 */
-		do_action( 'sugar_calendar_post_upgrade' );
+		do_action( 'sugar_calendar_post_upgrade', $old_sugar_calendar_version );
 
 		// Set the plugin version to the current version.
 		update_option( 'sugar_calendar_version', SC_PLUGIN_VERSION, true );
@@ -1090,6 +1102,22 @@ final class Plugin {
 		}
 
 		return strtolower( $type );
+	}
+
+	/**
+	 * Get the license type that matches the running edition.
+	 *
+	 * A Lite install can keep a paid type from a Pro period, so the zip decides.
+	 *
+	 * @internal Temporary: it goes away once get_license_type() itself answers for the running edition.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @return string `lite` on a Lite install, otherwise the stored license type.
+	 */
+	public function get_effective_license_type() {
+
+		return $this->is_pro() ? $this->get_license_type() : 'lite';
 	}
 
 	/**

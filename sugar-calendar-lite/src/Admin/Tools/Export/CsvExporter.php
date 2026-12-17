@@ -95,6 +95,15 @@ class CsvExporter extends AbstractExporter {
 	private $parts = null;
 
 	/**
+	 * Ids of the tickets tickets.csv contains, or null before it is built.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @var array|null
+	 */
+	private $exported_ticket_ids = null;
+
+	/**
 	 * Build the shared data plus the flat, date-scoped ticketing tables.
 	 *
 	 * @since 3.13.0
@@ -244,6 +253,8 @@ class CsvExporter extends AbstractExporter {
 		// never cites an order orders.csv does not contain.
 		$tickets = $this->ticket_rows( $orders );
 
+		$this->exported_ticket_ids = array_column( (array) ( $tickets['rows'] ?? [] ), 'id' );
+
 		// Attendees narrow only when a range is active; otherwise they stay complete
 		// like the other reference tables. See the `tools-export` rule.
 		if ( $this->has_date_range() ) {
@@ -351,6 +362,7 @@ class CsvExporter extends AbstractExporter {
 				'number'       => self::TICKETING_QUERY_LIMIT,
 				'order'        => self::ROW_ORDER,
 				'order_id__in' => $order_ids,
+				'status'       => 'active',
 			]
 		);
 	}
@@ -879,6 +891,8 @@ class CsvExporter extends AbstractExporter {
 	/**
 	 * Compute the six linkage cell values for an event.
 	 *
+	 * Tickets and attendees are narrowed to what tickets.csv ships, which leaves trashed tickets out.
+	 *
 	 * @since 3.13.0
 	 *
 	 * @param object $event Event row object.
@@ -898,12 +912,13 @@ class CsvExporter extends AbstractExporter {
 				$ticket_ids[] = $ticket->ticket_id;
 
 				if ( ! empty( $ticket->attendee_id ) ) {
-					$attendee_ids[] = $ticket->attendee_id;
+					$attendee_ids[ $ticket->ticket_id ] = $ticket->attendee_id;
 				}
 			}
 		}
 
-		$attendee_ids = array_values( array_unique( $attendee_ids ) );
+		$ticket_ids   = array_values( array_intersect( $ticket_ids, $this->exported_ticket_ids ?? $ticket_ids ) );
+		$attendee_ids = array_values( array_unique( array_intersect_key( $attendee_ids, array_flip( $ticket_ids ) ) ) );
 
 		return [
 			count( $ticket_ids ),

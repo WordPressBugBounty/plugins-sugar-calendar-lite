@@ -87,7 +87,7 @@ class ListWidget extends Widget_Base {
 	 */
 	public function get_style_depends() {
 
-		return [ 'sugar-calendar-event-list-block-style' ];
+		return [ 'sugar-calendar-event-list-block-style', 'sugar-calendar-frontend-tailwind' ];
 	}
 
 	/**
@@ -321,29 +321,6 @@ class ListWidget extends Widget_Base {
 		);
 
 		$this->add_control(
-			'show_descriptions',
-			[
-				'default'      => 'yes',
-				'label'        => esc_html__( 'Show Descriptions', 'sugar-calendar-lite' ),
-				'return_value' => 'yes',
-				'type'         => Controls_Manager::SWITCHER,
-			]
-		);
-
-		$this->add_control(
-			'show_featured_images',
-			[
-				'default'      => 'yes',
-				'label'        => esc_html__( 'Show Featured Images', 'sugar-calendar-lite' ),
-				'return_value' => 'yes',
-				'type'         => Controls_Manager::SWITCHER,
-				'condition'    => [
-					'display_mode!' => 'plain',
-				],
-			]
-		);
-
-		$this->add_control(
 			'image_position',
 			[
 				'default'    => 'right',
@@ -405,6 +382,74 @@ class ListWidget extends Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_sugar_calendar_events_list_details',
+			[
+				'label' => esc_html__( 'Details', 'sugar-calendar-lite' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		$this->add_control(
+			'show_featured_images',
+			[
+				'default'      => 'yes',
+				'label'        => esc_html__( 'Show Featured Images', 'sugar-calendar-lite' ),
+				'return_value' => 'yes',
+				'type'         => Controls_Manager::SWITCHER,
+				'condition'    => [
+					'display_mode!' => 'plain',
+				],
+			]
+		);
+
+		$this->add_control(
+			'show_descriptions',
+			[
+				'default'      => 'yes',
+				'label'        => esc_html__( 'Show Descriptions', 'sugar-calendar-lite' ),
+				'return_value' => 'yes',
+				'type'         => Controls_Manager::SWITCHER,
+			]
+		);
+
+		$this->add_control(
+			'show_tags',
+			[
+				'default'      => 'yes',
+				'label'        => esc_html__( 'Show Tags', 'sugar-calendar-lite' ),
+				'return_value' => 'yes',
+				'type'         => Controls_Manager::SWITCHER,
+			]
+		);
+
+		/** This filter is documented in src/Block/Loader.php */
+		$show_pro_settings = apply_filters( 'sugar_calendar_blocks_show_pro_settings', false ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName -- Name agreed in the spec.
+
+		if ( $show_pro_settings ) {
+			$this->add_control(
+				'show_speakers',
+				[
+					'default'      => 'yes',
+					'label'        => esc_html__( 'Show Speakers', 'sugar-calendar-lite' ),
+					'return_value' => 'yes',
+					'type'         => Controls_Manager::SWITCHER,
+				]
+			);
+
+			$this->add_control(
+				'show_organizers',
+				[
+					'default'      => 'yes',
+					'label'        => esc_html__( 'Show Organizers', 'sugar-calendar-lite' ),
+					'return_value' => 'yes',
+					'type'         => Controls_Manager::SWITCHER,
+				]
+			);
+		}
+
+		$this->end_controls_section();
 	}
 
 	/**
@@ -430,6 +475,9 @@ class ListWidget extends Widget_Base {
 		$show_date_cards               = $this->get_settings_for_display( 'show_date_cards' );
 		$show_descriptions             = $this->get_settings_for_display( 'show_descriptions' );
 		$show_featured_images          = $this->get_settings_for_display( 'show_featured_images' );
+		$show_tags                     = $this->get_settings_for_display( 'show_tags' );
+		$show_speakers                 = $this->get_settings_for_display( 'show_speakers' );
+		$show_organizers               = $this->get_settings_for_display( 'show_organizers' );
 		$image_position                = $this->get_settings_for_display( 'image_position' );
 		$appearance                    = $this->get_settings_for_display( 'appearance' );
 		$accent_color                  = $this->get_settings_for_display( 'accent_color' );
@@ -451,6 +499,9 @@ class ListWidget extends Widget_Base {
 			'showDateCards'          => ! empty( $show_date_cards ) && $show_date_cards === 'yes',
 			'showDescriptions'       => ! empty( $show_descriptions ) && $show_descriptions === 'yes',
 			'showFeaturedImages'     => ! empty( $show_featured_images ) && $show_featured_images === 'yes',
+			'showTags'               => $show_tags !== '',
+			'showSpeakers'           => $show_speakers !== '',
+			'showOrganizers'         => $show_organizers !== '',
 			'imagePosition'          => ! empty( $image_position ) ? $image_position : 'right',
 			'appearance'             => ! empty( $appearance ) ? $appearance : 'light',
 			'accentColor'            => ! empty( $accent_color ) ? $accent_color : '#5685BD',

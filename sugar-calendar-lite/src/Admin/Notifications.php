@@ -88,6 +88,7 @@ class Notifications {
 		 * Whether the current user has access to notifications.
 		 *
 		 * @since 3.0.0
+		 * @since 3.20.0 Also decides whether the What's New modal opens on its own. The header button does not ask it.
 		 *
 		 * @param bool $access Whether the current usre has access.
 		 */
@@ -177,7 +178,7 @@ class Notifications {
 			}
 
 			// Ignore if license type does not match.
-			if ( ! in_array( Plugin::instance()->get_license_type(), $notification['type'], true ) ) {
+			if ( ! in_array( Plugin::instance()->get_effective_license_type(), $notification['type'], true ) ) {
 				continue;
 			}
 

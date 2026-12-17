@@ -56,6 +56,26 @@
       "type": "boolean",
       "default": true
     },
+    "showFeaturedImages": {
+      "type": "boolean",
+      "default": true
+    },
+    "showDescriptions": {
+      "type": "boolean",
+      "default": true
+    },
+    "showTags": {
+      "type": "boolean",
+      "default": true
+    },
+    "showSpeakers": {
+      "type": "boolean",
+      "default": true
+    },
+    "showOrganizers": {
+      "type": "boolean",
+      "default": true
+    },
     "appearance": {
       "type": "string",
       "default": "light"

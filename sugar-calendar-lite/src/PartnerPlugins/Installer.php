@@ -89,6 +89,8 @@ class Installer {
 
 		if ( is_wp_error( $basename ) ) {
 			if ( $state === 'installed' ) {
+				$target->record_install_source();
+
 				return ActionResult::build( 'partial', __( 'The plugin was installed, but setup did not finish. Try activating it.', 'sugar-calendar-lite' ), '', true, $state );
 			}
 
@@ -102,6 +104,8 @@ class Installer {
 		if ( $state === 'missing' ) {
 			return $this->error( 'checklist_plugin_install_state_failed', __( 'The plugin installation could not be verified. Please try again.', 'sugar-calendar-lite' ), $state );
 		}
+
+		$target->record_install_source();
 
 		if ( $state === 'active' ) {
 			return ActionResult::build( 'success', __( 'Plugin installed and activated.', 'sugar-calendar-lite' ), '', true, $state );
@@ -149,6 +153,8 @@ class Installer {
 	 * @return array|WP_Error
 	 */
 	private function activate_basename( InstallTarget $target, $basename ) {
+
+		$target->record_install_source();
 
 		$error = activate_plugin( $basename );
 

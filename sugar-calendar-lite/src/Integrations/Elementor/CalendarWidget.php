@@ -84,7 +84,7 @@ class CalendarWidget extends Widget_Base {
 	 */
 	public function get_style_depends() {
 
-		return [ 'sugar-calendar-block-style' ];
+		return [ 'sugar-calendar-block-style', 'sugar-calendar-frontend-tailwind' ];
 	}
 
 	/**
@@ -297,6 +297,71 @@ class CalendarWidget extends Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_sugar_calendar_events_calendar_popup_details',
+			[
+				'label' => esc_html__( 'Event Popup Details', 'sugar-calendar-lite' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		$this->add_control(
+			'show_featured_images',
+			[
+				'default'      => 'yes',
+				'label'        => esc_html__( 'Show Featured Images', 'sugar-calendar-lite' ),
+				'return_value' => 'yes',
+				'type'         => Controls_Manager::SWITCHER,
+			]
+		);
+
+		$this->add_control(
+			'show_descriptions',
+			[
+				'default'      => 'yes',
+				'label'        => esc_html__( 'Show Descriptions', 'sugar-calendar-lite' ),
+				'return_value' => 'yes',
+				'type'         => Controls_Manager::SWITCHER,
+			]
+		);
+
+		$this->add_control(
+			'show_tags',
+			[
+				'default'      => 'yes',
+				'label'        => esc_html__( 'Show Tags', 'sugar-calendar-lite' ),
+				'return_value' => 'yes',
+				'type'         => Controls_Manager::SWITCHER,
+			]
+		);
+
+		/** This filter is documented in src/Block/Loader.php */
+		$show_pro_settings = apply_filters( 'sugar_calendar_blocks_show_pro_settings', false ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName -- Name agreed in the spec.
+
+		if ( $show_pro_settings ) {
+			$this->add_control(
+				'show_speakers',
+				[
+					'default'      => 'yes',
+					'label'        => esc_html__( 'Show Speakers', 'sugar-calendar-lite' ),
+					'return_value' => 'yes',
+					'type'         => Controls_Manager::SWITCHER,
+				]
+			);
+
+			$this->add_control(
+				'show_organizers',
+				[
+					'default'      => 'yes',
+					'label'        => esc_html__( 'Show Organizers', 'sugar-calendar-lite' ),
+					'return_value' => 'yes',
+					'type'         => Controls_Manager::SWITCHER,
+				]
+			);
+		}
+
+		$this->end_controls_section();
 	}
 
 	/**
@@ -317,6 +382,11 @@ class CalendarWidget extends Widget_Base {
 		$calendars                     = $this->get_settings_for_display( 'calendars' );
 		$tags                          = $this->get_settings_for_display( 'tags' );
 		$appearance                    = $this->get_settings_for_display( 'appearance' );
+		$show_featured_images          = $this->get_settings_for_display( 'show_featured_images' );
+		$show_descriptions             = $this->get_settings_for_display( 'show_descriptions' );
+		$show_tags                     = $this->get_settings_for_display( 'show_tags' );
+		$show_speakers                 = $this->get_settings_for_display( 'show_speakers' );
+		$show_organizers               = $this->get_settings_for_display( 'show_organizers' );
 
 		$attr = [
 			'blockId'                => $this->get_id(),
@@ -332,6 +402,11 @@ class CalendarWidget extends Widget_Base {
 			'featuredOnly'           => ! empty( $featured_only ) && $featured_only === 'yes',
 			'appearance'             => ! empty( $appearance ) ? $appearance : 'light',
 			'should_not_load_events' => false,
+			'showFeaturedImages'     => $show_featured_images === 'yes',
+			'showDescriptions'       => $show_descriptions === 'yes',
+			'showTags'               => $show_tags === 'yes',
+			'showSpeakers'           => $show_speakers === 'yes',
+			'showOrganizers'         => $show_organizers === 'yes',
 		];
 
 		/**

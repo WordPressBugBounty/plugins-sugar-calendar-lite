@@ -4,10 +4,16 @@ namespace Sugar_Calendar\Block\Calendar;
 
 use Sugar_Calendar\Block\Common\AccentColor;
 use Sugar_Calendar\Block\Calendar\CalendarView\Block;
+use Sugar_Calendar\Block\Common\AbstractBlockLoader;
 use Sugar_Calendar\Helpers;
 use Sugar_Calendar\Options;
 
-class Loader {
+/**
+ * Calendar block Loader.
+ *
+ * @since 3.0.0
+ */
+class Loader extends AbstractBlockLoader {
 
 	/**
 	 * The Block key.
@@ -28,21 +34,11 @@ class Loader {
 	const DISPLAY_MODES = [ 'month', 'week', 'day' ];
 
 	/**
-	 * Initialize the Block.
-	 *
-	 * @since 3.0.0
-	 */
-	public function init() {
-
-		$this->hooks();
-	}
-
-	/**
 	 * Register hooks.
 	 *
 	 * @since 3.0.0
 	 */
-	private function hooks() {
+	protected function hooks() {
 
 		add_action( 'init', [ $this, 'register_block' ] );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_editor_assets' ] );
@@ -124,6 +120,8 @@ class Loader {
 							esc_html__( 'Events on %s', 'sugar-calendar-lite' ),
 							'[Month Date]'
 						),
+						/* translators: 1: Date. 2: Time. */
+						'date_at_time' => __( '%1$s at %2$s', 'sugar-calendar-lite' ),
 						'this_month' => esc_html__( 'This Month', 'sugar-calendar-lite' ),
 						'this_week'  => esc_html__( 'This Week', 'sugar-calendar-lite' ),
 						'today'      => esc_html__( 'Today', 'sugar-calendar-lite' ),
@@ -137,42 +135,27 @@ class Loader {
 	}
 
 	/**
-	 * Check if the assets should be loaded.
+	 * Build folder of the block.
 	 *
-	 * @since 3.2.0
-	 * @since 3.2.1 Added the filter to determine if the assets should be loaded.
-	 * @since 3.4.0 Removed the additional checks.
+	 * @since 3.20.0
 	 *
-	 * @return bool
+	 * @return string
 	 */
-	private function should_load_assets() {
+	protected function get_build_path() {
 
-		/**
-		 * Filter to determine if the assets should be loaded.
-		 *
-		 * @since 3.2.1
-		 *
-		 * @param bool $should_load_assets Whether the assets should be loaded.
-		 */
-		return apply_filters( // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
-			'sugar_calendar_block_calendar_should_load_assets',
-			true
-		);
+		return __DIR__ . '/build';
 	}
 
 	/**
-	 * Register the block.
+	 * Filter name that decides whether the assets load.
 	 *
-	 * @since 3.0.0
+	 * @since 3.20.0
+	 *
+	 * @return string
 	 */
-	public function register_block() {
+	protected function get_should_load_assets_filter() {
 
-		register_block_type(
-			__DIR__ . '/build',
-			[
-				'render_callback' => [ $this, 'render' ],
-			]
-		);
+		return 'sugar_calendar_block_calendar_should_load_assets';
 	}
 
 	/**
@@ -207,6 +190,11 @@ class Loader {
 			 */
 			'should_not_load_events' => $should_not_load_events,
 			'groupEventsByWeek'      => true,
+			'showFeaturedImages'     => true,
+			'showDescriptions'       => true,
+			'showTags'               => true,
+			'showSpeakers'           => true,
+			'showOrganizers'         => true,
 		];
 
 		$attr = wp_parse_args( $block_attributes, $default_attr );
@@ -235,6 +223,8 @@ class Loader {
 		}
 
 		$block->set_view( $view );
+
+		wp_enqueue_style( 'sugar-calendar-frontend-tailwind' );
 
 		return $block->get_html();
 	}
@@ -333,56 +323,15 @@ class Loader {
 			);
 		}
 
-		$event_image_html = get_the_post_thumbnail(
-			$event_object_id,
-			/**
-			 * Filter the size of the event image in the popover in Calendar block.
-			 *
-			 * @since 3.5.0
-			 * @since 3.12.0 The size is now used to render a responsive `<img>` tag (with srcset), instead of a CSS background image.
-			 *
-			 * @param string $size Image size. Accepts any registered image size name, or an array of width and height values in pixels (in that order).
-			 */
-			apply_filters( 'sugar_calendar_block_calendar_loader_popover_image_size', 'medium' ),
-			[
-				'sizes' => '260px',
-			]
-		);
-
-		add_filter( 'excerpt_length', [ $this, 'filter_event_description' ], PHP_INT_MAX );
-		add_filter( 'excerpt_more', [ $this, 'filter_event_more_string' ], PHP_INT_MAX );
-
-		$event_description = Helpers::get_event_excerpt( $event_object_id );
-
-		remove_filter( 'excerpt_length', [ $this, 'filter_event_description' ], PHP_INT_MAX );
-		remove_filter( 'excerpt_more', [ $this, 'filter_event_more_string' ], PHP_INT_MAX );
-
-		// Default popover CTA; add-ons override it via the filter below.
-		$event_id = isset( $_POST['event_id'] ) ? absint( $_POST['event_id'] ) : 0;
-
-		$cta = [
-			'label'  => __( 'View Event', 'sugar-calendar-lite' ),
-			'anchor' => '',
-			'type'   => 'view',
-		];
-
-		/**
-		 * Filter the call-to-action shown in the Calendar block event popover.
-		 *
-		 * @since 3.12.0
-		 *
-		 * @param array $cta             CTA data: { label (string), anchor (string), type (string) }.
-		 * @param int   $event_object_id The event's WordPress post ID.
-		 * @param int   $event_id        The Sugar Calendar event ID.
-		 */
-		$cta = (array) apply_filters( 'sugar_calendar_block_popover_event_cta', $cta, $event_object_id, $event_id );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$details = new PopoverDetails( $this, wp_unslash( $_POST ) );
 
 		wp_send_json_success(
-			[
-				'description' => wp_kses_post( $event_description ),
-				'image'       => empty( $event_image_html ) ? false : wp_kses( $event_image_html, Helpers::get_event_image_allowed_html() ),
-				'cta'         => $cta,
-			]
+			$details->answer(
+				$event_object_id,
+				isset( $_POST['event_id'] ) ? absint( $_POST['event_id'] ) : 0,
+				isset( $_POST['occurrence_id'] ) ? absint( $_POST['occurrence_id'] ) : 0
+			)
 		);
 	}
 

@@ -43,6 +43,7 @@
 
 			this.bindEvents();
 			this.initializeTooltips();
+			this.initializeMorePopups();
 			this.initializeTagsTool();
 
 			// Initialize listeners for choices when items are added or removed.
@@ -55,6 +56,70 @@
 			this.$screenOptionsToggle.on( 'click', this.onScreenOptionsToggleClick.bind( this ) );
 			this.$columnFields.on( 'click', this.onColumnsChange.bind( this ) );
 			this.$bulkEditTagsCancel.on( 'click', this.cancelBulkEditTagsClick.bind( this ) );
+
+			// The popup is portalled to the body, so listen on the document.
+			$( document ).on( 'click', '.sugar_calendar_event_tooltip__footer a[data-action]', this.onPointerActionClick.bind( this ) );
+		},
+
+		/**
+		 * Ask before a popup footer action that has a confirm dialog set up.
+		 *
+		 * @since 3.20.0
+		 *
+		 * @param {Event} e Click event.
+		 */
+		onPointerActionClick( e ) {
+			const confirm = this.settings.confirm || {};
+			const dialog = ( confirm.actions || {} )[ e.currentTarget.dataset.action ];
+
+			// A recurring occurrence's Trash opens Pro's own this/following/all dialog.
+			if ( ! dialog || e.currentTarget.dataset.occurrenceId ) {
+				return;
+			}
+
+			e.preventDefault();
+
+			this.confirmPointerAction( dialog, confirm, e.currentTarget.href );
+		},
+
+		/**
+		 * Open the confirm dialog for a popup footer action, following the link on confirm.
+		 *
+		 * @since 3.20.0
+		 *
+		 * @param {Object} dialog  The action's title, message, button and danger flag.
+		 * @param {Object} confirm Shared dialog settings: icon URL and Cancel label.
+		 * @param {string} href    The action link.
+		 */
+		confirmPointerAction( dialog, confirm, href ) {
+			$.confirm( {
+				typeAnimated: false,
+				draggable: false,
+				animateFromElement: false,
+				boxWidth: '400px',
+				useBootstrap: false,
+				type: dialog.danger ? 'red' : 'orange',
+				// This jQuery-Confirm has no `boxClass`; scope the centred buttons here.
+				onOpenBefore() {
+					this.$jconfirmBox.addClass( 'sugar-calendar-pointer-confirm' );
+				},
+				icon: '"></i><img src="' + ( dialog.icon_url || confirm.icon_url ) + '" alt="" width="36" height="36"><i class="',
+				title: dialog.title,
+				content: dialog.message,
+				buttons: {
+					confirm: {
+						text: dialog.button,
+						btnClass: 'sugar-calendar-btn sugar-calendar-btn-lg ' + ( dialog.danger ? 'sugar-calendar-btn-red' : 'sugar-calendar-btn-primary' ),
+						action: () => {
+							window.location.href = href;
+						},
+					},
+					cancel: {
+						text: confirm.cancel,
+						btnClass: 'sugar-calendar-btn sugar-calendar-btn-lg sugar-calendar-btn-tertiary',
+					},
+				},
+			} );
 		},
 
 		onScreenOptionsToggleClick: function ( e ) {
@@ -232,6 +297,92 @@
 
 						return $( `#sugar-calendar-tooltip-${id}` ).html();
 					},
+				} );
+			} );
+		},
+
+		/**
+		 * Open the day's hidden events in a popup from "+N More" (Month and Week).
+		 *
+		 * @since 3.20.0
+		 */
+		initializeMorePopups() {
+			$( '.sce__admin__events-table__event-entry--more[data-more]' ).each( function() {
+				const template = document.getElementById( this.getAttribute( 'data-more' ) );
+
+				if ( ! template ) {
+					return;
+				}
+
+				let openDayView = false;
+
+				// Ctrl/Cmd/Shift-click follows the link to the Day view, as before the popup.
+				$( this ).on( 'click', ( e ) => {
+					openDayView = e.metaKey || e.ctrlKey || e.shiftKey;
+
+					if ( ! openDayView ) {
+						e.preventDefault();
+					}
+				} );
+
+				tippy( this, {
+					trigger: 'click',
+					allowHTML: true,
+					interactive: true,
+					appendTo: document.body,
+					arrow: false,
+					placement: 'bottom-start',
+					offset: [ 0, 4 ],
+					content: template.innerHTML,
+					onCreate( instance ) {
+						instance.popper.classList.add( 'sce-more-tippy' );
+					},
+					onShow() {
+						return ! openDayView;
+					},
+					onMount( instance ) {
+						SugarCalendar.Admin.Events.bindMorePopup( instance );
+					},
+				} );
+			} );
+		},
+
+		/**
+		 * Wire a "+N More" popup's close button, Escape and event pop-outs, once.
+		 *
+		 * @since 3.20.0
+		 *
+		 * @param {Object} instance The popup's tippy instance.
+		 */
+		bindMorePopup( instance ) {
+			const box = instance.popper;
+
+			if ( box.dataset.bound ) {
+				return;
+			}
+
+			box.dataset.bound = '1';
+
+			box.querySelector( '.sce-more-popup__close' ).addEventListener( 'click', () => instance.hide() );
+
+			document.addEventListener( 'keydown', ( e ) => {
+				if ( e.key === 'Escape' && instance.state.isShown ) {
+					instance.hide();
+				}
+			} );
+
+			// The event pop-out opens inside the popup, so clicking it does not close the popup.
+			box.querySelectorAll( '.sugar-calendar-event-entry' ).forEach( ( link ) => {
+				link.addEventListener( 'click', ( e ) => e.preventDefault() );
+
+				tippy( link.querySelector( 'span' ), {
+					trigger: 'click',
+					allowHTML: true,
+					interactive: true,
+					appendTo: () => box,
+					triggerTarget: link,
+					offset: [ 0, 12 ],
+					content: () => $( `#sugar-calendar-tooltip-${ link.getAttribute( 'data-id' ) }` ).html(),
 				} );
 			} );
 		},

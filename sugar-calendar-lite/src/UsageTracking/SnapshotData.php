@@ -3,6 +3,7 @@
 namespace Sugar_Calendar\UsageTracking;
 
 use Sugar_Calendar\Admin\Tools\Importers\TheEventCalendar;
+use Sugar_Calendar\Admin\Tools\Migrate\Sources\Tec\TecMigrationRecord;
 use Sugar_Calendar\Features\Tags\Common\Helpers as TagsHelpers;
 use Sugar_Calendar\Integrations\OAuthRelay\OAuthConnectionModel;
 use Sugar_Calendar\Integrations\OnlineMeeting;
@@ -37,7 +38,8 @@ class SnapshotData {
 	 */
 	public function get() {
 
-		$events = sugar_calendar_get_event_counts();
+		$events     = sugar_calendar_get_event_counts();
+		$tec_record = TecMigrationRecord::get();
 
 		return [
 			'sugar_calendar_version'                      => SC_PLUGIN_VERSION,
@@ -68,6 +70,8 @@ class SnapshotData {
 			'sugar_calendar_settings_integrations_google_sync_direction' => sanitize_key( Options::get( 'google_sync_direction', 'both' ) ),
 			'sugar_calendar_events_with_online_meeting_custom' => Counts::events_with_meta( 'online_provider', OnlineMeeting::PROVIDER_CUSTOM ),
 			'sugar_calendar_tec_migration_completed'      => $this->is_tec_migration_completed(),
+			'sugar_calendar_tec_migration_addons'         => implode( ',', $tec_record['addons'] ),
+			'sugar_calendar_tec_migration_features'       => implode( ',', $tec_record['features'] ),
 		];
 	}
 

@@ -2,6 +2,7 @@
 
 namespace Sugar_Calendar\Admin\Events\Tables;
 
+use Closure;
 use Sugar_Calendar\Admin\Area;
 use Sugar_Calendar\Event;
 use Sugar_Calendar\Event_Query;
@@ -11,7 +12,6 @@ use Sugar_Calendar\Helpers\UI;
 use Sugar_Calendar\Features\Tags\Common\Helpers as TagsHelper;
 use WP_List_Table;
 use function Sugar_Calendar\Admin\Screen\Options\get_defaults;
-use Sugar_Calendar\AddOn\Ticketing\Renderer as TicketingRenderer;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -297,6 +297,15 @@ class Base extends WP_List_Table {
 	protected $all_items = [];
 
 	/**
+	 * Admin detail resolver shared by every popup, so each detail queries once for all shown events.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @var object|null
+	 */
+	protected $pointer_resolver = null;
+
+	/**
 	 * Array of queried items, filtered, usually by status.
 	 *
 	 * @since 2.1.2
@@ -395,6 +404,15 @@ class Base extends WP_List_Table {
 	 * @var array
 	 */
 	protected $day_more_cell = [];
+
+	/**
+	 * The events each day's limit hid, for the "+N More" popup; null until one hides.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @var DayOverflow|null
+	 */
+	public $overflow;
 
 	/**
 	 * The main constructor method.
@@ -1969,7 +1987,7 @@ class Base extends WP_List_Table {
 		// pop-out to it and preventDefaults the click, which would leave this
 		// link dead behind an empty popover. No inner span for the same reason.
 		return sprintf(
-			'<a href="%1$s" class="sce__admin__events-table__event-entry--more">%2$s</a>',
+			'<a href="%1$s" class="sce__admin__events-table__event-entry--more"%3$s>%2$s</a>',
 			esc_url( $url ),
 			esc_html(
 				sprintf(
@@ -1977,7 +1995,8 @@ class Base extends WP_List_Table {
 					_n( '+%d More', '+%d More', $overflow, 'sugar-calendar-lite' ),
 					$overflow
 				)
-			)
+			),
+			DayOverflow::get_attribute( $this->overflow, $this->get_current_cell_bucket() )
 		);
 	}
 
@@ -2283,6 +2302,12 @@ class Base extends WP_List_Table {
 		$total     = count( $this->current_cell['items'] );
 
 		if ( $total > $remaining ) {
+
+			// Month and Week list the hidden events in a popup; Day links to itself uncapped.
+			$this->overflow = $this->overflow ?? new DayOverflow( $this->limits_per_day() );
+
+			$this->overflow->add( $bucket, array_slice( $this->current_cell['items'], $remaining ), Closure::fromCallable( [ $this, 'get_event_link' ] ) );
+
 			$this->current_cell['items'] = array_slice( $this->current_cell['items'], 0, $remaining );
 
 			// Totalled across the bucket's cells, so Week reports the whole day.
@@ -2575,7 +2600,7 @@ class Base extends WP_List_Table {
 		ob_start();
 		?>
 
-		<div class="sugar_calendar_event_tooltip__header">
+		<div class="sugar_calendar_event_tooltip__header" style="<?php echo esc_attr( $this->get_event_link_styling( $event ) ); ?>">
 			<h3>
 				<?php
 				/**
@@ -2591,6 +2616,9 @@ class Base extends WP_List_Table {
 				$before_title = (string) apply_filters( 'sugar_calendar_admin_events_tables_base_pointer_before_title', '', $event );
 
 				echo wp_kses( $before_title, $this->get_allowed_pointer_tags() );
+				?>
+				<i class="sugar-calendar-event-tooltip__dot sc:icon-[fa6-solid--circle] sc:text-[var(--sugar-calendar-background-color,var(--sc-color-accent-blue-50,#5685bd))]" aria-hidden="true"></i>
+				<?php
 				echo wp_kses( $title, $this->get_allowed_pointer_tags() );
 				?>
 			</h3>
@@ -2599,7 +2627,7 @@ class Base extends WP_List_Table {
 			<?php echo wp_kses( $text, $this->get_allowed_pointer_tags() ); ?>
 		</div>
 		<div class="sugar_calendar_event_tooltip__footer">
-			<?php echo wp_kses( implode( ' | ', $links ), $this->get_allowed_pointer_tags() ); ?>
+			<?php echo wp_kses( PointerLinks::render( $links, $event->status === 'trash' ), $this->get_allowed_pointer_tags() ); ?>
 		</div>
 
 		<?php
@@ -2883,6 +2911,7 @@ class Base extends WP_List_Table {
 	 * Get the URL used to copy an event.
 	 *
 	 * @since 2.1.7
+	 * @since 3.20.0 Links to the event's own post, not to its edit link.
 	 *
 	 * @param object $event Event object.
 	 *
@@ -2890,25 +2919,17 @@ class Base extends WP_List_Table {
 	 */
 	protected function get_event_copy_url( $event = false ) {
 
-		// Default return value.
-		$retval = $this->get_event_edit_url( $event );
-
-		// Fallback for post types where get_edit_post_link() returns null
-		// (e.g. sc_recurring_event which has show_ui = false).
-		if ( empty( $retval ) && $event->object_type === 'post' ) {
-			$retval = admin_url( 'post.php?post=' . $event->object_id . '&action=edit' );
-		}
-
 		// Arguments.
 		$action      = 'sc_copy';
 		$request_uri = $_SERVER['REQUEST_URI'] ?? ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
 		$args        = [
-			'action'          => $action,
-			'wp_http_referer' => urlencode( wp_unslash( $request_uri ) ),
+			'post'             => $event->object_id,
+			'action'           => $action,
+			'_wp_http_referer' => rawurlencode( wp_unslash( $request_uri ) ),
 		];
 
-		// URL.
-		$url   = add_query_arg( $args, $retval );
+		// Not get_edit_post_link(): its filters may point at another post (Polylang's sends a recurring event to its first date), which the nonce below does not sign.
+		$url   = add_query_arg( $args, admin_url( 'post.php' ) );
 		$nonce = "{$action}-{$event->object_type}_{$event->object_id}";
 
 		// Return the URL.
@@ -2990,34 +3011,32 @@ class Base extends WP_List_Table {
 	 */
 	protected function get_pointer_text( $event = false ) {
 
-		// Get all pointer info.
-		$pointer = [
-			$this->get_pointer_dates( $event ),
-			$this->get_pointer_details( $event ),
-		];
+		$this->pointer_resolver = $this->pointer_resolver ?? PointerBody::resolver( array_merge( $this->filtered_items, $this->all_items ) );
 
-		$pointer[] = $this->get_pointer_for_tickets( $event );
-		$pointer[] = $this->get_pointer_meta( $event );
-
-		// Filter out empties and merge.
-		$pointer_text = array_merge( array_filter( $pointer ) );
+		$pointer_text = PointerBody::rows(
+			$event,
+			[
+				'dates'   => $this->get_pointer_dates( $event ),
+				'details' => $this->get_pointer_details( $event ),
+				'tickets' => $this->get_pointer_for_tickets( $event ),
+				'meta'    => $this->get_pointer_meta( $event ),
+			],
+			$this->pointer_resolver
+		);
 
 		// Remove HTML tags that are not allowed.
-		foreach ( $pointer_text as $key => $value ) {
-			$pointer_text[ $key ] = wp_kses( $value, $this->get_allowed_pointer_tags() );
-		}
+		$pointer_text = array_map( fn( $value ) => wp_kses( $value, $this->get_allowed_pointer_tags() ), $pointer_text );
 
 		/**
 		 * Filter the event pointer text.
 		 *
 		 * @since 3.0.0
 		 *
-		 * @param string $pointer_text Pointer text.
-		 * @param object $event        Event object.
+		 * @param string[] $pointer_text Pointer text rows.
+		 * @param object   $event        Event object.
 		 */
 		$retval = (array) apply_filters( 'sugar_calendar_admin_events_tables_base_get_pointer_text', $pointer_text, $event );
 
-		// Combine with line breaks.
 		return implode( '', $retval );
 	}
 
@@ -3028,7 +3047,7 @@ class Base extends WP_List_Table {
 	 *
 	 * @param object $event Event object.
 	 *
-	 * @return string
+	 * @return string|bool
 	 */
 	public function get_pointer_for_tickets( $event ) {
 
@@ -3040,32 +3059,10 @@ class Base extends WP_List_Table {
 		 * @param bool                  $output Output.
 		 * @param \Sugar_Calendar\Event $event  Event object.
 		 */
-		$output = apply_filters(
+		return apply_filters(
 			'sugar_calendar_admin_events_tables_base_get_pointer_for_tickets',
 			false,
 			$event
-		);
-
-		if ( ! empty( $output ) ) {
-			return $output;
-		}
-
-		$renderer   = new TicketingRenderer( $event );
-		$extra_data = $renderer->get_extra_data();
-
-		if ( empty( $extra_data ) ) {
-			return false;
-		}
-
-		$attendees = isset( $extra_data['tickets_purchased'] ) ? absint( $extra_data['tickets_purchased'] ) : 0;
-
-		return sprintf(
-			'<strong>%1$s</strong><span>%2$s%3$s - <a target="_blank" href="%4$s">%5$s</a></span>',
-			esc_html__( 'Attendees', 'sugar-calendar-lite' ),
-			esc_html( $attendees ),
-			$extra_data['ticket_total'] > 0 ? esc_html( ' / ' . $extra_data['ticket_total'] ) : '',
-			esc_url( $extra_data['ticket_url'] ),
-			esc_html__( 'View Tickets', 'sugar-calendar-lite' )
 		);
 	}
 
@@ -3073,10 +3070,11 @@ class Base extends WP_List_Table {
 	 * Get the pointer details.
 	 *
 	 * @since 2.0.3
+	 * @since 3.20.0 Returns the list of pieces instead of one string.
 	 *
 	 * @param object $event Event object.
 	 *
-	 * @return string
+	 * @return array
 	 */
 	protected function get_pointer_details( $event = false ) {
 
@@ -3112,14 +3110,12 @@ class Base extends WP_List_Table {
 		 * Filter the event pointer details.
 		 *
 		 * @since 3.0.0
+		 * @since 3.20.0 The popup no longer reads the details_title key; other keys render as extra rows.
 		 *
 		 * @param string $pointer_text Pointer details.
 		 * @param object $event        Event object.
 		 */
-		$retval = (array) apply_filters( 'sugar_calendar_admin_events_tables_base_get_pointer_details', $pointer_text, $event );
-
-		// Separate with line breaks.
-		return implode( '', $retval );
+		return (array) apply_filters( 'sugar_calendar_admin_events_tables_base_get_pointer_details', $pointer_text, $event );
 	}
 
 	/**
@@ -3127,6 +3123,7 @@ class Base extends WP_List_Table {
 	 *
 	 * @since 2.0.0
 	 * @since 3.2.0 Corrected the start and end time labels for recurring events.
+	 * @since 3.20.0 Returns the list of pieces instead of one string.
 	 *
 	 * @param Event $event Event object.
 	 *
@@ -3262,9 +3259,9 @@ class Base extends WP_List_Table {
 				}
 
 				$pointer_dates['start_title'] = '<strong>' . esc_html__( 'Start', 'sugar-calendar-lite' ) . '</strong>';
-				$pointer_dates['start']       = '<span>' . wp_kses( $start, [ 'span' => [ 'class' ] ] ) . '</span>';
+				$pointer_dates['start']       = '<span>' . wp_kses( $start, [ 'span' => [ 'class' => true ] ] ) . '</span>';
 				$pointer_dates['end_title']   = '<strong>' . esc_html__( 'End', 'sugar-calendar-lite' ) . '</strong>';
-				$pointer_dates['end']         = '<span>' . wp_kses( $end, [ 'span' => [ 'class' ] ] ) . '</span>';
+				$pointer_dates['end']         = '<span>' . wp_kses( $end, [ 'span' => [ 'class' => true ] ] ) . '</span>';
 			}
 
 			// Single day.
@@ -3302,20 +3299,19 @@ class Base extends WP_List_Table {
 		 * Filter the event pointer date.
 		 *
 		 * @since 3.0.0
+		 * @since 3.20.0 The popup no longer reads the start_title, end_title and all_day keys; other keys render as extra rows.
 		 *
 		 * @param array  $pointer_dates Pointer dates.
 		 * @param object $event         Event object.
 		 */
-		$retval = (array) apply_filters( 'sugar_calendar_admin_events_tables_base_get_pointer_dates', $pointer_dates, $event );
-
-		// Separate with line breaks.
-		return implode( '', $retval );
+		return (array) apply_filters( 'sugar_calendar_admin_events_tables_base_get_pointer_dates', $pointer_dates, $event );
 	}
 
 	/**
 	 * Get event dates for display in a pointer.
 	 *
 	 * @since 2.0.0
+	 * @since 3.20.0 Returns the list of pieces instead of one string.
 	 *
 	 * @param object $event Event object.
 	 *
@@ -3325,31 +3321,16 @@ class Base extends WP_List_Table {
 
 		$pointer_meta = [];
 
-		// Location.
-		if ( ! empty( $event->location ) ) {
-
-			// Turn new lines into line breaks.
-			$location = preg_replace( '/[\r\n]+/', '<br>', $event->location );
-
-			// Title.
-			$pointer_meta['location_title'] = '<strong>' . esc_html__( 'Location', 'sugar-calendar-lite' ) . '</strong>';
-
-			// Location though kses, only allow breaks.
-			$pointer_meta['location'] = '<span>' . $location . '</span>';
-		}
-
 		/**
 		 * Filter the event pointer meta.
 		 *
 		 * @since 3.0.0
+		 * @since 3.20.0 The popup no longer reads the location keys; a location key replaces the place line, other keys render as extra rows.
 		 *
 		 * @param array  $pointer_meta Pointer meta.
 		 * @param object $event        Event object.
 		 */
-		$retval = (array) apply_filters( 'sugar_calendar_admin_events_tables_base_get_pointer_meta', $pointer_meta, $event );
-
-		// Separate with line breaks.
-		return implode( '', $retval );
+		return (array) apply_filters( 'sugar_calendar_admin_events_tables_base_get_pointer_meta', $pointer_meta, $event );
 	}
 
 	/**
@@ -3369,17 +3350,23 @@ class Base extends WP_List_Table {
 				'data-occurrence-id'             => [],
 				'data-sc-notify-event-attendees' => [],
 				'data-type'                      => [],
+				'data-size'                      => [],
 				'target'                         => [],
 			],
 			'strong' => [],
-			'span'   => [ 'class' => [] ],
-
-			// The featured star renders as an icon-only <i>.
+			'span'   => [
+				'class'         => [],
+				'data-size'     => [],
+				'data-position' => [],
+			],
+			'div'    => [ 'class' => [] ],
+			// The featured star and the popup row icons render as an icon-only <i>.
 			'i'      => [
-				'class'      => [],
-				'role'       => [],
-				'aria-label' => [],
-				'title'      => [],
+				'class'       => [],
+				'role'        => [],
+				'aria-label'  => [],
+				'aria-hidden' => [],
+				'title'       => [],
 			],
 		];
 	}

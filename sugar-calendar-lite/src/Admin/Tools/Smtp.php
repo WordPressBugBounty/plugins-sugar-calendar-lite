@@ -2,7 +2,6 @@
 
 namespace Sugar_Calendar\Admin\Tools;
 
-use PHPMailer\PHPMailer\PHPMailer;
 use Sugar_Calendar\PartnerPlugins\Catalog;
 use WPMailSMTP\Options as WpMailSmtpOptions;
 
@@ -73,7 +72,7 @@ class Smtp {
 
 		$wp_mail_smtp = wp_mail_smtp();
 
-		if ( ! is_object( $wp_mail_smtp ) || ! method_exists( $wp_mail_smtp, 'get_providers' ) ) {
+		if ( ! is_object( $wp_mail_smtp ) || ! method_exists( $wp_mail_smtp, 'get_providers' ) || ! method_exists( $wp_mail_smtp, 'get_processor' ) ) {
 			return false;
 		}
 
@@ -83,29 +82,9 @@ class Smtp {
 			return false;
 		}
 
-		$provider = $providers->get_mailer( $mailer, $this->get_phpmailer() );
+		// Its mailers accept only its MailCatcher, and on the request that activates WP Mail SMTP the global PHPMailer is not one yet.
+		$provider = $providers->get_mailer( $mailer, $wp_mail_smtp->get_processor()->get_phpmailer() );
 
 		return is_object( $provider ) && method_exists( $provider, 'is_mailer_complete' ) && $provider->is_mailer_complete();
-	}
-
-	/**
-	 * Get the WordPress PHPMailer instance.
-	 *
-	 * @since 3.15.0
-	 *
-	 * @return PHPMailer Instance of PHPMailer.
-	 */
-	private function get_phpmailer() {
-
-		global $phpmailer;
-
-		if ( ! ( $phpmailer instanceof PHPMailer ) ) {
-			require_once ABSPATH . WPINC . '/PHPMailer/PHPMailer.php';
-			require_once ABSPATH . WPINC . '/PHPMailer/SMTP.php';
-			require_once ABSPATH . WPINC . '/PHPMailer/Exception.php';
-			$phpmailer = new PHPMailer( true ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		}
-
-		return $phpmailer;
 	}
 }

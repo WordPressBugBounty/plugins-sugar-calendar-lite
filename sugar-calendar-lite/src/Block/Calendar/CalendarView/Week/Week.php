@@ -7,6 +7,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use Sugar_Calendar\Block\Calendar\CalendarView\Block;
 use Sugar_Calendar\Block\Calendar\CalendarView\EventCellKey;
+use Sugar_Calendar\Block\Calendar\CardDetails;
 use Sugar_Calendar\Block\Common\InterfaceBaseView;
 use Sugar_Calendar\Block\Common\Template;
 use Sugar_Calendar\Block\Common\TimezoneConversionHelper;
@@ -144,6 +145,8 @@ class Week implements InterfaceBaseView {
 		}
 
 		$this->events = $this->block->get_week_events();
+
+		CardDetails::remember( $this->block, (array) $this->events );
 
 		return $this->events;
 	}

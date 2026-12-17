@@ -139,21 +139,19 @@ if ( ! $context->get_block()->should_render_block_header() ) {
 						<div class="sugar-calendar-event-list-block__listview__event__body__content__time sugar-calendar-event-list-block__event__datetime">
 							<?php $event_view->render_date_time_with_icons(); ?>
 						</div>
-						<?php
-						if ( $event_view->should_display_description() ) {
-							?>
-							<div class="sugar-calendar-event-list-block__listview__event__body__content__desc sugar-calendar-event-list-block__event__desc">
-								<?php echo wp_kses_post( $event_view->get_description_excerpt() ); ?>
-							</div>
-							<?php
-						}
-						?>
+						<?php $event_view->render_details( $context->get_detail_resolver(), true ); ?>
 					</div>
 
 					<?php if ( $event_image_html ) : ?>
 						<div class="sugar-calendar-event-list-block__listview__event__body__image">
 							<div class="sugar-calendar-event-list-block__listview__event__body__image__container">
 								<?php echo wp_kses( $event_image_html, Helpers::get_event_image_allowed_html() ); ?>
+							</div>
+						</div>
+					<?php elseif ( $event_view->should_display_featured_image() ) : ?>
+						<div class="sugar-calendar-event-list-block__listview__event__body__image">
+							<div class="sc-event-image sugar-calendar-scope">
+								<i class="sc-event-image__placeholder-icon scf:icon-[fa6-solid--image]" aria-hidden="true"></i>
 							</div>
 						</div>
 					<?php endif; ?>

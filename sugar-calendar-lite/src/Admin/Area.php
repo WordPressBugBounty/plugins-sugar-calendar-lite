@@ -34,6 +34,7 @@ use Sugar_Calendar\Admin\Pages\Welcome;
 use Sugar_Calendar\Admin\Pages\Organizers;
 use Sugar_Calendar\Admin\Pages\Speakers;
 use Sugar_Calendar\Admin\Pages\SMTP;
+use Sugar_Calendar\Admin\WhatsNew\WhatsNew;
 use Sugar_Calendar\Helpers as BaseHelpers;
 use Sugar_Calendar\Helpers\Helpers;
 use Sugar_Calendar\Features\Tags\Common\Helpers as TagsHelpers;
@@ -202,6 +203,7 @@ class Area {
 	 * @since 3.0.0
 	 * @since 3.2.0 Added the Admin\Events hooks.
 	 * @since 3.8.0 Added the `early_init` hook.
+	 * @since 3.20.0 Boot the What's New modal.
 	 *
 	 * @return void
 	 */
@@ -248,10 +250,6 @@ class Area {
 		// Handle AJAX requests.
 		add_action( 'wp_ajax_' . self::SLUG, [ $this, 'handle_ajax' ] );
 
-		if ( wp_doing_ajax() ) {
-			add_action( 'sugar_calendar_plugin_activated', [ new SMTP(), 'smtp_activated' ] );
-		}
-
 		// Enqueue assets.
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_assets' ] );
 
@@ -278,6 +276,9 @@ class Area {
 		// Email Notifications
 		// TODO: only load when RSVP or ticketing are active.
 		( new EmailNotifications() )->hooks();
+
+		// What's New modal: its button prints in the header and its assets depend on the handles this class registers.
+		( new WhatsNew() )->hooks();
 
 		// Product education.
 		if ( ! Plugin::instance()->is_pro() ) {
@@ -487,7 +488,7 @@ class Area {
 			self::SLUG,
 			__( 'SMTP', 'sugar-calendar-lite' ),
 			__( 'Email issues?', 'sugar-calendar-lite' ),
-			'manage_options',
+			SMTP::get_capability(),
 			SMTP::get_slug(),
 			[ $this, 'display' ],
 			SMTP::get_priority()
@@ -1000,6 +1001,7 @@ class Area {
 	 * @since 3.13.0 The transient is consumed only when the welcome screen actually renders,
 	 *                  and the redirect is offered once per site rather than once per activation.
 	 * @since 3.15.0 Skips AJAX requests.
+	 * @since 3.20.0 Skips WP-CLI.
 	 */
 	public function maybe_redirect_welcome() {
 
@@ -1023,8 +1025,10 @@ class Area {
 			return;
 		}
 
-		// Only do this for single site installs.
-		if ( isset( $_GET['activate-multi'] ) || is_network_admin() ) { // WPCS: CSRF ok.
+		// Only do this for single site installs, and never under WP-CLI: version 3 runs plugin
+		// and theme commands in an admin context, so the exit below would end the command
+		// before it runs (a `wp plugin activate` that activates nothing and exits 0).
+		if ( isset( $_GET['activate-multi'] ) || is_network_admin() || Helpers::is_wp_cli() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Core's plugins.php flag, only tested for presence.
 			return;
 		}
 
@@ -1050,13 +1054,26 @@ class Area {
 	/**
 	 * Display the current page.
 	 *
+	 * The page's own capability gates the read, as handle_post() gates the write: the
+	 * submenu's capability is only WordPress's menu check, and a submenu registered
+	 * with a lower one would otherwise render the page to every user who holds it.
+	 *
 	 * @since 3.0.0
+	 * @since 3.20.0 Refuses a user without the current page's capability.
 	 */
 	public function display() {
 
 		// Bail if the page doesn't exist.
 		if ( $this->current_page === null ) {
 			return;
+		}
+
+		if ( ! current_user_can( $this->current_page::get_capability() ) ) {
+			wp_die(
+				esc_html__( 'Sorry, you are not allowed to access this page.', 'sugar-calendar-lite' ),
+				'',
+				[ 'response' => 403 ]
+			);
 		}
 
 		$this->current_page->display();
@@ -1385,6 +1402,15 @@ class Area {
 			SC_PLUGIN_ASSETS_URL . 'lib/jquery-confirm/jquery-confirm.min.js',
 			[ 'jquery' ],
 			'3.3.4'
+		);
+
+		// The Tab trap that dialogs built on jquery-confirm share; depending on it brings jquery-confirm.
+		wp_register_script(
+			'sugar-calendar-admin-dialog-focus-trap',
+			SC_PLUGIN_ASSETS_URL . 'js/admin-dialog-focus-trap' . WP::asset_min() . '.js',
+			[ 'jquery', 'sugar-calendar-vendor-jquery-confirm' ],
+			BaseHelpers::get_asset_version(),
+			true
 		);
 
 		wp_register_style(

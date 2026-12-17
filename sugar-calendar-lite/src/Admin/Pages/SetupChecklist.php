@@ -205,7 +205,7 @@ class SetupChecklist extends PageAbstract {
 		wp_enqueue_script(
 			'sugar-calendar-admin-setup-checklist',
 			SC_PLUGIN_ASSETS_URL . 'js/admin-setup-checklist' . WP::asset_min() . '.js',
-			[ 'jquery', 'sugar-calendar-vendor-jquery-confirm' ],
+			[ 'jquery', 'sugar-calendar-admin-dialog-focus-trap' ],
 			BaseHelpers::get_asset_version(),
 			true
 		);

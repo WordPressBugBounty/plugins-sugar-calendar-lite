@@ -349,7 +349,6 @@ class SettingsGeneralTab extends Settings {
 			'editor_type',
 			'custom_fields',
 			'default_calendar',
-			'hide_announcements',
 			'single_event_appearance_mode',
 		];
 

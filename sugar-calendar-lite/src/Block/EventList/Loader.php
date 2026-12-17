@@ -7,10 +7,16 @@ use Sugar_Calendar\Block\EventList\EventListView\Block;
 use Sugar_Calendar\Block\EventList\EventListView\GridView;
 use Sugar_Calendar\Block\EventList\EventListView\ListView;
 use Sugar_Calendar\Block\EventList\EventListView\PlainView;
+use Sugar_Calendar\Block\Common\AbstractBlockLoader;
 use Sugar_Calendar\Helpers;
 use Sugar_Calendar\Options;
 
-class Loader {
+/**
+ * Event List block Loader.
+ *
+ * @since 3.0.0
+ */
+class Loader extends AbstractBlockLoader {
 
 	/**
 	 * The Block key.
@@ -20,16 +26,6 @@ class Loader {
 	 * @var string
 	 */
 	const KEY = 'list';
-
-	/**
-	 * Initialize the Block.
-	 *
-	 * @since 3.1.0
-	 */
-	public function init() {
-
-		$this->hooks();
-	}
 
 	/**
 	 * Register hooks.
@@ -43,21 +39,6 @@ class Loader {
 
 		add_action( 'wp_ajax_sugar_calendar_event_list_block_update', [ $this, 'ajax_update' ] );
 		add_action( 'wp_ajax_nopriv_sugar_calendar_event_list_block_update', [ $this, 'ajax_update' ] );
-	}
-
-	/**
-	 * Register the Block.
-	 *
-	 * @since 3.1.0
-	 */
-	public function register_block() {
-
-		register_block_type(
-			__DIR__ . '/build',
-			[
-				'render_callback' => [ $this, 'render' ],
-			]
-		);
 	}
 
 	/**
@@ -92,6 +73,9 @@ class Loader {
 			'showBlockHeader'        => true,
 			'showFeaturedImages'     => true,
 			'showDescriptions'       => true,
+			'showTags'               => true,
+			'showSpeakers'           => true,
+			'showOrganizers'         => true,
 			'showDateCards'          => true,
 			'showSearch'             => true,
 			'showFilters'            => true,
@@ -103,6 +87,8 @@ class Loader {
 		$attr = wp_parse_args( $block_attributes, $default_attr );
 
 		$attr['accentColor'] = AccentColor::sanitize( $attr['accentColor'], $default_attr['accentColor'] );
+
+		wp_enqueue_style( 'sugar-calendar-frontend-tailwind' );
 
 		$block = new Block( $attr );
 
@@ -168,27 +154,27 @@ class Loader {
 	}
 
 	/**
-	 * Check if the assets should be loaded.
+	 * Build folder of the block.
 	 *
-	 * @since 3.2.0
-	 * @since 3.2.1 Added the filter to determine if the assets should be loaded.
-	 * @since 3.4.0 Removed the additional checks.
+	 * @since 3.20.0
 	 *
-	 * @return bool
+	 * @return string
 	 */
-	private function should_load_assets() {
+	protected function get_build_path() {
 
-		/**
-		 * Filter to determine if the assets should be loaded.
-		 *
-		 * @since 3.2.1
-		 *
-		 * @param bool $should_load_assets Whether the assets should be loaded.
-		 */
-		return apply_filters( // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
-			'sugar_calendar_block_list_should_load_assets',
-			true
-		);
+		return __DIR__ . '/build';
+	}
+
+	/**
+	 * Filter name that decides whether the assets load.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @return string
+	 */
+	protected function get_should_load_assets_filter() {
+
+		return 'sugar_calendar_block_list_should_load_assets';
 	}
 
 	/**

@@ -62,20 +62,17 @@ class Area {
 	 * Add admin area menu items.
 	 *
 	 * @since 1.2.0
+	 * @since 3.20.0 Requires the Tickets page's own capability, not the event post type's `create_posts`.
 	 *
 	 * @return void
 	 */
 	public function admin_menu() {
 
-		// Get the main post type object
-		$post_type = sugar_calendar_get_event_post_type_id();
-		$pt_object = get_post_type_object( $post_type );
-
 		add_submenu_page(
 			'sugar-calendar',
 			esc_html__( 'Tickets', 'sugar-calendar-lite' ),
 			esc_html__( 'Tickets', 'sugar-calendar-lite' ),
-			$pt_object->cap->create_posts,
+			Tickets::get_capability(),
 			'sc-event-ticketing',
 			[ sugar_calendar()->get_admin(), 'display' ],
 			5

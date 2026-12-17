@@ -147,7 +147,7 @@ class Orders_Export extends CSV_Export {
 			}
 
 			// Get ticket count for this order.
-			$ticket_count = max( 1, count( Functions\get_order_tickets( $order->id ) ) );
+			$ticket_count = Functions\get_order_ticket_count( $order->id );
 
 			// Create the row to export.
 			$retval[ $key ] = [

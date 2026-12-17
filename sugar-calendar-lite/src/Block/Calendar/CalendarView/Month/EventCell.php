@@ -292,21 +292,11 @@ class EventCell implements InterfaceView {
 			return $this->calendar_category_info;
 		}
 
-		// Get the calendars associated with the event.
-		$calendars = Helper::get_calendars_of_event( $this->get_event() );
+		$calendars_info = Helper::get_calendars_info_of_event( $this->get_event() );
 
-		if ( empty( $calendars ) ) {
+		if ( empty( $calendars_info ) ) {
 			return [
 				'primary_event_color' => $this->get_accent_color(),
-			];
-		}
-
-		$calendars_info = [];
-
-		foreach ( $calendars as $cal ) {
-			$calendars_info['calendars'][] = [
-				'name'  => esc_html( $cal->name ),
-				'color' => sugar_calendar_get_calendar_color( $cal->term_id ),
 			];
 		}
 

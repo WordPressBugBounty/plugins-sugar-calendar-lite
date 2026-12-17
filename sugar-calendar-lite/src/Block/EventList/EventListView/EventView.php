@@ -5,6 +5,9 @@ namespace Sugar_Calendar\Block\EventList\EventListView;
 use DatePeriod;
 use DateTime;
 use DateInterval;
+use Sugar_Calendar\Block\Common\EventDetailsDisplay;
+use Sugar_Calendar\Block\Common\Template;
+use Sugar_Calendar\EventDetails\EventDetailResolver;
 use Sugar_Calendar\Helper;
 use Sugar_Calendar\Helpers;
 use Sugar_Calendar\Options;
@@ -125,8 +128,38 @@ class EventView {
 				],
 			]
 		);
+	}
 
-		echo $this->get_icons_display(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	/**
+	 * Render the detail rows, price line, tags and description under the date line.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @param EventDetailResolver $resolver The list's detail resolver.
+	 * @param bool                $wide     Whether to use the desktop sizes of the list view.
+	 */
+	public function render_details( EventDetailResolver $resolver, $wide ) {
+
+		$lines    = $resolver->lines( $this->event );
+		$settings = $this->block->get_settings_attributes();
+
+		// Chips filter through the Filters panel, which only a header on a block saved as List or Grid prints.
+		$tag_buttons = ! empty( $settings['showFilters'] )
+			&& ! empty( $settings['showBlockHeader'] )
+			&& ( $settings['display'] ?? '' ) !== PlainView::DISPLAY_MODE;
+
+		Template::load(
+			'parts.event-details',
+			[
+				'rows'        => EventDetailsDisplay::rows( $lines, ! empty( $settings['showSpeakers'] ), ! empty( $settings['showOrganizers'] ) ),
+				'price'       => EventDetailsDisplay::price_line( $lines ),
+				'tags'        => EventDetailsDisplay::tags( $this->event, (array) ( $settings['tags'] ?? [] ), ! empty( $settings['showTags'] ) ),
+				'description' => $this->should_display_description() ? $this->get_description_excerpt() : '',
+				'wide'        => (bool) $wide,
+				'tag_buttons' => $tag_buttons,
+			],
+			'common'
+		);
 	}
 
 	/**
@@ -174,7 +207,7 @@ class EventView {
 
 		$output = sprintf(
 			/* translators: 1: start date, 2: "at" text, 3: start time, 4: end date, 5: "at" text, 6: end time. */
-			'%1$s %2$s %3$s - %4$s %5$s %6$s',
+			'%1$s %2$s %3$s – %4$s %5$s %6$s',
 			'<span class="sc-frontend-single-event__details__val-date">' . $start_date . '</span>',
 			esc_html__( 'at', 'sugar-calendar-lite' ),
 			'<span class="sc-frontend-single-event__details__val-time">' .
@@ -239,7 +272,7 @@ class EventView {
 		// An end equal to the start means the event has no end time.
 		$end_time = $this->event->end === $this->event->start
 			? ''
-			: ' - <span class="sc-frontend-single-event__details__val-time">' . Helpers::get_event_time_output( $this->event, $time_format, 'end' ) . '</span>';
+			: ' – <span class="sc-frontend-single-event__details__val-time">' . Helpers::get_event_time_output( $this->event, $time_format, 'end' ) . '</span>';
 
 		/*
 		 * translators: 1: start date, 2. at, 3: start time, 4: end time
@@ -277,71 +310,6 @@ class EventView {
 			$event_date,
 			$time_format
 		);
-	}
-
-	/**
-	 * Get the icons to display.
-	 *
-	 * @since 3.1.0
-	 *
-	 * @return string
-	 */
-	private function get_icons_display() {
-
-		// In dark mode?
-		$is_dark_mode = $this->block->get_appearance_mode() === 'dark';
-
-		$icons = [];
-
-		if ( ! empty( $this->event->recurrence ) ) {
-
-			// Icons: recur, recur-dark.
-			$icons[] = Helpers::get_svg_url(
-				sprintf(
-					'recur%s',
-					$is_dark_mode ? '-dark' : ''
-				)
-			);
-		}
-
-		// Icons: calendar-day, calendar-day-dark, calendar-multiday, calendar-multiday-dark.
-		$icons[] = Helpers::get_svg_url(
-			sprintf(
-				'%1$s%2$s',
-				$this->event->is_multi() ? 'calendar-multiday' : 'calendar-day',
-				$is_dark_mode ? '-dark' : ''
-			)
-		);
-
-		/**
-		 * Filters the icons to display in the event list block.
-		 *
-		 * @since 3.1.0
-		 *
-		 * @param string[]              $icons SVG urls of the icons.
-		 * @param \Sugar_Calendar\Event $event Event object.
-		 */
-		$icons = apply_filters( // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
-			'sugar_calendar_event_list_block_icons',
-			$icons,
-			$this->event
-		);
-
-		if ( empty( $icons ) ) {
-			return '';
-		}
-
-		$output = '';
-
-		foreach ( $icons as $icon ) {
-			$output .= sprintf(
-				'<img src="%1$s" alt="%2$s">',
-				esc_url( $icon ),
-				esc_attr( basename( $icon, '.svg' ) )
-			);
-		}
-
-		return $output;
 	}
 
 	/**

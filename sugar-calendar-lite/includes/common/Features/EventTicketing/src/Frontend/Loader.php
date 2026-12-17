@@ -3,10 +3,9 @@
 namespace Sugar_Calendar\AddOn\Ticketing\Frontend;
 
 use Sugar_Calendar\AddOn\Ticketing\Helpers\Helpers;
-use Sugar_Calendar\Helpers\WP;
-use function Sugar_Calendar\AddOn\Ticketing\Common\Assets\get_url;
+use Sugar_Calendar\Block\SingleEvent\TitleBlock;
+use Sugar_Calendar\Frontend\SingleEvent\Template;
 use Sugar_Calendar\AddOn\Ticketing\Renderer;
-use Sugar_Calendar\Helpers as BaseHelpers;
 
 /**
  * Frontend Loader.
@@ -35,6 +34,7 @@ class Loader {
 
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_frontend_scripts' ] );
 		add_action( 'sugar_calendar_frontend_event_details_before', [ $this, 'render_single_event_ticket_button' ], 5 );
+		add_action( 'sugar_calendar_single_event_title_buttons', [ $this, 'render_single_event_ticket_button' ] );
 
 		TicketPageTemplate::hooks();
 		EditorPreview::hooks();
@@ -46,13 +46,6 @@ class Loader {
 	 * @since 3.1.0
 	 */
 	public function enqueue_frontend_scripts() {
-
-		wp_register_style(
-			'sc-event-ticketing-frontend-single-event',
-			get_url( 'css' ) . '/frontend/single-event' . WP::asset_min() . '.css',
-			[ 'sc-et-bootstrap', 'sc-et-general' ],
-			BaseHelpers::get_asset_version()
-		);
 
 		if ( ! is_singular( sugar_calendar_get_event_post_type_id() ) ) {
 			return;
@@ -83,10 +76,16 @@ class Loader {
 	 * @since 3.1.0
 	 * @since 3.2.0 Added a check to determine if the tickets should be displayed.
 	 * @since 3.10.0 Use Renderer class.
+	 * @since 3.20.0 Printed by the Event Title block on its template.
 	 *
 	 * @param \Sugar_Calendar\Event $event The event object.
 	 */
 	public function render_single_event_ticket_button( $event ) {
+
+		// The Event Title block prints the button on its template.
+		if ( doing_action( 'sugar_calendar_frontend_event_details_before' ) && Template::is_in_use( TitleBlock::NAME ) ) {
+			return;
+		}
 
 		$renderer = new Renderer( $event );
 

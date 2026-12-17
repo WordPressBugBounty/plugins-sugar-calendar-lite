@@ -87,9 +87,6 @@ class Area {
 
 		// Register AJAX handler for Tags live editing.
 		add_action( 'wp_ajax_sugar_calendar_save_event_tags', [ $this->events_page, 'ajax_save_tags' ] );
-
-		// Add tags information to event tooltips.
-		add_filter( 'sugar_calendar_admin_events_tables_base_get_pointer_meta', [ $this->events_page, 'add_tags_in_admin_tooltips' ], 10, 2 );
 	}
 
 	/**

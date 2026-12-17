@@ -67,7 +67,8 @@ class List_Table extends ListTableAbstract {
 			? sanitize_key( $_GET['status'] )
 			: '';
 
-		$total_count = '&nbsp;<span class="count">(' . number_format_i18n( $this->total_count ) . ')</span>';
+		// All counts what the default view lists, whichever view is open, like the Trash count below.
+		$total_count = '&nbsp;<span class="count">(' . number_format_i18n( Functions\count_tickets( [ 'status' => 'active' ] ) ) . ')</span>';
 
 		$views = [
 			'all' => sprintf(
@@ -559,6 +560,23 @@ class List_Table extends ListTableAbstract {
 	/** Query *****************************************************************/
 
 	/**
+	 * Get the ticket status the current view lists.
+	 *
+	 * The CSV export reads it too, so the file holds the tickets on screen.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @return string `trash` in the Trash view, `active` otherwise.
+	 */
+	public static function get_view_status() {
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$status = isset( $_GET['status'] ) ? sanitize_key( $_GET['status'] ) : '';
+
+		return $status === 'trash' ? 'trash' : 'active';
+	}
+
+	/**
 	 * Setup the final data for the table.
 	 *
 	 * @since 1.0.0
@@ -571,11 +589,6 @@ class List_Table extends ListTableAbstract {
 
 		// Columns and hidden columns based on user preferences (cogwheel UI).
 		$this->set_column_headers( 'tickets', [ 'cb', 'attendee', 'order' ] );
-
-		// Sanitize status.
-		$status = ! empty( $_GET['status'] )
-			? sanitize_key( $_GET['status'] )
-			: 'active';
 
 		// Sanitize search.
 		$search = ! empty( $_GET['s'] )
@@ -607,7 +620,7 @@ class List_Table extends ListTableAbstract {
 		];
 
 		// Set status based on view.
-		$args['status'] = $status === 'trash' ? 'trash' : 'active';
+		$args['status'] = self::get_view_status();
 
 		// Event ID.
 		if ( ! empty( $_GET['event_id'] ) ) {
@@ -616,12 +629,7 @@ class List_Table extends ListTableAbstract {
 
 		// Search.
 		if ( ! empty( $search ) ) {
-
-			$tickets = $this->sc_search_tickets( $search );
-
-			if ( ! empty( $tickets ) ) {
-				$args['id__in'] = $tickets;
-			}
+			$args['id__in'] = $this->sc_search_tickets( $search );
 		}
 
 		// Cast event ID.
@@ -667,10 +675,11 @@ class List_Table extends ListTableAbstract {
 	 * Search for tickets by attendee name or event title.
 	 *
 	 * @since 3.8.0
+	 * @since 3.20.0 Return [ 0 ] when nothing matches, and match the full name.
 	 *
 	 * @param string $search Search string.
 	 *
-	 * @return array Results.
+	 * @return int[] Matching ticket IDs for `id__in`, or [ 0 ] when nothing matches.
 	 */
 	public static function sc_search_tickets( $search ) {
 
@@ -678,6 +687,7 @@ class List_Table extends ListTableAbstract {
 
 		$like_attendee_first_name = $wpdb->esc_like( $search ) . '%';
 		$like_attendee_last_name  = '%' . $wpdb->esc_like( $search ) . '%';
+		$like_attendee_full_name  = '%' . $wpdb->esc_like( $search ) . '%';
 
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		$query = "
@@ -686,7 +696,8 @@ class List_Table extends ListTableAbstract {
 			LEFT JOIN {$wpdb->prefix}sc_attendees a ON t.attendee_id = a.id
 			WHERE
 				a.first_name LIKE %s OR
-				a.last_name LIKE %s
+				a.last_name LIKE %s OR
+				CONCAT(a.first_name, ' ', a.last_name) LIKE %s
 		";
 
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
@@ -695,13 +706,15 @@ class List_Table extends ListTableAbstract {
 			[
 				$like_attendee_first_name,
 				$like_attendee_last_name,
+				$like_attendee_full_name,
 			]
 		);
 
 		// Get IDs as a flat array and ensure they're all integers.
 		$ids = wp_list_pluck( $wpdb->get_results( $prepared ), 'id' );
 
-		return array_map( 'absint', $ids );
+		// ID 0 matches no ticket, so a search with no match narrows the query to nothing instead of being skipped.
+		return empty( $ids ) ? [ 0 ] : array_map( 'absint', $ids );
 	}
 
 	/**

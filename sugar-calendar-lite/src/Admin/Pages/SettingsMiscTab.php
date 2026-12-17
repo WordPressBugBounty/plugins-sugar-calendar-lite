@@ -152,7 +152,7 @@ class SettingsMiscTab extends Settings {
 				'name'        => 'hide_announcements',
 				'value'       => $hide_announcements,
 				'label'       => esc_html__( 'Hide Announcements', 'sugar-calendar-lite' ),
-				'description' => __( 'Hide plugin announcements and update details.', 'sugar-calendar-lite' ),
+				'description' => __( 'Hide plugin announcements and stop the What’s New modal from opening automatically.', 'sugar-calendar-lite' ),
 			]
 		);
 

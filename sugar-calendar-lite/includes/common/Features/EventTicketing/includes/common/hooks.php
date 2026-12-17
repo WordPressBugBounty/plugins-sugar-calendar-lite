@@ -14,6 +14,7 @@ defined( 'ABSPATH' ) || exit;
 
 // Init
 add_action( 'init', __NAMESPACE__ . '\\Common\\email_ticket' );
+add_action( 'init', __NAMESPACE__ . '\\Common\\Assets\\register_styles' );
 
 // Both variants: the receipt is reached from an email, so its visitor is usually
 // logged out.

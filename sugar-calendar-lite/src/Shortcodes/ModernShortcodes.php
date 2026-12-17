@@ -29,7 +29,7 @@ class ModernShortcodes {
 	 */
 	public function get_shortcodes_config() {
 
-		return [
+		$config = [
 			'sc_events_calendar' => [
 				'name'       => 'sugarcalendar_events_calendar',
 				'callback'   => [ $this, 'shortcode_render_block' ],
@@ -227,6 +227,11 @@ class ModernShortcodes {
 				],
 			],
 		];
+
+		$config['sc_events_calendar']['attributes'] += DetailAttributes::calendar();
+		$config['sc_events_list']['attributes']     += DetailAttributes::event_list();
+
+		return $config;
 	}
 
 	/**

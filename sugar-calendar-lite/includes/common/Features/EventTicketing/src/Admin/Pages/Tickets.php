@@ -239,6 +239,7 @@ class Tickets extends PageAbstract {
 				'export_type' => 'sc_et_export_tickets',
 				'filters'     => [
 					'event_id' => 'event_id',
+					'status'   => 'status',
 					'search'   => 's',
 				],
 			],

@@ -808,6 +808,11 @@ SugarCalendarBlocks.Controls.Popovers = SugarCalendarBlocks.Controls.Popovers ||
 	that.$blockContainer.find( that.selector.popoverCalendarSelectorClear ).off( 'click.sc' ).on( 'click.sc', function() {
 		that.onClearAllFilters();
 	} );
+
+	// A tag chip on a card filters the list, like the Calendar popup's chips.
+	that.$blockContainer.off( 'click.scTag' ).on( 'click.scTag', '.sugar-calendar-event-list-block__details [data-sc-tag-id]', function() {
+		that.filterByTag( jQuery( this ).data( 'sc-tag-id' ) );
+	} );
 }
 
 /**
@@ -981,9 +986,42 @@ SugarCalendarBlocks.Controls.Popovers.prototype.initFilterUI = function() {
 	// Initialize checkboxes listeners.
 	$sections.find( 'input[type="checkbox"]' ).on( 'change', this.updateSectionIndicator.bind( this ) );
 
+	// Show the full name on hover when the ellipsis cut it.
+	$sections.on( 'mouseenter', 'label', function() {
+		this.title = this.scrollWidth > this.clientWidth ? this.textContent.trim() : '';
+	} );
+
 	// Initialize indicator visibility.
 	this.updateIndicators();
 }
+
+/**
+ * Tick one tag on top of the current filters, open the Tags section and apply.
+ *
+ * @since 3.20.0
+ *
+ * @param {number} tagId Tag ID from a card's tag chip.
+ */
+SugarCalendarBlocks.Controls.Popovers.prototype.filterByTag = function( tagId ) {
+	const $checkbox = this.$blockContainer.find( '.sugar-calendar-block__popover__calendar_selector__container__options__val__tag' ).filter( function() {
+		return String( jQuery( this ).val() ) === String( tagId );
+	} ).first();
+
+	if ( ! $checkbox.length ) {
+		return;
+	}
+
+	const $section = $checkbox.closest( this.selector.popoverCalendarSelectorOptions ).parent();
+
+	// Open the Tags section so the filter popup shows where the tick landed.
+	if ( $section.attr( 'data-sc-accordion-open' ) !== 'true' ) {
+		$section.children( this.selector.popoverCalendarSelectorHeading ).trigger( 'click' );
+	}
+
+	$checkbox.prop( 'checked', true ).trigger( 'change' );
+
+	this.onApplyFilters();
+};
 
 /**
  * Apply filters: trigger a full block update.

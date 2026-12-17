@@ -131,8 +131,7 @@ var SugarCalendarAdminSMTP = window.SugarCalendarAdminSMTP || ( function( docume
 			$btn.addClass( 'disabled' );
 			app.showSpinner( el.$stepInstallNum );
 
-			const plugin = $btn.attr( 'data-plugin' ),
-				source = $btn.attr( 'data-source' );
+			const plugin = $btn.attr( 'data-plugin' );
 
 			const data = {
 				action: 'sugar-calendar',
@@ -141,7 +140,6 @@ var SugarCalendarAdminSMTP = window.SugarCalendarAdminSMTP || ( function( docume
 				page_id: 'smtp',
 				plugin,
 				type: 'plugin',
-				source,
 			};
 
 			$.post( sugar_calendar_admin_smtp.ajax_url, data )

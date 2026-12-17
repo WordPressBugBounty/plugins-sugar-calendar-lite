@@ -110,6 +110,26 @@ class ShortcodeHelper {
 						'label'    => __( 'Featured Events Only', 'sugar-calendar-lite' ),
 						'input_id' => 'sc-sh-sc_events_calendar-featured-only',
 					],
+					'show_featured_images'      => [
+						'label'    => __( 'Show Featured Images', 'sugar-calendar-lite' ),
+						'input_id' => 'sc-sh-sc_events_calendar-show-featured-images',
+					],
+					'show_descriptions'         => [
+						'label'    => __( 'Show Descriptions', 'sugar-calendar-lite' ),
+						'input_id' => 'sc-sh-sc_events_calendar-show-descriptions',
+					],
+					'show_tags'                 => [
+						'label'    => __( 'Show Tags', 'sugar-calendar-lite' ),
+						'input_id' => 'sc-sh-sc_events_calendar-show-tags',
+					],
+					'show_speakers'             => [
+						'label'    => __( 'Show Speakers', 'sugar-calendar-lite' ),
+						'input_id' => 'sc-sh-sc_events_calendar-show-speakers',
+					],
+					'show_organizers'           => [
+						'label'    => __( 'Show Organizers', 'sugar-calendar-lite' ),
+						'input_id' => 'sc-sh-sc_events_calendar-show-organizers',
+					],
 				],
 			],
 			'sc_events_list'     => [
@@ -173,6 +193,18 @@ class ShortcodeHelper {
 					'show_featured_images'      => [
 						'label'    => __( 'Show Featured Images', 'sugar-calendar-lite' ),
 						'input_id' => 'sc-sh-sc_events_list-show-featured-images',
+					],
+					'show_tags'                 => [
+						'label'    => __( 'Show Tags', 'sugar-calendar-lite' ),
+						'input_id' => 'sc-sh-sc_events_list-show-tags',
+					],
+					'show_speakers'             => [
+						'label'    => __( 'Show Speakers', 'sugar-calendar-lite' ),
+						'input_id' => 'sc-sh-sc_events_list-show-speakers',
+					],
+					'show_organizers'           => [
+						'label'    => __( 'Show Organizers', 'sugar-calendar-lite' ),
+						'input_id' => 'sc-sh-sc_events_list-show-organizers',
 					],
 					'image_position'            => [
 						'label'          => __( 'Image Position', 'sugar-calendar-lite' ),
@@ -355,6 +387,17 @@ class ShortcodeHelper {
 						$this->render_field( 'boolean', $config['sc_events_calendar']['attributes']['show_filters'] );
 						$this->render_field( 'boolean', $config['sc_events_calendar']['attributes']['show_search'] );
 						$this->render_field( 'boolean', $config['sc_events_calendar']['attributes']['featured_only'] );
+						$this->render_field( 'boolean', $config['sc_events_calendar']['attributes']['show_featured_images'] );
+						$this->render_field( 'boolean', $config['sc_events_calendar']['attributes']['show_descriptions'] );
+						$this->render_field( 'boolean', $config['sc_events_calendar']['attributes']['show_tags'] );
+
+						/** This filter is documented in src/Block/Loader.php */
+						$show_calendar_pro_settings = apply_filters( 'sugar_calendar_blocks_show_pro_settings', false ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName -- Name agreed in the spec.
+
+						if ( $show_calendar_pro_settings ) {
+							$this->render_field( 'boolean', $config['sc_events_calendar']['attributes']['show_speakers'] );
+							$this->render_field( 'boolean', $config['sc_events_calendar']['attributes']['show_organizers'] );
+						}
 						?>
 					</div>
 
@@ -370,6 +413,16 @@ class ShortcodeHelper {
 						$this->render_field( 'boolean', $config['sc_events_list']['attributes']['show_date_cards'] );
 						$this->render_field( 'boolean', $config['sc_events_list']['attributes']['show_descriptions'] );
 						$this->render_field( 'boolean', $config['sc_events_list']['attributes']['show_featured_images'] );
+						$this->render_field( 'boolean', $config['sc_events_list']['attributes']['show_tags'] );
+
+						/** This filter is documented in src/Block/Loader.php */
+						$show_pro_settings = apply_filters( 'sugar_calendar_blocks_show_pro_settings', false ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName -- Name agreed in the spec.
+
+						if ( $show_pro_settings ) {
+							$this->render_field( 'boolean', $config['sc_events_list']['attributes']['show_speakers'] );
+							$this->render_field( 'boolean', $config['sc_events_list']['attributes']['show_organizers'] );
+						}
+
 						$this->render_field( 'options', $config['sc_events_list']['attributes']['image_position'] );
 						?>
 					</div>

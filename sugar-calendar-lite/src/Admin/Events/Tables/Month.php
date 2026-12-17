@@ -34,6 +34,8 @@ class Month extends Grid {
 
 		parent::__construct( $args );
 
+		( new EntryTime( $this, $this->timezone ) )->hooks();
+
 		// View start.
 		$start_of_month        = strtotime( "{$this->year}-{$this->month}-01 00:00:00" );
 		$starting_day          = reset( $this->week_days );

@@ -6,6 +6,7 @@ use Sugar_Calendar\Features\Tags\Admin\TagsFilter;
 use Sugar_Calendar\Features\Tags\Admin\Pages\EventAbstract;
 use Sugar_Calendar\Features\Tags\Admin\Pages\Tags;
 use Sugar_Calendar\Features\Tags\Common\Helpers;
+use Sugar_Calendar\Admin\Events\Tables\PointerBody;
 
 /**
  * Admin hooks for the Event page.
@@ -52,9 +53,12 @@ class Events extends EventAbstract {
 	}
 
 	/**
-	 * Add tags information to event tooltips in admin.
+	 * Add tags information to event tooltips in admin: deprecated, the popup's tags line now comes from PointerBody.
+	 *
+	 * Kept so code that still calls it keeps running; it changes nothing and returns its first argument as it came.
 	 *
 	 * @since 3.7.0
+	 * @deprecated 3.20.0
 	 *
 	 * @param array  $pointer_meta Pointer meta information.
 	 * @param object $event        Event object.
@@ -63,21 +67,7 @@ class Events extends EventAbstract {
 	 */
 	public function add_tags_in_admin_tooltips( $pointer_meta, $event ) {
 
-		// Get event tags.
-		$tags = get_the_terms( (int) $event->object_id, Helpers::get_tags_taxonomy_id() );
-
-		// Only proceed if we have tags.
-		if ( is_array( $tags ) && ! empty( $tags ) ) {
-			// Get tag names array.
-			$tag_names = wp_list_pluck( $tags, 'name' );
-
-			// Format tags as comma-separated list.
-			$tags_list = implode( ', ', $tag_names );
-
-			// Add tags section to the tooltip.
-			$pointer_meta['tags_title'] = '<strong>' . Helpers::get_tags_taxonomy_labels( 'name' ) . '</strong>';
-			$pointer_meta['tags']       = '<span>' . esc_html( $tags_list ) . '</span>';
-		}
+		_deprecated_function( esc_html( __METHOD__ ), '3.20.0', esc_html( PointerBody::class ) );
 
 		return $pointer_meta;
 	}

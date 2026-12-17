@@ -3,6 +3,7 @@
 namespace Sugar_Calendar\Admin\Events;
 
 use Sugar_Calendar\Helpers\WP;
+use Sugar_Calendar\Plugin;
 
 /**
  * Events class.
@@ -23,6 +24,7 @@ class Events {
 		add_filter( 'wp_insert_post_empty_content', [ $this, 'validate_event_creation' ], 10, 2 );
 		add_action( 'save_post_sc_event', [ $this, 'save' ], 10, 2 );
 		add_action( 'admin_notices', [ $this, 'admin_notices_display_error' ] );
+		add_action( 'admin_notices', [ $this, 'admin_notices_row_action' ], 5 );
 	}
 
 	/**
@@ -142,6 +144,39 @@ class Events {
 				__( 'Event name is required.', 'sugar-calendar-lite' ),
 				WP::ADMIN_NOTICE_ERROR
 			);
+		}
+
+		WP::display_admin_notices();
+	}
+
+	/**
+	 * Confirm a Trash, Restore or Delete Permanently on the Events page, after WordPress redirects back.
+	 *
+	 * @since 3.20.0
+	 */
+	public function admin_notices_row_action() {
+
+		if ( ! Plugin::instance()->get_admin()->is_page( 'events' ) ) {
+			return;
+		}
+
+		$messages = [
+			/* translators: %s: Number of events. */
+			'trashed'   => _n_noop( '%s event moved to the Trash.', '%s events moved to the Trash.', 'sugar-calendar-lite' ),
+			/* translators: %s: Number of events. */
+			'untrashed' => _n_noop( '%s event restored.', '%s events restored.', 'sugar-calendar-lite' ),
+			/* translators: %s: Number of events. */
+			'deleted'   => _n_noop( '%s event permanently deleted.', '%s events permanently deleted.', 'sugar-calendar-lite' ),
+		];
+
+		foreach ( $messages as $param => $message ) {
+			$count = isset( $_GET[ $param ] ) ? absint( $_GET[ $param ] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+			if ( $count > 0 ) {
+				$text = sprintf( translate_nooped_plural( $message, $count, 'sugar-calendar-lite' ), number_format_i18n( $count ) );
+
+				WP::add_admin_notice( $text, WP::ADMIN_NOTICE_SUCCESS );
+			}
 		}
 
 		WP::display_admin_notices();

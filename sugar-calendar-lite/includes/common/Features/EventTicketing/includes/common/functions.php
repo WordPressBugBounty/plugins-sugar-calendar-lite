@@ -781,6 +781,34 @@ function get_order_tickets( $order_id = 0 ) {
 }
 
 /**
+ * Get the ticket count shown for an order in the orders list and its CSV export.
+ *
+ * Trashed tickets are left out, so an order whose tickets are all trashed shows 0.
+ *
+ * @since 3.20.0
+ *
+ * @param int $order_id Order ID.
+ *
+ * @return int
+ */
+function get_order_ticket_count( $order_id ) {
+
+	$active = count_tickets(
+		[
+			'order_id' => $order_id,
+			'status'   => 'active',
+		]
+	);
+
+	if ( $active > 0 ) {
+		return $active;
+	}
+
+	// An order with no ticket rows in any status still counts as one ticket, as it always has.
+	return count_tickets( [ 'order_id' => $order_id ] ) > 0 ? 0 : 1;
+}
+
+/**
  * Retrieve available ticket count.
  *
  * @since 1.0.0

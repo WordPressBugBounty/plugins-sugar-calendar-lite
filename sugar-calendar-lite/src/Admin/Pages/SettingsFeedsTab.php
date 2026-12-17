@@ -144,7 +144,7 @@ class SettingsFeedsTab extends Settings {
 				);
 
 				printf(
-					'<p class="desc">%1$s</p>',
+					'<p class="desc sc-page-description sc:text-[var(--sc-text-primary,#2c3338)]">%1$s</p>',
 					esc_html__( 'Select the feeds to show on Calendars, Event Archives, and Single Events. (WebCal and Direct are not used for Single Events).', 'sugar-calendar-lite' )
 				);
 

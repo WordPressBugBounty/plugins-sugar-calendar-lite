@@ -63,15 +63,7 @@ if ( ! $context->get_block()->should_render_block_header() ) {
 				<div class="sugar-calendar-event-list-block__plainview__event__time sugar-calendar-event-list-block__event__datetime">
 					<?php $event_view->render_date_time_with_icons(); ?>
 				</div>
-				<?php
-				if ( $event_view->should_display_description() ) {
-					?>
-					<div class="sugar-calendar-event-list-block__plainview__event__desc">
-						<?php echo wp_kses_post( $event_view->get_description_excerpt() ); ?>
-					</div>
-					<?php
-				}
-				?>
+				<?php $event_view->render_details( $context->get_detail_resolver(), false ); ?>
 			</div>
 			<?php
 		}

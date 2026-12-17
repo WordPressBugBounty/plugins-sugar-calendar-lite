@@ -267,7 +267,7 @@ class Helper {
 	 *
 	 * @param Event $event Event object.
 	 *
-	 * @return string[]
+	 * @return array
 	 */
 	public static function get_calendars_info_of_event( $event ) {
 
@@ -283,6 +283,7 @@ class Helper {
 			$calendars_info['calendars'][] = [
 				'name'  => esc_html( $cal->name ),
 				'color' => sugar_calendar_get_calendar_color( $cal->term_id ),
+				'url'   => esc_url_raw( get_term_link( $cal ) ),
 			];
 		}
 

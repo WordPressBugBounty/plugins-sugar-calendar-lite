@@ -2,6 +2,7 @@
 
 use Sugar_Calendar\Block\Calendar\CalendarView\EventCellKey;
 use Sugar_Calendar\Helper;
+use Sugar_Calendar\Helpers;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -16,6 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	data-eventid="<?php echo esc_attr( $context->get_event()->id ); ?>"
 	data-cellkey="<?php echo esc_attr( EventCellKey::of( $context->get_event() ) ); ?>"
 	data-eventobjid="<?php echo esc_attr( $context->get_event()->object_id ); ?>"
+	data-occurrenceid="<?php echo esc_attr( $context->get_event()->occurrence_id ? (string) $context->get_event()->occurrence_id : '' ); ?>"
+	data-allday="<?php echo esc_attr( $context->get_event()->is_all_day() ? '1' : '0' ); ?>"
 	data-calendarsinfo="<?php echo esc_attr( wp_json_encode( $context->get_calendars_category_info() ) ); ?>"
 	data-daydate="<?php echo esc_attr( $context->get_event_day_duration() ); ?>"
 	data-daydiv="<?php echo esc_attr( wp_json_encode( Helper::get_time_day_division_of_event( $context->get_event() ) ) ); ?>"
@@ -31,8 +34,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<div class="sugar-calendar-block__event-cell__time <?php echo esc_attr( Helper::get_event_time_recur_class( $context->get_event() ) ); ?>">
 		<?php
+		$sugar_calendar_cell_event = $context->get_event();
+
 		echo wp_kses(
-			$context->get_event()->get_event_time(),
+			$sugar_calendar_cell_event->is_all_day() ? Helpers::get_event_datetime( $sugar_calendar_cell_event, 'time' ) : $sugar_calendar_cell_event->get_event_time(),
 			[
 				'time' => [
 					'datetime'               => true,

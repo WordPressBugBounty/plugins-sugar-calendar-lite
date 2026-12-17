@@ -1,6 +1,8 @@
 <?php
 namespace Sugar_Calendar\AddOn\Ticketing\Frontend\Single;
 
+use Sugar_Calendar\Block\SingleEvent\RegistrationBlock;
+use Sugar_Calendar\Frontend\SingleEvent\Template;
 use Sugar_Calendar\AddOn\Ticketing\Common\Functions;
 use Sugar_Calendar\AddOn\Ticketing\Helpers\Helpers;
 use Sugar_Calendar\AddOn\Ticketing\Renderer;
@@ -14,6 +16,7 @@ use Sugar_Calendar\AddOn\Ticketing\Renderer;
  * @since 3.6.0 Added $event parameter.
  * @since 3.8.0 Added limit capacity check.
  * @since 3.10.0 Added Renderer class.
+ * @since 3.20.0 Printed by the Event Registration block on its template.
  *
  * @param int|string $post_id The post ID.
  * @param Event      $event   The event object.
@@ -27,6 +30,11 @@ function display( $post_id = 0, $event = null ) { // phpcs:ignore Generic.Metric
 
 	if ( empty( $event ) ) {
 		$event = sugar_calendar_get_event_by_object( $post_id );
+	}
+
+	// The Event Registration block prints the ticket box on its template.
+	if ( doing_action( 'sc_after_event_content' ) && Template::is_in_use( RegistrationBlock::NAME ) ) {
+		return;
 	}
 
 	$renderer = new Renderer( $event, $post_id );

@@ -11,6 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 // Details.
 add_action( 'sc_after_event_content', __NAMESPACE__ . '\\Single\\display', 10, 2 );
+add_action( 'sugar_calendar_single_event_registration', __NAMESPACE__ . '\\Single\\display', 10, 2 );
 
 // Modal
 add_action( 'wp_footer', __NAMESPACE__ . '\\Modal\\display', 10, 2 );

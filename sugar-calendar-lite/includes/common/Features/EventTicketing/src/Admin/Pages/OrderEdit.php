@@ -7,7 +7,6 @@ use Sugar_Calendar\AddOn\Ticketing\Common\Functions;
 use Sugar_Calendar\AddOn\Ticketing\Helpers\Helpers;
 use Sugar_Calendar\AddOn\Ticketing\Helpers\UI;
 use Sugar_Calendar\AddOn\Ticketing\Orders\OrderDiscount;
-use Sugar_Calendar\AddOn\Ticketing\Settings;
 use function Sugar_Calendar\AddOn\Ticketing\Common\Assets\get_url;
 use Sugar_Calendar\Helpers as BaseHelpers;
 use Sugar_Calendar\Features\RegistrationForm\RespondentNaming;
@@ -22,6 +21,15 @@ class OrderEdit {
 	private $order;
 
 	/**
+	 * The payment processor behind this order.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @var OrderProcessor
+	 */
+	private $processor;
+
+	/**
 	 * Page slug.
 	 *
 	 * @since 1.2.0
@@ -31,6 +39,18 @@ class OrderEdit {
 	public static function get_slug() {
 
 		return 'sc-event-ticketing-edit';
+	}
+
+	/**
+	 * Page capability, which `Area::display()` checks before rendering the page.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @return string
+	 */
+	public static function get_capability() {
+
+		return 'manage_options';
 	}
 
 	/**
@@ -89,7 +109,8 @@ class OrderEdit {
 			wp_die( esc_html__( 'You attempted to edit an item that does not exist. Perhaps it was deleted?', 'sugar-calendar-lite' ) );
 		}
 
-		$this->order = $order;
+		$this->order     = $order;
+		$this->processor = new OrderProcessor( $order );
 	}
 
 	/**
@@ -138,10 +159,8 @@ class OrderEdit {
 	 */
 	public function display() {
 		/*
-		 * The Tickets submenu's cap maps to edit_posts, so any Contributor can
-		 * reach this page by URL. Gate reads at manage_options too, matching every
-		 * action handler below, since the panels now carry editable attendee PII
-		 * and free-text registration answers.
+		 * Reads need manage_options, like every action handler below: the panels
+		 * carry editable attendee PII and free-text registration answers.
 		 */
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die(
@@ -268,11 +287,20 @@ class OrderEdit {
 		UI::form_table_open();
 
 		UI::form_table_row_open( __( 'Transaction ID', 'sugar-calendar-lite' ) );
-		printf(
-			'<a href="%1$s" target="_blank">%2$s</a>',
-			esc_url( $this->payment_url() ),
-			esc_html( $transaction )
-		);
+
+		// Link only a real transaction id: free Stripe orders and gateways that keep their own payment record leave it empty.
+		$payment_url = $this->processor->payment_url();
+
+		if ( ! empty( $payment_url ) ) {
+			printf(
+				'<a href="%1$s" target="_blank">%2$s</a>',
+				esc_url( $payment_url ),
+				esc_html( $transaction )
+			);
+		} else {
+			echo esc_html( $transaction );
+		}
+
 		UI::form_table_row_close();
 
 		UI::form_table_row_open( __( 'Customer', 'sugar-calendar-lite' ) );
@@ -561,11 +589,19 @@ class OrderEdit {
 		UI::misc_pub_row_close();
 
 		UI::misc_pub_row_open( __( 'Processor', 'sugar-calendar-lite' ), 'store' );
-		printf(
-			'<a href="%1$s" target="_blank">%2$s</a>',
-			esc_url( $this->payment_url() ),
-			esc_html__( 'Stripe', 'sugar-calendar-lite' )
-		);
+
+		$processor_url = $this->processor->payment_url();
+
+		if ( ! empty( $processor_url ) ) {
+			printf(
+				'<a href="%1$s" target="_blank">%2$s</a>',
+				esc_url( $processor_url ),
+				esc_html( $this->processor->gateway_label() )
+			);
+		} else {
+			echo esc_html( $this->processor->gateway_label() );
+		}
+
 		UI::misc_pub_row_close();
 
 		echo '</div>';
@@ -620,27 +656,18 @@ class OrderEdit {
 			);
 		}
 
-		printf(
-			'<p><span class="dashicons dashicons-external" aria-hidden="true"></span><a href="%1$s" target="_blank">%2$s</a></p>',
-			esc_url( $this->payment_url() ),
-			esc_html__( 'View in Stripe', 'sugar-calendar-lite' )
-		);
+		$actions_url = $this->processor->payment_url();
+
+		if ( ! empty( $actions_url ) ) {
+			printf(
+				'<p><span class="dashicons dashicons-external" aria-hidden="true"></span><a href="%1$s" target="_blank">%2$s</a></p>',
+				esc_url( $actions_url ),
+				/* translators: %s - payment processor name, e.g. Stripe. */
+				esc_html( sprintf( __( 'View in %s', 'sugar-calendar-lite' ), $this->processor->gateway_label() ) )
+			);
+		}
 
 		UI::postbox_close();
-	}
-
-	/**
-	 * The Stripe dashboard URL for this order's payment.
-	 *
-	 * @since 3.13.0
-	 *
-	 * @return string
-	 */
-	private function payment_url() {
-
-		$test = (bool) Settings\get_setting( 'sandbox' ) ? 'test/' : '';
-
-		return 'https://dashboard.stripe.com/' . $test . 'payments/' . $this->order->transaction_id;
 	}
 
 	/**

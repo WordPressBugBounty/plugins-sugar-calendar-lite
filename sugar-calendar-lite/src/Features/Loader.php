@@ -8,6 +8,9 @@ use Sugar_Calendar\Common\Features\FeatureAbstract;
 // Tags feature.
 use Sugar_Calendar\Features\Tags\Feature as TagsFeature;
 
+// Location feature.
+use Sugar_Calendar\Features\Location\Feature as LocationFeature;
+
 // Featured Events feature.
 use Sugar_Calendar\Features\FeaturedEvents\Feature as FeaturedEventsFeature;
 
@@ -63,6 +66,7 @@ class Loader {
 			[
 				TagsFeature::class,
 				FeaturedEventsFeature::class,
+				LocationFeature::class,
 			]
 		);
 	}

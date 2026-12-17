@@ -5,6 +5,7 @@ namespace Sugar_Calendar;
 use DateTime;
 use DateTimeZone;
 use Exception;
+use Sugar_Calendar\Block\Common\AjaxAttributes;
 use Sugar_Calendar\Options;
 use Sugar_Calendar\Plugin;
 use Sugar_Calendar\Helpers\WP;
@@ -458,91 +459,7 @@ class Helpers {
 
 		$sanitized_attributes = [];
 
-		$event_list_attr = [
-			[
-				'name'    => 'blockId',
-				'type'    => 'string',
-				'default' => '',
-			],
-			[
-				'name'    => 'venues',
-				'type'    => 'array_int',
-				'default' => [],
-			],
-			[
-				'name'    => 'tags',
-				'type'    => 'array_int',
-				'default' => [],
-			],
-			[
-				'name'    => 'speakers',
-				'type'    => 'array_int',
-				'default' => [],
-			],
-			[
-				'name'    => 'organizers',
-				'type'    => 'array_int',
-				'default' => [],
-			],
-			[
-				'name' => 'groupEventsByWeek',
-				'type' => 'boolean',
-			],
-			[
-				'name'    => 'eventsPerPage',
-				'type'    => 'int',
-				'default' => 10,
-			],
-			[
-				'name'    => 'maximumEventsToShow',
-				'type'    => 'int',
-				'default' => 10,
-			],
-			[
-				'name' => 'showBlockHeader',
-				'type' => 'boolean',
-			],
-			[
-				'name' => 'allowUserChangeDisplay',
-				'type' => 'boolean',
-			],
-			[
-				'name' => 'showSearch',
-				'type' => 'boolean',
-			],
-			[
-				'name' => 'showFilters',
-				'type' => 'boolean',
-			],
-			[
-				'name' => 'showDateCards',
-				'type' => 'boolean',
-			],
-			[
-				'name' => 'featuredOnly',
-				'type' => 'boolean',
-			],
-			[
-				'name' => 'showFeaturedImages',
-				'type' => 'boolean',
-			],
-			[
-				'name' => 'showDescriptions',
-				'type' => 'boolean',
-			],
-			[
-				'name'    => 'imagePosition',
-				'type'    => 'string',
-				'default' => 'right',
-			],
-			[
-				'name'    => 'appearance',
-				'type'    => 'string',
-				'default' => 'light',
-			],
-		];
-
-		foreach ( $event_list_attr as $attr ) {
+		foreach ( AjaxAttributes::ATTRIBUTES as $attr ) {
 
 			if ( $attr['type'] === 'boolean' ) {
 

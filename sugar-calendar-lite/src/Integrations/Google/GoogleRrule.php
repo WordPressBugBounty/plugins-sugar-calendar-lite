@@ -3,8 +3,8 @@
 namespace Sugar_Calendar\Integrations\Google;
 
 use DateTime;
-use DateTimeInterface;
 use DateTimeZone;
+use Sugar_Calendar\Helpers\RruleUntil;
 
 /**
  * Translates repeat rules between Sugar Calendar fields and Google RRULE lines, both ways.
@@ -144,7 +144,7 @@ class GoogleRrule {
 			'recurrence_count'    => absint( $rules['COUNT'] ),
 		];
 
-		$until = $this->rule_until( $rules['UNTIL'], $tz );
+		$until = RruleUntil::to_local_end_of_day( $rules['UNTIL'], $tz );
 		$byday = $this->rule_byday( $rules['BYDAY'], $rules['BYSETPOS'] );
 		$mdays = $this->rule_int_list( $rules['BYMONTHDAY'], 1, 31 );
 		$month = $this->rule_int_list( $rules['BYMONTH'], 1, 12 );
@@ -162,37 +162,6 @@ class GoogleRrule {
 				'recurrence_bymonth'    => $month,
 			]
 		);
-	}
-
-	/**
-	 * RRULE UNTIL as the local end-of-day Sugar Calendar stores, or null when unparsable.
-	 *
-	 * @since 3.16.0
-	 *
-	 * @param string $until RRULE UNTIL value: Ymd, Ymd\THis\Z, floating Ymd\THis, or '' for none.
-	 * @param string $tz    Zone the series starts in.
-	 *
-	 * @return string|null
-	 */
-	private function rule_until( string $until, string $tz ) {
-
-		if ( $until === '' ) {
-			return '0000-00-00 00:00:00';
-		}
-
-		// A plain date is already the local last day; only a UTC instant needs converting.
-		$date = DateTime::createFromFormat( '!Ymd', $until, new DateTimeZone( $tz ) );
-
-		if ( ! $date instanceof DateTimeInterface ) {
-			$zone = substr( $until, -1 ) === 'Z' ? 'UTC' : $tz;
-			$date = DateTime::createFromFormat( 'Ymd\THis', rtrim( $until, 'Z' ), new DateTimeZone( $zone ) );
-		}
-
-		if ( ! $date instanceof DateTimeInterface ) {
-			return null;
-		}
-
-		return $date->setTimezone( new DateTimeZone( $tz ) )->format( 'Y-m-d 23:59:59' );
 	}
 
 	/**

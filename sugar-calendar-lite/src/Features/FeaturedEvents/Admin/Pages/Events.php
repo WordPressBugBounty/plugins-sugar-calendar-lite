@@ -140,9 +140,35 @@ class Events {
 	}
 
 	/**
-	 * Render the featured star before the event pointer title.
+	 * Render the FEATURED badge in the corner of the event pointer header.
 	 *
 	 * @since 3.14.0
+	 * @since 3.20.0 The star became the design library's corner badge.
+	 *
+	 * @param string $before_title Markup rendered before the title.
+	 * @param object $event        Event object.
+	 *
+	 * @return string
+	 */
+	public function add_badge_to_pointer( $before_title, $event ) {
+
+		if ( ! Featured::is_featured( $event ) ) {
+			return $before_title;
+		}
+
+		$label = esc_html( Markup::get_label() );
+
+		return $before_title . sprintf(
+			'<span class="sc-badge sc-badge-sm sc-badge--green" data-size="sm" data-position="corner">%s</span>',
+			$label
+		);
+	}
+
+	/**
+	 * Old name of the corner badge callback, kept for snippets that call it.
+	 *
+	 * @since 3.20.0
+	 * @deprecated 3.20.0
 	 *
 	 * @param string $before_title Markup rendered before the title.
 	 * @param object $event        Event object.
@@ -151,11 +177,9 @@ class Events {
 	 */
 	public function add_star_to_pointer( $before_title, $event ) {
 
-		if ( ! Featured::is_featured( $event ) ) {
-			return $before_title;
-		}
+		_deprecated_function( __METHOD__, '3.20.0', 'add_badge_to_pointer' );
 
-		return $before_title . Markup::get_star( 'pointer-header' );
+		return $this->add_badge_to_pointer( $before_title, $event );
 	}
 
 	/**

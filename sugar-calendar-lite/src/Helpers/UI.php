@@ -60,8 +60,11 @@ class UI {
 	 * Render the dashboard header.
 	 *
 	 * @since 3.0.0
+	 * @since 3.20.0 Fire the `sugar_calendar_helpers_ui_header_buttons` action before the Help link.
 	 *
 	 * @return void
+	 *
+	 * @phpstan-ignore sugarCalendar.methodLength (template markup with a documented hook; UI is over the class size limit)
 	 */
 	public static function header() {
 
@@ -86,9 +89,19 @@ class UI {
 			<img class="sugar-calendar-header-logo"
 				src="<?php echo esc_url( SC_PLUGIN_URL . 'assets/images/logo.svg' ); ?>"
 				alt="<?php esc_attr_e( 'Sugar Calendar Logo', 'sugar-calendar-lite' ); ?>"/>
+			<div class="sugar-calendar-header-actions">
+				<?php
+				/**
+				 * Fires in the Sugar Calendar admin header, before the Help link.
+				 *
+				 * @since 3.20.0
+				 */
+				do_action( 'sugar_calendar_helpers_ui_header_buttons' );
+				?>
 				<a href="<?php echo esc_url( $help_url ); ?>" target="_blank" id="sugar-calendar-header-help">
 					<?php esc_html_e( 'Help', 'sugar-calendar-lite' ); ?>
 				</a>
+			</div>
 		</div>
 		<?php
 	}

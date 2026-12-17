@@ -270,6 +270,7 @@ function sugar_calendar_get_events( $args = [] ) {
  * @since 2.2.0
  * @since 3.2.0 Preserved the original start time and time zone.
  * @since 3.4.0 Added the $max_recurrences parameter.
+ * @since 3.20.0 A count takes precedence over an end date.
  *
  * @param int          $event_id
  * @param DateTime     $after
@@ -336,13 +337,13 @@ function sugar_calendar_get_event_sequence(
 			'interval'   => $event->recurrence_interval
 		);
 
-		// Ending by date
-		if ( ! empty( $event->recurrence_end_dto ) ) {
-			$args['until'] = $event->recurrence_end_dto->format( 'Ymd\THis\Z' );
-
-		// Ending by count
-		} elseif ( ! empty( $event->recurrence_count ) ) {
+		// A count is exact; an imported count series also stores its last day, which reads as UTC here.
+		if ( ! empty( $event->recurrence_count ) ) {
 			$args['count'] = $event->recurrence_count;
+
+		// Ending by date
+		} elseif ( ! empty( $event->recurrence_end_dto ) ) {
+			$args['until'] = $event->recurrence_end_dto->format( 'Ymd\THis\Z' );
 		}
 
 		// Filter arguments

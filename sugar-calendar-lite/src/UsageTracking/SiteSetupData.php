@@ -2,6 +2,8 @@
 
 namespace Sugar_Calendar\UsageTracking;
 
+use Sugar_Calendar\Frontend\SingleEvent\Template;
+
 /**
  * Site setup keys for the usage-tracking snapshot.
  *
@@ -29,9 +31,74 @@ class SiteSetupData {
 	public function get() {
 
 		return [
-			'sugar_calendar_events_page_status' => $this->get_events_page_status(),
-			'sugar_calendar_has_calendar_page'  => $this->has_calendar_page(),
+			'sugar_calendar_events_page_status'    => $this->get_events_page_status(),
+			'sugar_calendar_has_calendar_page'     => $this->has_calendar_page(),
+			'sugar_calendar_single_event_template' => $this->get_single_event_template(),
+			'sugar_calendar_theme_type'            => $this->get_theme_type(),
 		];
+	}
+
+	/**
+	 * Say which template draws the single event page.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @return string One of legacy, theme_template, block, php.
+	 */
+	private function get_single_event_template(): string {
+
+		if ( Template::use_legacy_template() ) {
+			return 'legacy';
+		}
+
+		if ( $this->theme_has_event_template() ) {
+			return 'theme_template';
+		}
+
+		if ( Template::is_block_template_used() ) {
+			return 'block';
+		}
+
+		return 'php';
+	}
+
+	/**
+	 * Whether the theme ships its own single event template.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @return bool
+	 */
+	private function theme_has_event_template(): bool {
+
+		$slug = Template::SLUG;
+
+		if ( wp_is_block_theme() ) {
+			return locate_template( [ "templates/{$slug}.html", "block-templates/{$slug}.html" ] ) !== '';
+		}
+
+		return locate_template( "{$slug}.php" ) !== '';
+	}
+
+	/**
+	 * Say whether the theme is a block, hybrid or classic theme.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @return string One of block, hybrid, classic.
+	 */
+	private function get_theme_type(): string {
+
+		if ( wp_is_block_theme() ) {
+			return 'block';
+		}
+
+		// WordPress has no check for hybrid: a classic theme that adopted theme.json or block template parts.
+		if ( wp_theme_has_theme_json() || current_theme_supports( 'block-template-parts' ) ) {
+			return 'hybrid';
+		}
+
+		return 'classic';
 	}
 
 	/**

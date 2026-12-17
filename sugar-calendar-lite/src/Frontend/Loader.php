@@ -7,6 +7,7 @@ use Sugar_Calendar\Event;
 use Sugar_Calendar\Helper;
 use Sugar_Calendar\Helpers;
 use Sugar_Calendar\Common\Editor;
+use Sugar_Calendar\Frontend\SingleEvent\TemplateParts;
 use Sugar_Calendar\Frontend\StructuredData\StructuredData;
 use Sugar_Calendar\Helpers\UI;
 
@@ -293,34 +294,8 @@ class Loader {
 		}
 
 		$this->render_event_badges( $event );
-		?>
-		<div class="sc-frontend-single-event">
 
-			<?php
-			/**
-			 * Fires before the event details are output.
-			 *
-			 * @param \Sugar_Calendar\Event $event The event object.
-			 *
-			 * @since 3.1.0
-			 */
-			do_action( 'sugar_calendar_frontend_event_details_before', $event ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
-			?>
-
-			<div class="sc-frontend-single-event__details">
-				<?php
-				/**
-				 * Fires to display event details.
-				 *
-				 * @param \Sugar_Calendar\Event $event The event object.
-				 *
-				 * @since 3.1.0
-				 */
-				do_action( 'sugar_calendar_frontend_event_details', $event ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
-				?>
-			</div>
-		</div>
-		<?php
+		echo TemplateParts::render( 'single-event/event-details', [ 'event' => $event ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Part markup, escaped inside.
 	}
 
 	/**

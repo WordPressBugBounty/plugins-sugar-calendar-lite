@@ -44,6 +44,16 @@ function sc_event_content_hooks( $content = '' ) {
 		return $content;
 	}
 
+	// The Event Description block fires the content steps itself.
+	if ( Sugar_Calendar\Block\SingleEvent\DescriptionBlock::is_rendering() ) {
+		return $content;
+	}
+
+	// The Single Event template prints the details in its own block.
+	if ( Sugar_Calendar\Frontend\SingleEvent\Template::is_in_use() ) {
+		remove_action( 'sc_before_event_content', 'sc_add_event_details' );
+	}
+
 	/**
 	 * Filters the event object before outputting the event content.
 	 *

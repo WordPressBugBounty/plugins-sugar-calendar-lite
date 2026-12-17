@@ -132,15 +132,16 @@ class UsageTracking {
 			$this->get_additional_data(),
 			[
 				// Generic data (environment).
-				'mysql_version'   => $wpdb->db_version(),
-				'server_version'  => isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : '',
-				'is_ssl'          => is_ssl(),
-				'is_multisite'    => is_multisite(),
-				'sites_count'     => $this->get_sites_total(),
-				'theme_name'      => $theme_data->name,
-				'theme_version'   => $theme_data->version,
-				'locale'          => get_locale(),
-				'timezone_offset' => function_exists( 'wp_timezone_string' ) ? wp_timezone_string() : '',
+				'mysql_version'     => $wpdb->db_version(),
+				'server_version'    => isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : '',
+				'is_ssl'            => is_ssl(),
+				'is_multisite'      => is_multisite(),
+				'sites_count'       => $this->get_sites_total(),
+				'theme_name'        => $theme_data->name,
+				'theme_version'     => $theme_data->version,
+				'parent_theme_name' => $theme_data->parent_theme,
+				'locale'            => get_locale(),
+				'timezone_offset'   => function_exists( 'wp_timezone_string' ) ? wp_timezone_string() : '',
 			],
 			// Sugar Calendar - specific data.
 			$this->get_snapshot_data()

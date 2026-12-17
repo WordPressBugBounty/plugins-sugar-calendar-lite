@@ -4,6 +4,10 @@
   :root, :host {
     --sc-color-neutral-50: oklch(98.5% 0 0);
     --sc-color-neutral-100: oklch(97% 0 0);
+    --sc-text-xs: 0.75rem;
+    --sc-text-xs--line-height: calc(1 / 0.75);
+    --sc-text-sm: 0.875rem;
+    --sc-text-sm--line-height: calc(1.25 / 0.875);
     --sc-text-xl: 1.25rem;
     --sc-text-xl--line-height: calc(1.75 / 1.25);
     --sc-font-weight-normal: 400;
@@ -164,6 +168,19 @@
     -webkit-mask-size: 100% 100% !important;
     mask-size: 100% 100% !important;
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512' width='384' height='512'%3E%3Cpath fill='black' d='M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.3l105.4 105.3c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z'/%3E%3C/svg%3E");
+  }
+  .sugar-calendar-scope .sc\:icon-\[fa6-solid--bars\] {
+    display: inline-block !important;
+    width: 0.88em !important;
+    height: 1em !important;
+    background-color: currentColor !important;
+    -webkit-mask-image: var(--svg) !important;
+    mask-image: var(--svg) !important;
+    -webkit-mask-repeat: no-repeat !important;
+    mask-repeat: no-repeat !important;
+    -webkit-mask-size: 100% 100% !important;
+    mask-size: 100% 100% !important;
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512' width='448' height='512'%3E%3Cpath fill='black' d='M0 96c0-17.7 14.3-32 32-32h384c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32m0 160c0-17.7 14.3-32 32-32h384c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32m448 160c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32h384c17.7 0 32 14.3 32 32'/%3E%3C/svg%3E");
   }
   .sugar-calendar-scope .sc\:icon-\[fa6-solid--bolt\] {
     display: inline-block !important;
@@ -333,6 +350,19 @@
     -webkit-mask-size: 100% 100% !important;
     mask-size: 100% 100% !important;
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'%3E%3Cpath fill='black' d='M256 512a256 256 0 1 0 0-512a256 256 0 1 0 0 512m-81-337c9.4-9.4 24.6-9.4 33.9 0l47 47l47-47c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-47 47l47 47c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-47-47l-47 47c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l47-47l-47-47c-9.4-9.4-9.4-24.6 0-33.9'/%3E%3C/svg%3E");
+  }
+  .sugar-calendar-scope .sc\:icon-\[fa6-solid--circle\] {
+    display: inline-block !important;
+    width: 1em !important;
+    height: 1em !important;
+    background-color: currentColor !important;
+    -webkit-mask-image: var(--svg) !important;
+    mask-image: var(--svg) !important;
+    -webkit-mask-repeat: no-repeat !important;
+    mask-repeat: no-repeat !important;
+    -webkit-mask-size: 100% 100% !important;
+    mask-size: 100% 100% !important;
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'%3E%3Cpath fill='black' d='M256 512a256 256 0 1 0 0-512a256 256 0 1 0 0 512'/%3E%3C/svg%3E");
   }
   .sugar-calendar-scope .sc\:icon-\[fa6-solid--clipboard-list\] {
     display: inline-block !important;
@@ -698,6 +728,19 @@
     mask-size: 100% 100% !important;
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 512' width='640' height='512'%3E%3Cpath fill='black' d='M96 128a128 128 0 1 1 256 0a128 128 0 1 1-256 0M0 482.3C0 383.8 79.8 304 178.3 304h91.4c98.5 0 178.3 79.8 178.3 178.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3M625 177L497 305c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L591 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z'/%3E%3C/svg%3E");
   }
+  .sugar-calendar-scope .sc\:icon-\[fa6-solid--user-tie\] {
+    display: inline-block !important;
+    width: 0.88em !important;
+    height: 1em !important;
+    background-color: currentColor !important;
+    -webkit-mask-image: var(--svg) !important;
+    mask-image: var(--svg) !important;
+    -webkit-mask-repeat: no-repeat !important;
+    mask-repeat: no-repeat !important;
+    -webkit-mask-size: 100% 100% !important;
+    mask-size: 100% 100% !important;
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512' width='448' height='512'%3E%3Cpath fill='black' d='M96 128a128 128 0 1 0 256 0a128 128 0 1 0-256 0m94.5 200.2l18.6 31l-33.3 123.9l-36-146.9c-2-8.1-9.8-13.4-17.9-11.3C51.9 342.4 0 405.8 0 481.3c0 17 13.8 30.7 30.7 30.7h386.6c17 0 30.7-13.8 30.7-30.7c0-75.5-51.9-138.9-121.9-156.4c-8.1-2-15.9 3.3-17.9 11.3l-36 146.9l-33.3-123.9l18.6-31c6.4-10.7-1.3-24.2-13.7-24.2h-39.5c-12.4 0-20.1 13.6-13.7 24.2z'/%3E%3C/svg%3E");
+  }
   .sugar-calendar-scope .sc\:icon-\[fa6-solid--users\] {
     display: inline-block !important;
     width: 1.25em !important;
@@ -730,6 +773,12 @@
     -webkit-box-orient: vertical !important;
     -webkit-line-clamp: 1 !important;
   }
+  .sugar-calendar-scope .sc\:line-clamp-3 {
+    overflow: hidden !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 3 !important;
+  }
   .sugar-calendar-scope .sc\:flex {
     display: flex !important;
   }
@@ -739,6 +788,10 @@
   .sugar-calendar-scope .sc\:inline-flex {
     display: inline-flex !important;
   }
+  .sugar-calendar-scope .sc\:size-4 {
+    width: calc(4px * 4) !important;
+    height: calc(4px * 4) !important;
+  }
   .sugar-calendar-scope .sc\:size-10 {
     width: calc(4px * 10) !important;
     height: calc(4px * 10) !important;
@@ -746,6 +799,9 @@
   .sugar-calendar-scope .sc\:size-full {
     width: 100% !important;
     height: 100% !important;
+  }
+  .sugar-calendar-scope .sc\:h-4 {
+    height: calc(4px * 4) !important;
   }
   .sugar-calendar-scope .sc\:h-\[343px\] {
     height: 343px !important;
@@ -779,6 +835,9 @@
   }
   .sugar-calendar-scope .sc\:w-full {
     width: 100% !important;
+  }
+  .sugar-calendar-scope .sc\:w-px {
+    width: 1px !important;
   }
   .sugar-calendar-scope .sc\:min-w-0 {
     min-width: calc(4px * 0) !important;
@@ -852,6 +911,9 @@
   .sugar-calendar-scope .sc\:rounded-sm {
     border-radius: var(--sc-radius-sm) !important;
   }
+  .sugar-calendar-scope .sc\:bg-\[\#c3c4c7\] {
+    background-color: #c3c4c7 !important;
+  }
   .sugar-calendar-scope .sc\:bg-\[var\(--sc-color-brand-orange-0\,\#fff3ec\)\] {
     background-color: var(--sc-color-brand-orange-0,#fff3ec) !important;
   }
@@ -894,9 +956,17 @@
   .sugar-calendar-scope .sc\:font-\[family-name\:var\(--sc-typography-font-family-sans\)\] {
     font-family: var(--sc-typography-font-family-sans) !important;
   }
+  .sugar-calendar-scope .sc\:text-sm {
+    font-size: var(--sc-text-sm) !important;
+    line-height: var(--tw-leading, var(--sc-text-sm--line-height)) !important;
+  }
   .sugar-calendar-scope .sc\:text-xl {
     font-size: var(--sc-text-xl) !important;
     line-height: var(--tw-leading, var(--sc-text-xl--line-height)) !important;
+  }
+  .sugar-calendar-scope .sc\:text-xs {
+    font-size: var(--sc-text-xs) !important;
+    line-height: var(--tw-leading, var(--sc-text-xs--line-height)) !important;
   }
   .sugar-calendar-scope .sc\:text-\[13px\] {
     font-size: 13px !important;
@@ -913,6 +983,14 @@
   .sugar-calendar-scope .sc\:leading-5 {
     --tw-leading: calc(4px * 5);
     line-height: calc(4px * 5) !important;
+  }
+  .sugar-calendar-scope .sc\:leading-\[1\.4\] {
+    --tw-leading: 1.4;
+    line-height: 1.4 !important;
+  }
+  .sugar-calendar-scope .sc\:leading-\[14px\] {
+    --tw-leading: 14px;
+    line-height: 14px !important;
   }
   .sugar-calendar-scope .sc\:leading-\[16\.94px\] {
     --tw-leading: 16.94px;
@@ -957,8 +1035,17 @@
   .sugar-calendar-scope .sc\:wrap-anywhere {
     overflow-wrap: anywhere !important;
   }
+  .sugar-calendar-scope .sc\:whitespace-pre-line {
+    white-space: pre-line !important;
+  }
   .sugar-calendar-scope .sc\:text-\[var\(--sc-color-brand-orange-50\,\#ff8845\)\] {
     color: var(--sc-color-brand-orange-50,#ff8845) !important;
+  }
+  .sugar-calendar-scope .sc\:text-\[var\(--sc-text-icon\,\#a7aaad\)\] {
+    color: var(--sc-text-icon,#a7aaad) !important;
+  }
+  .sugar-calendar-scope .sc\:text-\[var\(--sc-text-link\,\#2271b1\)\] {
+    color: var(--sc-text-link,#2271b1) !important;
   }
   .sugar-calendar-scope .sc\:text-\[var\(--sc-text-primary\,\#2c3338\)\] {
     color: var(--sc-text-primary,#2c3338) !important;
@@ -972,8 +1059,14 @@
   .sugar-calendar-scope .sc\:text-\[var\(--sc-text-tertiary\,\#787c82\)\] {
     color: var(--sc-text-tertiary,#787c82) !important;
   }
+  .sugar-calendar-scope .sc\:text-\[var\(--sugar-calendar-background-color\,var\(--sc-color-accent-blue-50\,\#5685bd\)\)\] {
+    color: var(--sugar-calendar-background-color,var(--sc-color-accent-blue-50,#5685bd)) !important;
+  }
   .sugar-calendar-scope .sc\:uppercase {
     text-transform: uppercase !important;
+  }
+  .sugar-calendar-scope .sc\:no-underline {
+    text-decoration-line: none !important;
   }
   .sugar-calendar-scope .sc\:opacity-40 {
     opacity: 40% !important;

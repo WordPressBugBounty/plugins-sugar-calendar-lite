@@ -288,22 +288,24 @@ class SMTP extends PageAbstract {
 	}
 
 	/**
-	 * Set wp_mail_smtp_source option to 'sugar-calendar-events' on WP Mail SMTP plugin activation.
+	 * Record WP Mail SMTP's install source on activation.
+	 *
+	 * The shared installer records it now; this stays for subclasses.
 	 *
 	 * @since 3.11.0
+	 * @deprecated 3.20.0
 	 *
 	 * @param string $plugin_basename Plugin basename.
 	 */
 	public function smtp_activated( $plugin_basename ) {
 
-		if ( $plugin_basename !== $this->get_partner()['basename'] ) {
-			return;
+		_deprecated_function( __METHOD__, '3.20.0' );
+
+		$target = ( new Catalog() )->get_target( self::WP_MAIL_SMTP_KEY );
+
+		if ( $target !== null && in_array( $plugin_basename, $target->get_basenames(), true ) ) {
+			$target->record_install_source();
 		}
-
-		// If user came from some certain page to install WP Mail SMTP, we can get the source and write it instead of default one.
-		$source = isset( $_POST['source'] ) ? sanitize_text_field( wp_unslash( $_POST['source'] ) ) : 'sugar-calendar-events'; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-
-		update_option( 'wp_mail_smtp_source', $source );
 	}
 
 	/**
@@ -443,13 +445,12 @@ class SMTP extends PageAbstract {
 			return;
 		}
 
-		$button_format       = '<button class="button %3$s" data-plugin="%1$s" data-action="%4$s" data-source="%5$s"%6$s>%2$s</button>';
+		$button_format       = '<button class="button %3$s" data-plugin="%1$s" data-action="%4$s"%5$s>%2$s</button>';
 		$button_allowed_html = [
 			'button' => [
 				'class'       => true,
 				'data-plugin' => true,
 				'data-action' => true,
-				'data-source' => true,
 				'disabled'    => true,
 			],
 		];
@@ -474,9 +475,6 @@ class SMTP extends PageAbstract {
 			];
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$source = 'sugar-calendar-events';
-
 		// Render the actionable button disabled + dimmed until sc-admin-smtp.js binds its
 		// click handler (the script loads in the footer). This prevents a click made before
 		// the handler exists — likely on a slow admin page — from being silently dropped.
@@ -492,7 +490,6 @@ class SMTP extends PageAbstract {
 			esc_html( $step['button_text'] ),
 			esc_attr( $step['button_class'] ),
 			esc_attr( $step['button_action'] ),
-			esc_attr( $source ),
 			$awaiting_js ? ' disabled="disabled"' : ''
 		);
 

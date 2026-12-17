@@ -5,6 +5,9 @@ namespace Sugar_Calendar\Block\EventList\EventListView;
 use DateInterval;
 use Sugar_Calendar\Block\Common\InterfaceBaseView;
 use Sugar_Calendar\Block\Common\Template;
+use Sugar_Calendar\EventDetails\EventDetailBatch;
+use Sugar_Calendar\EventDetails\EventDetailResolver;
+use Sugar_Calendar\EventDetails\EventDetailScreen;
 
 abstract class AbstractView implements InterfaceBaseView {
 
@@ -16,6 +19,15 @@ abstract class AbstractView implements InterfaceBaseView {
 	 * @var Block
 	 */
 	protected $block;
+
+	/**
+	 * Detail resolver for the cards, built on first use.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @var EventDetailResolver|null
+	 */
+	private $detail_resolver;
 
 	/**
 	 * Constructor.
@@ -52,7 +64,7 @@ abstract class AbstractView implements InterfaceBaseView {
 		}
 
 		return sprintf(
-			'%1$s %2$d - %3$s %4$d',
+			'%1$s %2$d – %3$s %4$d',
 			$start_date,
 			$this->get_block()->get_week_period()->getStartDate()->format( 'd' ),
 			$end_date,
@@ -70,6 +82,25 @@ abstract class AbstractView implements InterfaceBaseView {
 	public function get_block() {
 
 		return $this->block;
+	}
+
+	/**
+	 * Get the detail resolver for this list's cards: one batch for all of them.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @return EventDetailResolver
+	 */
+	public function get_detail_resolver() {
+
+		if ( $this->detail_resolver === null ) {
+			$this->detail_resolver = new EventDetailResolver(
+				EventDetailBatch::from_events( (array) $this->block->get_events() ),
+				EventDetailScreen::CARD
+			);
+		}
+
+		return $this->detail_resolver;
 	}
 
 	/**

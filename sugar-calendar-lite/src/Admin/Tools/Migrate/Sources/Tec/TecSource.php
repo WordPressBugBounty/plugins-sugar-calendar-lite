@@ -191,17 +191,27 @@ class TecSource implements MigrationSource {
 		update_option( TheEventCalendar::SC_TEC_MIGRATION_OPTION_KEY, gmdate( 'Y-m-d' ) );
 		delete_option( TheEventCalendar::SC_TEC_LAST_MIGRATED_IDS_OPTION_KEY );
 
-		$this->fire_completed_hooks( $events_imported );
+		$record = ( new TecMigrationRecord() )->save();
+
+		$this->fire_completed_hooks(
+			$events_imported,
+			[
+				'tec_addons'   => $record['addons'],
+				'tec_features' => $record['features'],
+			]
+		);
 	}
 
 	/**
 	 * Fire the hooks of a finished migration.
 	 *
 	 * @since 3.18.0
+	 * @since 3.20.0 Takes the `import_completed` details.
 	 *
-	 * @param int $events_imported Number of events the migration created.
+	 * @param int   $events_imported Number of events the migration created.
+	 * @param array $details         The `tec_addons` and `tec_features` slug lists.
 	 */
-	private function fire_completed_hooks( $events_imported ) {
+	private function fire_completed_hooks( $events_imported, $details ) {
 
 		/**
 		 * Post migration process action.
@@ -216,10 +226,12 @@ class TecSource implements MigrationSource {
 		 * Fires once when an import finishes.
 		 *
 		 * @since 3.15.0
+		 * @since 3.20.0 Added the `$details` parameter.
 		 *
 		 * @param string $source          Import source: tec, json or ics.
 		 * @param int    $events_imported Number of events the import created.
+		 * @param array  $details         Extra `import_completed` properties: `tec_addons` and `tec_features` for TEC.
 		 */
-		do_action( 'sugar_calendar_importer_completed', 'tec', $events_imported ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
+		do_action( 'sugar_calendar_importer_completed', 'tec', $events_imported, $details ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
 	}
 }

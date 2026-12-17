@@ -37,4 +37,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="sugar-calendar-block__calendar-month__body__day__events-container"></div>
 		</div>
 	</div>
+
+	<div class="sugar-calendar-block__base-container__no-events sugar-calendar-block__mobile-no-events" hidden>
+		<div class="sugar-calendar-block__base-container__no-events__msg">
+			<?php esc_html_e( 'There are no events scheduled that match your criteria.', 'sugar-calendar-lite' ); ?>
+		</div>
+	</div>
 </div>

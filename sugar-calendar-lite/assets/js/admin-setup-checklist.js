@@ -934,61 +934,6 @@
 	}
 
 	/**
-	 * Keep Tab inside the dialog while it is open.
-	 *
-	 * @param {jQuery} $box Dialog box element.
-	 *
-	 * @return {Function} Handler to detach when the dialog closes.
-	 */
-	function trapFocus( $box ) {
-		$box.attr( 'tabindex', '-1' );
-
-		function handler( event ) {
-			if ( event.key !== 'Tab' ) {
-				return;
-			}
-
-			const focusable = $box
-				.find( 'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"]):not(:disabled)' )
-				.filter( ':visible' )
-				.filter( function() {
-					return this.getAttribute( 'aria-disabled' ) !== 'true';
-				} );
-			const box = $box.get( 0 );
-
-			if ( ! focusable.length ) {
-				event.preventDefault();
-
-				if ( box ) {
-					box.focus();
-				}
-
-				return;
-			}
-
-			const first = focusable.get( 0 );
-			const last = focusable.get( focusable.length - 1 );
-			const active = document.activeElement;
-			const activeIndex = focusable.toArray().indexOf( active );
-
-			if ( ! box || ! box.contains( active ) || activeIndex === -1 ) {
-				event.preventDefault();
-				( event.shiftKey ? last : first ).focus();
-			} else if ( event.shiftKey && active === first ) {
-				event.preventDefault();
-				last.focus();
-			} else if ( ! event.shiftKey && active === last ) {
-				event.preventDefault();
-				first.focus();
-			}
-		}
-
-		document.addEventListener( 'keydown', handler, true );
-
-		return () => document.removeEventListener( 'keydown', handler, true );
-	}
-
-	/**
 	 * Wire permanent dismissal to the existing confirmation dialog.
 	 *
 	 * @param {HTMLElement} root Page root.
@@ -1075,9 +1020,11 @@
 						'aria-labelledby': 'sugar-calendar-checklist-dismiss-title',
 						'aria-describedby': 'sugar-calendar-checklist-dismiss-description',
 					} );
+
+					// Here, not in onOpen, which jquery-confirm still fires after an early close.
+					releaseFocus = window.SugarCalendar.Admin.DialogFocusTrap.trap( this.$body );
 				},
 				onOpen() {
-					releaseFocus = trapFocus( this.$body );
 					this.$$confirm.trigger( 'focus' );
 				},
 				onDestroy() {

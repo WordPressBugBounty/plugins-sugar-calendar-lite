@@ -77,11 +77,21 @@
 		 */
 		setupStripe: function() {
 
+			// A gateway can filter the card element out of the modal (sc_et_modal_payment_section).
+			if ( ! $( '#sc-event-ticketing-card-element' ).length ) {
+				return;
+			}
+
+			const isDark = $( 'body' ).hasClass( 'single-sc_event-dark' );
+
 			this.stripe = Stripe( sc_event_ticket_vars.publishable_key );
 			this.elements = this.stripe.elements({
 				amount: parseInt( sc_event_ticket_stripe_vars.min_charge, 10 ),
 				currency: sc_event_ticket_stripe_vars.currency.toLowerCase(),
 				mode: 'payment',
+				appearance: isDark
+					? { theme: 'night', variables: { colorBackground: '#000000', colorPrimary: '#5685BD' } }
+					: { theme: 'stripe' },
 			});
 
 			this.paymentElement = this.elements.create( 'payment' );
@@ -98,6 +108,13 @@
 
 			const that = this,
 				nonce = $( '#sc_et_nonce' ).val();
+
+			// Every gateway hears sc_et_gateway_ajax, so step aside for any gateway that isn't Stripe.
+			const gateway = this.$el.$checkoutForm.find( 'input[name="sc_et_gateway"]' ).val();
+
+			if ( gateway && gateway !== 'stripe' ) {
+				return;
+			}
 
 			if ( ! nonce ) {
 				return;

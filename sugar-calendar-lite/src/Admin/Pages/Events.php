@@ -435,10 +435,13 @@ class Events extends PageAbstract {
 			Helpers::get_asset_version()
 		);
 
+		wp_enqueue_style( 'sugar-calendar-vendor-jquery-confirm' );
+		wp_enqueue_style( 'sugar-calendar-admin-confirm' );
+
 		wp_enqueue_script(
 			'sugar-calendar-admin-events',
 			SC_PLUGIN_ASSETS_URL . 'js/admin-events' . WP::asset_min() . '.js',
-			[ 'jquery', 'sugar-calendar-vendor-tippy', 'sugar-calendar-vendor-choices', 'sugar-calendar-admin-tags-box', 'underscore' ],
+			[ 'jquery', 'sugar-calendar-vendor-tippy', 'sugar-calendar-vendor-choices', 'sugar-calendar-admin-tags-box', 'underscore', 'sugar-calendar-vendor-jquery-confirm' ],
 			Helpers::get_asset_version(),
 			true
 		);
@@ -454,6 +457,24 @@ class Events extends PageAbstract {
 			'sugar_calendar_admin_pages_events_localize_script',
 			[
 				'ajax_url' => Plugin::instance()->get_admin()->ajax_url(),
+				'confirm'  => [
+					'icon_url' => SC_PLUGIN_ASSETS_URL . 'images/icons/exclamation-circle.svg',
+					'cancel'   => esc_html__( 'Cancel', 'sugar-calendar-lite' ),
+					'actions'  => [
+						'trash'  => [
+							'title'   => esc_html__( 'Move this event to the Trash?', 'sugar-calendar-lite' ),
+							'message' => esc_html__( 'You can restore it from the Trash later.', 'sugar-calendar-lite' ),
+							'button'  => esc_html__( 'Move to Trash', 'sugar-calendar-lite' ),
+							'danger'  => true,
+						],
+						'delete' => [
+							'title'   => esc_html__( 'Delete this event?', 'sugar-calendar-lite' ),
+							'message' => esc_html__( 'This action cannot be undone.', 'sugar-calendar-lite' ),
+							'button'  => esc_html__( 'Delete', 'sugar-calendar-lite' ),
+							'danger'  => true,
+						],
+					],
+				],
 			]
 		);
 
@@ -501,5 +522,9 @@ class Events extends PageAbstract {
 
 		<?php
 		endforeach;
+
+		if ( $table->overflow ) {
+			$table->overflow->output();
+		}
 	}
 }

@@ -23,6 +23,17 @@ class Checkout {
 	public $stripe;   // Stripe gateway
 
 	/**
+	 * WooCommerce gateway.
+	 *
+	 * Declared for every gateway slug; PHP 8.2 deprecates dynamic properties.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @var object
+	 */
+	public $woocommerce;
+
+	/**
 	 * Nonce key for the checkout form.
 	 *
 	 * @since 3.3.0
@@ -286,6 +297,11 @@ class Checkout {
 
 		$this->validate_data();
 		$this->validate_gateway();
+
+		// validate_gateway() already recorded the error; instantiating would fatal.
+		if ( empty( $this->gateway ) || empty( $this->gateways[ $this->gateway ] ) ) {
+			return empty( $this->errors );
+		}
 
 		$gateway_obj = new $this->gateways[ $this->gateway ];
 
@@ -1079,12 +1095,18 @@ class Checkout {
 	 * (maybe_create_attendee, add_attendee, filter hooks) sees safe values.
 	 *
 	 * @since 3.11.1
+	 * @since 3.20.0 Changed from private to protected. complete() is not the
+	 *                  only caller any more: a gateway that hands off before an
+	 *                  order exists (the WooCommerce one adds the line to a
+	 *                  WooCommerce cart and redirects) still has to sanitize the
+	 *                  same submitted attendees, and sharing this keeps one
+	 *                  sanitizer for both paths instead of two that can drift.
 	 *
 	 * @param mixed $attendee Raw $_POST['attendees'][$i] value.
 	 *
 	 * @return array Sanitized attendee fields.
 	 */
-	private function sanitize_attendee_input( $attendee ) {
+	protected function sanitize_attendee_input( $attendee ) {
 
 		if ( ! is_array( $attendee ) ) {
 			return [

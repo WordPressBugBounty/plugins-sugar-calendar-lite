@@ -109,7 +109,8 @@ class Addons {
 		// Force update addons cache if we are on the update-core.php page.
 		// This is necessary to update addons data while checking for all available updates.
 		if ( $pagenow === 'update-core.php' ) {
-			$this->cache->update( true );
+			$this->cache->invalidate();
+			$this->cache->update();
 		}
 
 		// Filter Gettext only on Plugin list and Updates pages.
@@ -149,7 +150,8 @@ class Addons {
 		}
 
 		if ( $force_cache_update ) {
-			$this->cache->update( true );
+			$this->cache->invalidate();
+			$this->cache->update();
 
 			$this->addons = $this->cache->get();
 		}

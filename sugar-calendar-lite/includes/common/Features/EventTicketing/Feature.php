@@ -10,6 +10,7 @@ use Sugar_Calendar\AddOn\Ticketing\Settings;
 use Sugar_Calendar\AddOn\Ticketing\UsageTracking\UsageTrackingData;
 use Sugar_Calendar\AddOn\Ticketing\Database;
 use Sugar_Calendar\AddOn\Ticketing\Integrations\Abilities\TicketingSignupMode;
+use Sugar_Calendar\EventDetails\EventDetailRegistry;
 use Sugar_Calendar\Helpers;
 
 class Feature extends FeatureAbstract {
@@ -337,6 +338,20 @@ class Feature extends FeatureAbstract {
 		add_action( 'sugar_calendar_updater', [ $this, 'updater' ] );
 
 		TicketingSignupMode::hooks();
+
+		add_action( 'sugar_calendar_event_details_register', [ $this, 'register_event_details' ] ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
+	}
+
+	/**
+	 * Register the `tickets` detail line.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @param EventDetailRegistry $registry The registry being built.
+	 */
+	public function register_event_details( EventDetailRegistry $registry ) {
+
+		$registry->register( new Frontend\TicketDetail() );
 	}
 
 	/**

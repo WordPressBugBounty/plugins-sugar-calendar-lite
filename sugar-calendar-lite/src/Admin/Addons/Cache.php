@@ -2,41 +2,14 @@
 
 namespace Sugar_Calendar\Admin\Addons;
 
-use Sugar_Calendar\Helpers\Helpers;
+use Sugar_Calendar\Admin\RemoteFeedCache;
 
 /**
  * Addons cache handler.
  *
  * @since 3.7.0
  */
-class Cache {
-
-	/**
-	 * Option name.
-	 *
-	 * @since 3.7.0
-	 *
-	 * @var string
-	 */
-	private $option_name = 'sugar_calendar_addons_cache';
-
-	/**
-	 * Timestamp transient name.
-	 *
-	 * @since 3.7.0
-	 *
-	 * @var string
-	 */
-	private $timestamp_transient_name = 'sugar_calendar_addons_cache_timestamp';
-
-	/**
-	 * Request lock time.
-	 *
-	 * @since 3.7.0
-	 *
-	 * @var int
-	 */
-	private $request_lock_time = 15;
+class Cache extends RemoteFeedCache {
 
 	/**
 	 * Remote source URL.
@@ -60,12 +33,12 @@ class Cache {
 			$this->update();
 		}
 
-		$cache = get_option( $this->option_name );
+		$cache = get_option( $this->get_option_name() );
 
 		if ( empty( $cache ) ) {
 			$this->update();
 
-			$cache = get_option( $this->option_name );
+			$cache = get_option( $this->get_option_name() );
 		}
 
 		return (array) json_decode( $cache, true );
@@ -84,25 +57,13 @@ class Cache {
 	}
 
 	/**
-	 * Get cache creation time.
-	 *
-	 * @since 3.7.0
-	 *
-	 * @return int
-	 */
-	private function get_timestamp() {
-
-		return (int) get_transient( $this->timestamp_transient_name );
-	}
-
-	/**
 	 * Get cache time-to-live.
 	 *
 	 * @since 3.7.0
 	 *
 	 * @return int
 	 */
-	public function get_ttl() {
+	public function get_ttl(): int {
 
 		/**
 		 * Filter addons cache time-to-live.
@@ -118,27 +79,54 @@ class Cache {
 	 * Update cache.
 	 *
 	 * @since 3.7.0
+	 * @since 3.20.0 Returns null when the request lock skipped the fetch, and false when the request failed.
+	 * @since 3.20.0 The `$force` parameter is deprecated.
 	 *
-	 * @param bool $force Force update.
+	 * @param bool $force Deprecated. Call invalidate(), then update().
 	 *
-	 * @return bool
+	 * @return bool|null True when the list was stored, false when the request failed, null when the lock skipped it.
 	 */
-	public function update( bool $force = false ) {
+	public function update( bool $force = false ): ?bool {
 
-		if (
-			! $force &&
-			time() < $this->get_timestamp() + $this->request_lock_time * MINUTE_IN_SECONDS
-		) {
-			return false;
+		if ( $force ) {
+			_deprecated_argument( esc_html( __METHOD__ ), '3.20.0', esc_html__( 'Call invalidate(), then update().', 'sugar-calendar-lite' ) );
+
+			$this->invalidate();
 		}
 
-		set_transient( $this->timestamp_transient_name, time(), $this->get_ttl() );
+		$result = parent::update();
 
-		$addons = $this->prepare_addons( $this->fetch() );
+		// With nothing stored, get() asks again on every read, and Plugin::get_addons() reads on init of every request.
+		// The empty list makes a failed first fetch wait for the TTL instead.
+		if ( $result === false && empty( get_option( $this->get_option_name() ) ) ) {
+			update_option( $this->get_option_name(), wp_json_encode( [] ), $this->get_autoload() );
+		}
 
-		update_option( $this->option_name, wp_json_encode( $addons ) );
+		return $result;
+	}
 
-		return true;
+	/**
+	 * Option name.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @return string
+	 */
+	protected function get_option_name(): string {
+
+		return 'sugar_calendar_addons_cache';
+	}
+
+	/**
+	 * Timestamp transient name.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @return string
+	 */
+	protected function get_timestamp_transient(): string {
+
+		return 'sugar_calendar_addons_cache_timestamp';
 	}
 
 	/**
@@ -148,69 +136,52 @@ class Cache {
 	 *
 	 * @return string
 	 */
-	private function get_remote_source(): string {
+	protected function get_remote_source(): string {
 
-		return defined( 'SUGAR_CALENDAR_ADDONS_REMOTE_SOURCE' ) ? SUGAR_CALENDAR_ADDONS_REMOTE_SOURCE : self::REMOTE_SOURCE;
+		return defined( 'SUGAR_CALENDAR_ADDONS_REMOTE_SOURCE' ) ? (string) constant( 'SUGAR_CALENDAR_ADDONS_REMOTE_SOURCE' ) : self::REMOTE_SOURCE;
 	}
 
 	/**
-	 * Get data from API.
+	 * Leave autoloading to WordPress, as the option has been stored since 3.7.0.
 	 *
-	 * @since 3.7.0
+	 * @since 3.20.0
 	 *
-	 * @return array
+	 * @return bool|null
 	 */
-	private function fetch(): array { // phpcs:ignore Generic.Metrics.CyclomaticComplexity.MaxExceeded, Generic.Metrics.CyclomaticComplexity.TooHigh
+	protected function get_autoload(): ?bool {
 
-		$request = wp_remote_get(
-			$this->get_remote_source(),
-			[
-				'timeout'    => 10,
-				'user-agent' => Helpers::get_default_user_agent(),
-			]
-		);
+		return null;
+	}
 
-		// Bail if the request failed.
-		if ( is_wp_error( $request ) ) {
-			return [];
-		}
+	/**
+	 * Fetch with the plain request, as since 3.7.0.
+	 *
+	 * The check resolves the host in PHP before a proxy is asked, so it refuses
+	 * this feed on a server that reaches it only through a proxy.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @return bool
+	 */
+	protected function rejects_unsafe_urls(): bool {
 
-		$response_code = wp_remote_retrieve_response_code( $request );
-		$response_body = wp_remote_retrieve_body( $request );
-
-		// Bail if the response code is not 2xx or 3xx.
-		if ( $response_code > 399 ) {
-			return [];
-		}
-
-		$json = trim( $response_body );
-		$data = json_decode( $json, true );
-
-		// Bail if data is empty.
-		if ( empty( $data ) ) {
-			return [];
-		}
-
-		return $data;
+		return false;
 	}
 
 	/**
 	 * Prepare addons data.
 	 *
 	 * @since 3.7.0
+	 * @since 3.20.0 Renamed from prepare_addons().
 	 *
-	 * @param array $addons Addons data.
+	 * @param array $feed Addons data.
 	 *
 	 * @return array
 	 */
-	private function prepare_addons( $addons ) {
-
-		if ( empty( $addons ) || ! is_array( $addons ) ) {
-			return [];
-		}
+	protected function prepare( array $feed ): array {
 
 		// Exclude core plugin.
-		$addons = array_filter( $addons, fn( $addon ) => $addon['slug'] !== 'sugar-calendar' );
+		$addons = array_filter( $feed, fn( $addon ) => $addon['slug'] !== 'sugar-calendar' );
 
 		$addons_cache = [];
 
@@ -225,4 +196,3 @@ class Cache {
 		return $addons_cache;
 	}
 }
-

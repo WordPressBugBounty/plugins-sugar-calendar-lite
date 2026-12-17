@@ -8,8 +8,8 @@ License:           GNU General Public License v2 or later
 Tags:              events, calendar, event calendar, event management, event tickets
 Requires PHP:      7.4
 Requires at least: 6.2
-Tested up to:      7.1
-Stable tag:        3.19.0
+Tested up to:      7.2
+Stable tag:        3.20.0
 
 Easily manage events and sell tickets on your WordPress site. Sugar Calendar is easy-to-use, reliable, and exceptionally powerful. See for yourself.
 
@@ -297,6 +297,15 @@ Yes, you can display a Google Maps map of the event location on the event detail
 If you are getting these types of errors when viewing an event page, you may need to resave your permalink structure. Go to Settings > Permalinks and click “Save Changes”. Then try viewing the page again.
 
 == Changelog ==
+= 3.20.0 - 2026-12-17 =
+- Added: Single Event page: a new layout for block and classic themes, which a theme can change by copying the template files.
+- Added: What's New: a header button shows the highlights of recent releases, and it opens once for each admin after an update.
+- Changed: Improved Event details: Event List cards and the Calendar block popup show the venue, speakers, organizers, price and tags.
+- Changed: The admin calendar popup shows ticket and RSVP counts with links to each list, and a Featured badge.
+- Fixed: A ticket or order search with no matches listed and exported every ticket.
+- Fixed: Ticket exports and order ticket counts included trashed tickets.
+- Fixed: Security improvements.
+
 = 3.19.0 - 2026-12-01 =
 - Added: Optional End Time: you can save events with only a start date and time.
 - Fixed: The Event List block could repeat or skip events as you paged through it.

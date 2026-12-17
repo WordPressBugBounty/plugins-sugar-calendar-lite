@@ -57,8 +57,8 @@ class Area {
 		// The star before the title in the list table and on the month, week and day chips.
 		add_filter( 'sugar_calendar_admin_events_tables_base_event_link_before_title', [ $this->events_page, 'add_star_to_event_link' ], 10, 3 );
 
-		// The star before the title in the event pop-out header.
-		add_filter( 'sugar_calendar_admin_events_tables_base_pointer_before_title', [ $this->events_page, 'add_star_to_pointer' ], 10, 2 );
+		// The FEATURED badge in the event pop-out header.
+		add_filter( 'sugar_calendar_admin_events_tables_base_pointer_before_title', [ $this->events_page, 'add_badge_to_pointer' ], 10, 2 );
 
 		// Warm the event meta cache so core's per-row location and color reads don't each query.
 		add_filter( 'sugar_calendar_admin_events_tables_base_all_items', [ $this->events_page, 'prime_meta_cache' ], 20 );

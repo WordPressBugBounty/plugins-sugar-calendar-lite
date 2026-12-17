@@ -17,6 +17,7 @@ class Loader {
 	private $blocks_classes = [
 		Calendar\Loader::class,
 		EventList\Loader::class,
+		SingleEvent\Loader::class,
 	];
 
 	/**
@@ -47,6 +48,7 @@ class Loader {
 
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_editor_assets' ] );
+		add_action( 'enqueue_block_assets', [ $this, 'enqueue_editor_canvas_styles' ] );
 
 		// Add translation support.
 		add_filter( 'sugar_calendar_block_calendar_loader_localized_script_data', [ $this, 'add_translation_support' ] );
@@ -142,8 +144,35 @@ class Loader {
 			'sugar-calendar-block-editor-script',
 			'sugar_calendar_settings',
 			[
-				'appearance' => $display_mode,
+				'appearance'   => $display_mode,
+				/**
+				 * Filters whether Pro-only settings show in the block editor, the Elementor widgets and the shortcode builder.
+				 *
+				 * @since 3.20.0
+				 *
+				 * @param bool $show Whether to show Pro-only settings.
+				 */
+				'pro_settings' => (bool) apply_filters( 'sugar_calendar_blocks_show_pro_settings', false ), // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName -- Name agreed in the spec.
 			]
+		);
+	}
+
+	/**
+	 * Load the frontend Tailwind styles into the block editor canvas.
+	 *
+	 * @since 3.20.0
+	 */
+	public function enqueue_editor_canvas_styles() {
+
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'sugar-calendar-frontend-tailwind',
+			SC_PLUGIN_ASSETS_URL . 'css/frontend-tailwind' . BaseHelpers\WP::asset_min() . '.css',
+			[],
+			BaseHelpers::get_asset_version()
 		);
 	}
 

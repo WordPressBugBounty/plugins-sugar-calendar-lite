@@ -40,6 +40,13 @@ class ProductEvents extends AbstractProductEvents {
 	const VIA_AI_ASSISTANT = 'ai_assistant';
 
 	/**
+	 * Extra `import_completed` properties an importer may pass, anything else is dropped.
+	 *
+	 * @since 3.20.0
+	 */
+	const IMPORT_DETAILS = [ 'tec_addons', 'tec_features' ];
+
+	/**
 	 * Import sources reported by `import_completed`.
 	 *
 	 * @since 3.15.0
@@ -89,7 +96,7 @@ class ProductEvents extends AbstractProductEvents {
 		add_action( 'post_updated', [ $this, 'on_post_updated' ], 10, 3 );
 		add_action( 'elementor/document/before_save', [ $this, 'on_elementor_document_before_save' ], 10, 2 );
 		add_action( 'sugar_calendar_admin_pages_smtp_install_clicked', [ $this, 'track_smtp_install_clicked' ] );
-		add_action( 'sugar_calendar_importer_completed', [ $this, 'track_import_completed' ], 10, 2 );
+		add_action( 'sugar_calendar_importer_completed', [ $this, 'track_import_completed' ], 10, 3 );
 		add_action( 'sugar_calendar_admin_pages_tools_export_tab_before_output', [ $this, 'track_export_completed' ], 10, 2 );
 		add_action( 'sugar_calendar_integration_connected', [ $this, 'track_integration_connected' ], 10, 2 );
 		add_action( 'sugar_calendar_integration_disconnected', [ $this, 'track_integration_disconnected' ], 10, 2 );
@@ -201,11 +208,13 @@ class ProductEvents extends AbstractProductEvents {
 	 * Track a finished import.
 	 *
 	 * @since 3.15.0
+	 * @since 3.20.0 Takes the importer's extra properties.
 	 *
 	 * @param string $source          Import source.
 	 * @param int    $events_imported Number of events the import created.
+	 * @param array  $details         Extra properties, kept only when listed in IMPORT_DETAILS.
 	 */
-	public function track_import_completed( $source, $events_imported ) {
+	public function track_import_completed( $source, $events_imported, $details = [] ) {
 
 		$source = sanitize_key( (string) $source );
 
@@ -213,12 +222,14 @@ class ProductEvents extends AbstractProductEvents {
 			return;
 		}
 
+		$properties = [
+			'source'          => $source,
+			'events_imported' => absint( $events_imported ),
+		];
+
 		$this->track_event(
 			'import_completed',
-			[
-				'source'          => $source,
-				'events_imported' => absint( $events_imported ),
-			]
+			array_merge( $properties, array_intersect_key( (array) $details, array_flip( self::IMPORT_DETAILS ) ) )
 		);
 	}
 

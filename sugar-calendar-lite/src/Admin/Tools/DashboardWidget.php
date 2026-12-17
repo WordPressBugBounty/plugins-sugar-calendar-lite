@@ -5,6 +5,8 @@ namespace Sugar_Calendar\Admin\Tools;
 use Sugar_Calendar\Helpers as BaseHelpers;
 use Sugar_Calendar\Helpers\WP;
 use Sugar_Calendar\Helpers\Helpers;
+use Sugar_Calendar\AddOn\Ticketing\Admin\Pages\Tickets;
+use Sugar_Calendar\PartnerPlugins\CoreInstallSource;
 use function Sugar_Calendar\AddOn\Ticketing\Common\Functions\count_tickets;
 
 
@@ -70,6 +72,8 @@ class DashboardWidget {
 	public function hooks() {
 
 		add_action( 'wp_ajax_' . self::SAVE_WIDGET_META_ACTION, [ $this, 'save_user_preference_hide_recommended_plugin' ] );
+
+		( new CoreInstallSource() )->hooks();
 
 		if ( ! $this->is_dashboard_page() ) {
 			return;
@@ -499,6 +503,7 @@ class DashboardWidget {
 	 * Filter the event list item details extra to add ticketing information.
 	 *
 	 * @since 3.7.0
+	 * @since 3.20.0 Links to the Tickets screen only for users who may open it.
 	 *
 	 * @param string $details The details.
 	 * @param array  $event   The event.
@@ -511,29 +516,29 @@ class DashboardWidget {
 		if (
 			empty( $event['is_tickets_enabled'] )
 			||
-			! $event['is_tickets_enabled']
-			||
 			! isset( $event['ticket_total'] )
 			||
 			! isset( $event['tickets_purchased'] )
-			||
-			! isset( $event['ticket_url'] )
 		) {
 			return $details;
 		}
 
-		$details = wp_sprintf(
+		// The Tickets screen refuses a user without its capability, so the link would only lead to an error.
+		$can_open = current_user_can( Tickets::get_capability() );
+		$link     = $can_open ? wp_sprintf(
+			'<a class="sugar-calendar-dash-widget-event-extra-icon sugar-calendar-dash-widget-event-extra-icon-ticketing" href="%1$s"></a>
+			<span class="sugar-calendar-dash-widget-event-extra-tooltip">%2$s</span>',
+			esc_url( $event['ticket_url'] ?? '' ),
+			esc_html__( 'Event Tickets', 'sugar-calendar-lite' )
+		) : '';
+
+		return wp_sprintf(
 			'<span class="sugar-calendar-dash-widget-event-detail-remaining">%1$s%2$s</span>
-			<a class="sugar-calendar-dash-widget-event-extra-icon %3$s" href="%4$s"></a>
-			<span class="sugar-calendar-dash-widget-event-extra-tooltip">%5$s</span>',
+			%3$s',
 			esc_html( $event['tickets_purchased'] ),
 			$event['ticket_total'] > 0 ? esc_html( ' / ' . $event['ticket_total'] ) : '',
-			esc_attr( 'sugar-calendar-dash-widget-event-extra-icon-ticketing' ),
-			esc_url( $event['ticket_url'] ),
-			esc_html__( 'Event Tickets', 'sugar-calendar-lite' )
+			$link
 		);
-
-		return $details;
 	}
 
 	/**
@@ -602,7 +607,7 @@ class DashboardWidget {
 		}
 
 		$install_url = wp_nonce_url(
-			self_admin_url( 'update.php?action=install-plugin&plugin=' . rawurlencode( $plugin['slug'] ) ),
+			CoreInstallSource::mark_url( self_admin_url( 'update.php?action=install-plugin&plugin=' . rawurlencode( $plugin['slug'] ) ) ),
 			'install-plugin_' . $plugin['slug']
 		);
 

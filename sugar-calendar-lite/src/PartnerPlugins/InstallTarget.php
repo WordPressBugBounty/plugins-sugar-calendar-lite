@@ -39,6 +39,15 @@ class InstallTarget {
 	private $read_state;
 
 	/**
+	 * The option and value that credit Sugar Calendar with installing the plugin, or empty when it has none.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @var array
+	 */
+	private $install_source;
+
+	/**
 	 * Constructor.
 	 *
 	 * @since 3.15.0
@@ -46,12 +55,15 @@ class InstallTarget {
 	 * @param string   $package_url Package to install.
 	 * @param string[] $basenames   Accepted installed basenames, in activation preference order.
 	 * @param callable $read_state  Returns the live state: `missing`, `installed` or `active`.
+	 * @param array    $install_source Optional. `option` and `value` to record on install or activation.
 	 */
-	public function __construct( $package_url, array $basenames, callable $read_state ) {
+	public function __construct( $package_url, array $basenames, callable $read_state, array $install_source = [] ) {
 
 		$this->package_url = (string) $package_url;
 		$this->basenames   = array_values( $basenames );
 		$this->read_state  = $read_state;
+
+		$this->install_source = $install_source;
 	}
 
 	/**
@@ -88,5 +100,19 @@ class InstallTarget {
 	public function get_state() {
 
 		return (string) call_user_func( $this->read_state );
+	}
+
+	/**
+	 * Credit Sugar Calendar with installing the plugin. The first install keeps the credit.
+	 *
+	 * @since 3.20.0
+	 */
+	public function record_install_source() {
+
+		if ( empty( $this->install_source ) ) {
+			return;
+		}
+
+		add_option( $this->install_source['option'], $this->install_source['value'] );
 	}
 }

@@ -83,17 +83,15 @@ function export_tickets() {
 
 		$search = sanitize_text_field( wp_unslash( $_GET['search'] ) );
 
-		$search_ids = Tickets_List_Table::sc_search_tickets( $search );
-
-		if ( ! empty( $search_ids ) ) {
-			$args['id__in'] = $search_ids;
-		}
+		$args['id__in'] = Tickets_List_Table::sc_search_tickets( $search );
 	}
 
 	// If event_id in not empty.
 	if ( ! empty( $_GET['event_id'] ) ) {
 		$args['event_id'] = absint( wp_unslash( $_GET['event_id'] ) );
 	}
+
+	$args['status'] = Tickets_List_Table::get_view_status();
 
 	$export = new Tickets_Export();
 

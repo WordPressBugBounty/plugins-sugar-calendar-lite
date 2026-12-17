@@ -377,7 +377,8 @@ class List_Table extends ListTableAbstract {
 	 * @return string
 	 */
 	public function column_tickets( $item = null ) {
-		return max( 1, count( Functions\get_order_tickets( $item->id ) ) );
+
+		return Functions\get_order_ticket_count( $item->id );
 	}
 
 	/**
@@ -634,10 +635,11 @@ class List_Table extends ListTableAbstract {
 	 * Search for orders by customer name.
 	 *
 	 * @since 3.8.0
+	 * @since 3.20.0 Return [ 0 ] when nothing matches.
 	 *
 	 * @param string $search Search string.
 	 *
-	 * @return array Results.
+	 * @return int[] Matching order IDs for `id__in`, or [ 0 ] when nothing matches.
 	 */
 	private function sc_search_orders( $search ) {
 		global $wpdb;
@@ -667,7 +669,8 @@ class List_Table extends ListTableAbstract {
 		// Get IDs as a flat array and ensure they're all integers.
 		$ids = wp_list_pluck( $wpdb->get_results( $prepared ), 'id' );
 
-		return array_map( 'absint', $ids );
+		// ID 0 matches no order, so a search with no match narrows the query to nothing instead of being skipped.
+		return empty( $ids ) ? [ 0 ] : array_map( 'absint', $ids );
 	}
 
 	/** Query *****************************************************************/
@@ -724,11 +727,7 @@ class List_Table extends ListTableAbstract {
 
 		// Search.
 		if ( ! empty( $search ) ) {
-			$orders = $this->sc_search_orders( $search );
-
-			if ( ! empty( $orders ) ) {
-				$args['id__in'] = $orders;
-			}
+			$args['id__in'] = $this->sc_search_orders( $search );
 		}
 
 		// Event filtering

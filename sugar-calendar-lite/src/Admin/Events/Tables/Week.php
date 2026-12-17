@@ -32,6 +32,8 @@ class Week extends Grid {
 
 		parent::__construct( $args );
 
+		( new EntryTime( $this, $this->timezone ) )->hooks();
+
 		// Get days.
 		$days       = array_values( $this->get_week_days() );
 		$first_day  = $days[0];

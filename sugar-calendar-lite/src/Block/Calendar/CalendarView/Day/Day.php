@@ -3,6 +3,7 @@
 namespace Sugar_Calendar\Block\Calendar\CalendarView\Day;
 
 use Sugar_Calendar\Block\Calendar\CalendarView\Block;
+use Sugar_Calendar\Block\Calendar\CardDetails;
 use Sugar_Calendar\Block\Common\InterfaceBaseView;
 use Sugar_Calendar\Block\Common\FilterIds;
 use Sugar_Calendar\Block\Common\Template;
@@ -175,6 +176,8 @@ class Day implements InterfaceBaseView {
 				$this->get_block()->get_visitor_timezone()
 			);
 		}
+
+		CardDetails::remember( $this->get_block(), (array) $events );
 
 		$visitor_timezone = $this->get_block()->get_visitor_timezone();
 

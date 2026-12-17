@@ -3,6 +3,7 @@
 namespace Sugar_Calendar\AddOn\Ticketing;
 
 use Sugar_Calendar\AddOn\Ticketing\Common\Functions;
+use Sugar_Calendar\AddOn\Ticketing\Frontend\ModalSeams;
 use Sugar_Calendar\AddOn\Ticketing\Helpers\Helpers as TicketingHelpers;
 use DateTime;
 
@@ -128,6 +129,7 @@ class Renderer {
 	 *
 	 * @since 3.10.0
 	 * @since 3.11.0 Added check whether tickets are still available.
+	 * @since 3.20.0 Opens the modal when the modal's gateway handles the purchase.
 	 */
 	public function maybe_render_buy_now_button() {
 
@@ -163,8 +165,14 @@ class Renderer {
 			$this->event
 		);
 
-		$svg              = $this->get_buy_now_button_svg();
-		$woocommerce_link = TicketingHelpers::get_woocommerce_event_ticket_link( $this->event );
+		$svg = $this->get_buy_now_button_svg();
+
+		$modal_gateway = ModalSeams::gateway( $this->event );
+
+		// A gateway the modal hands off to owns the purchase, so the button opens the modal instead of a cart link.
+		$woocommerce_link = $modal_gateway === 'stripe'
+			? TicketingHelpers::get_woocommerce_event_ticket_link( $this->event )
+			: '';
 		?>
 		<div class="sugar_calendar_event_ticketing_frontend_single_event">
 			<?php
@@ -429,8 +437,8 @@ class Renderer {
 		 */
 		$show_limit = apply_filters( 'sc_et_show_limit_capacity', boolval( $limit_capacity ), $this->event );
 
-		// Only limit if capacity limitation is enabled.
-		$remaining = $limit_capacity ? absint( $available ) : null;
+		// Only limit if capacity limitation is enabled. Below 0 means no capacity is stored, which absint() would turn into 1.
+		$remaining = $limit_capacity ? max( 0, (int) $available ) : null;
 		$max       = $limit_capacity
 			? wp_sprintf(
 				'max=%s',
@@ -683,6 +691,7 @@ class Renderer {
 	 * Check if tickets are available.
 	 *
 	 * @since 3.11.0
+	 * @since 3.20.0 Asks the add-on, so an unlimited ticket type is not read as sold out.
 	 *
 	 * @return bool
 	 */
@@ -693,11 +702,9 @@ class Renderer {
 			return false;
 		}
 
-		// If the event has a limit capacity and no tickets are available.
-		if ( $this->get_limit_capacity() && $this->get_available_tickets() <= 0 ) {
-			return false;
-		}
+		$is_available = ! $this->get_limit_capacity() || $this->get_available_tickets() > 0;
 
-		return true;
+		/** This filter is documented in includes/common/Features/EventTicketing/src/Helpers/Helpers.php. */
+		return (bool) apply_filters( 'sugar_calendar_add_on_ticketing_helpers_get_event_remaining_tickets', $is_available, $this->event ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
 	}
 }

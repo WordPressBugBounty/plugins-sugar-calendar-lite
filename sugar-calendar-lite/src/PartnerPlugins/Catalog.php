@@ -104,8 +104,29 @@ class Catalog {
 			array_merge( $plugin['pro_basenames'], [ $plugin['basename'] ] ),
 			function () use ( $key ) {
 				return $this->get_state( $key );
-			}
+			},
+			$plugin['install_source'] ?? []
 		);
+	}
+
+	/**
+	 * Build the installer's view of the partner plugin that accepts a basename.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @param string $basename Installed plugin basename, free or Pro.
+	 *
+	 * @return InstallTarget|null Target, or null when no partner accepts the basename.
+	 */
+	public function get_target_by_basename( $basename ) {
+
+		foreach ( $this->get_plugins() as $key => $plugin ) {
+			if ( $plugin['basename'] === $basename || in_array( $basename, $plugin['pro_basenames'], true ) ) {
+				return $this->get_target( $key );
+			}
+		}
+
+		return null;
 	}
 
 	/**
@@ -124,7 +145,12 @@ class Catalog {
 				'https://downloads.wordpress.org/plugin/wp-mail-smtp.zip',
 				'https://wordpress.org/plugins/wp-mail-smtp/',
 				'wp-mail-smtp'
-			),
+			) + [
+				'install_source' => [
+					'option' => 'wp_mail_smtp_source',
+					'value'  => 'sugar-calendar-events',
+				],
+			],
 			'wpconsent'       => $this->plugin(
 				'wpconsent-cookies-banner-privacy-suite/wpconsent.php',
 				[ 'wpconsent-premium/wpconsent-premium.php' ],

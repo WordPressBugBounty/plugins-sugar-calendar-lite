@@ -9,6 +9,7 @@ namespace Sugar_Calendar\AddOn\Ticketing\Common\Assets;
 // Exit if accessed directly
 defined( 'ABSPATH' ) || exit;
 
+use Sugar_Calendar\Helpers;
 use Sugar_Calendar\Helpers\WP;
 
 /**
@@ -43,4 +44,35 @@ function get_css_path() {
 	}
 
 	return trailingslashit( $css_path );
+}
+
+/**
+ * Register the stylesheets of the event page, which the Site Editor's Single Event sample also loads.
+ *
+ * @since 3.20.0
+ */
+function register_styles() {
+
+	$min = WP::asset_min();
+
+	wp_register_style(
+		'sc-et-bootstrap',
+		get_url( 'css' ) . "/frontend/et-bootstrap{$min}.css",
+		[],
+		Helpers::get_asset_version()
+	);
+
+	wp_register_style(
+		'sc-et-general',
+		get_url( 'css' ) . '/frontend/' . get_css_path() . "general{$min}.css",
+		[],
+		Helpers::get_asset_version()
+	);
+
+	wp_register_style(
+		'sc-event-ticketing-frontend-single-event',
+		get_url( 'css' ) . "/frontend/single-event{$min}.css",
+		[ 'sc-et-bootstrap', 'sc-et-general' ],
+		Helpers::get_asset_version()
+	);
 }

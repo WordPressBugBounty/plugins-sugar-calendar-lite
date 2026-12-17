@@ -96,28 +96,14 @@ function get_request_event() {
 }
 
 /**
- * Register front-end assets.
+ * Register front-end scripts.
  *
  * @since 1.0.1
+ * @since 3.20.0 The stylesheets moved to `Common\Assets\register_styles()`, which the Site Editor also runs.
  */
 function register() {
 
-	$path = Assets\get_css_path();
-	$min  = WP::asset_min();
-
-	wp_register_style(
-		'sc-et-bootstrap',
-		Assets\get_url( 'css' ) . "/frontend/et-bootstrap{$min}.css",
-		[],
-		Helpers::get_asset_version()
-	);
-
-	wp_register_style(
-		'sc-et-general',
-		Assets\get_url( 'css' ) . "/frontend/{$path}general{$min}.css",
-		[],
-		Helpers::get_asset_version()
-	);
+	$min = WP::asset_min();
 
 	wp_register_script(
 		'sc-et-bootstrap',

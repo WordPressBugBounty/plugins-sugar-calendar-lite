@@ -94,6 +94,201 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 	let FloatingUIDOM = null;
 
 	/**
+	 * Clone the first element of a popover template.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @param {jQuery} $popover The popover element.
+	 * @param {string} selector The template selector.
+	 *
+	 * @return {jQuery} The clone, or an empty set.
+	 */
+	function cloneTemplate( $popover, selector ) {
+		const template = $popover.find( selector )[ 0 ];
+
+		if ( ! template || ! template.content.firstElementChild ) {
+			return $();
+		}
+
+		return $( template.content.firstElementChild.cloneNode( true ) );
+	}
+
+	/**
+	 * Turn stored HTML entities (such as `&amp;`) into plain text, without parsing markup into the page.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @param {string} text The text.
+	 *
+	 * @return {string} The plain text.
+	 */
+	function decodeEntities( text ) {
+		return new DOMParser().parseFromString( String( text ), 'text/html' ).documentElement.textContent;
+	}
+
+	/**
+	 * Build one detail row, or an empty set when it has no text to show.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @param {jQuery} $popover The popover element.
+	 * @param {string} key      The row key.
+	 * @param {string} icon     The icon class.
+	 * @param {Array}  parts    Parts of text and url.
+	 *
+	 * @return {jQuery} The row.
+	 */
+	function buildRow( $popover, key, icon, parts ) {
+		const $row = cloneTemplate( $popover, 'template[data-sc-popover-row="' + ( key === 'recurrence' ? 'recurrence' : 'default' ) + '"]' );
+		const $text = $row.find( '.sugar-calendar-block__popover__event__container__content__rows__text' );
+
+		$row.find( '.sugar-calendar-block__popover__event__icon' ).addClass( icon );
+
+		parts.forEach( ( part ) => {
+			if ( ! part.text ) {
+				return;
+			}
+
+			if ( $text.contents().length ) {
+				$text.append( document.createTextNode( ', ' ) );
+			}
+
+			if ( part.url ) {
+				$( '<a/>', { text: decodeEntities( part.text ) } ).attr( 'href', part.url ).appendTo( $text );
+			} else {
+				$text.append( document.createTextNode( decodeEntities( part.text ) ) );
+			}
+		} );
+
+		return $text.contents().length ? $row : $();
+	}
+
+	/**
+	 * Show or hide a popover part by swapping its display utility for `scf:hidden`.
+	 *
+	 * The parts carry `.sc-reset`, whose `!important` reset beats an inline display, so only utilities can hide them.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @param {jQuery}  $part        The part.
+	 * @param {string}  displayClass The display utility it shows with.
+	 * @param {boolean} show         Whether to show it.
+	 */
+	function showPart( $part, displayClass, show ) {
+		$part.toggleClass( displayClass, show ).toggleClass( 'scf:hidden', ! show );
+	}
+
+	/**
+	 * Draw the price and spots line.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @param {jQuery} $popover The popover element.
+	 * @param {jQuery} $price   The price container.
+	 * @param {Array}  parts    Parts of text and url.
+	 */
+	function drawPrice( $popover, $price, parts ) {
+		$price.empty();
+
+		parts.forEach( ( part ) => {
+			if ( ! part.text ) {
+				return;
+			}
+
+			const isFirst = $price.children().length === 0;
+
+			if ( ! isFirst ) {
+				$price.append( cloneTemplate( $popover, 'template[data-sc-popover-part="dot"]' ) );
+			}
+
+			$price.append( cloneTemplate( $popover, 'template[data-sc-popover-part="' + ( isFirst ? 'price' : 'spots' ) + '"]' ).text( decodeEntities( part.text ) ) );
+		} );
+
+		showPart( $price, 'scf:inline-flex', $price.children().length > 0 );
+	}
+
+	/**
+	 * The block's Tags filter checkbox for one tag, empty when the block has none or shows no Filters button.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @param {jQuery} $mainContainer The main container of the calendar block.
+	 * @param {number} tagId          Tag ID.
+	 *
+	 * @return {jQuery} The checkbox.
+	 */
+	function tagCheckbox( $mainContainer, tagId ) {
+		// Without the Filters button a visitor could neither see nor clear the filter.
+		if ( ! $mainContainer.find( '.sugar-calendar-block__controls__right__settings__btn' ).length ) {
+			return $();
+		}
+
+		return $mainContainer.find( '.sugar-calendar-block__popover__calendar_selector__container__options__val__tag' ).filter( function() {
+			return String( $( this ).val() ) === String( tagId );
+		} ).first();
+	}
+
+	/**
+	 * Tick one tag on top of the current filters, open the Tags section and apply.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @param {jQuery} $mainContainer The main container of the calendar block.
+	 * @param {jQuery} $checkbox      The tag's filter checkbox.
+	 */
+	function filterByTag( $mainContainer, $checkbox ) {
+		const $section = $checkbox.closest( '.sugar-calendar-block__popover__calendar_selector__container__options' ).parent();
+
+		// Open the Tags section so the filter popup shows where the tick landed.
+		if ( $section.attr( 'data-sc-accordion-open' ) !== 'true' ) {
+			$section.children( '.sugar-calendar-block__popover__calendar_selector__container__heading' ).trigger( 'click' );
+		}
+
+		$checkbox.prop( 'checked', true ).trigger( 'change' );
+		$mainContainer.find( '.sc-filters-apply' ).first().trigger( 'click' );
+		hideAllPopovers( $mainContainer );
+	}
+
+	/**
+	 * Draw the tag pills, the Featured one first.
+	 *
+	 * A pill is a button when its block has a filter checkbox for that tag, and filters the block on click.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @param {jQuery} $popover       The popover element.
+	 * @param {jQuery} $tags          The tags container.
+	 * @param {Array}  tags           Tags of id, name and featured.
+	 * @param {jQuery} $mainContainer The main container of the calendar block.
+	 */
+	function drawTags( $popover, $tags, tags, $mainContainer ) {
+		$tags.empty();
+
+		tags.forEach( ( tag ) => {
+			const $pill = cloneTemplate( $popover, 'template[data-sc-popover-pill="' + ( tag.featured ? 'blue' : 'grey' ) + '"]' );
+			const $checkbox = tag.featured ? $() : tagCheckbox( $mainContainer, tag.id );
+
+			if ( ! $checkbox.length ) {
+				$tags.append( $pill.text( decodeEntities( tag.name ) ) );
+				return;
+			}
+
+			const $button = $( '<button type="button"></button>' ).attr( 'class', $pill.attr( 'class' ) ).text( decodeEntities( tag.name ) );
+
+			$button.addClass( 'scf:hover:shadow-[inset_0_0_0_100px_rgba(0,0,0,0.05)]' );
+
+			$button[ 0 ].style.setProperty( 'cursor', 'pointer', 'important' );
+			$button.on( 'click', function() {
+				filterByTag( $mainContainer, $checkbox );
+			} );
+
+			$tags.append( $button );
+		} );
+
+		showPart( $tags, 'scf:inline-flex', tags.length > 0 );
+	}
+
+	/**
 	 * Constructor: Calendar events popover.
 	 *
 	 * @param {jQuery} $popover       The popover element.
@@ -109,6 +304,7 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 	 *
 	 * @since 3.0.0
 	 * @since 3.14.0 Carry the featured star into the popover title.
+	 * @since 3.20.0 Draw the detail rows, price line and tags from the popup answer.
 	 *
 	 * @param {Event} e The event object.
 	 */
@@ -128,16 +324,30 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 		let $popoverImageContainer = this.$popover.find( '.sugar-calendar-block__popover__event__container__image' );
 		let $popoverDescContainer = this.$popover.find( '.sugar-calendar-block__popover__event__container__content__description' );
 		let $popoverCta = this.$popover.find( '.sugar-calendar-block__popover__event__container__content__cta' );
+		const $popover = this.$popover;
+		const $mainContainer = this.$mainContainer;
+		const $popoverRows = $popover.find( '.sugar-calendar-block__popover__event__container__content__rows' );
+		const $popoverPrice = $popover.find( '.sugar-calendar-block__popover__event__container__content__price' );
+		const $popoverTags = $popover.find( '.sugar-calendar-block__popover__event__container__content__tags' );
+		const requestToken = ( $popover.data( 'requestToken' ) || 0 ) + 1;
+
+		$popover.data( 'requestToken', requestToken );
 
 		// Clear the current popover.
 		$popoverImageContainer.hide();
 		$popoverImageContainer.empty();
 		$popoverDescContainer.text( '' );
 		$popoverCta.hide().text( '' ).removeAttr( 'href target rel' );
+		showPart( $popoverRows.empty(), 'scf:flex', false );
+		showPart( $popoverPrice.empty(), 'scf:inline-flex', false );
+		showPart( $popoverTags.empty(), 'scf:inline-flex', false );
+		showPart( $popoverDescContainer, 'scf:line-clamp-4', eventObjId !== undefined );
 
 		if ( eventObjId !== undefined ) {
 
 			$popoverDescContainer.prepend( '<div class="sugar-calendar-block__loading sugar-calendar-block__loading--no-overlay"></div>' );
+
+			const blockAttributes = this.$mainContainer.data( 'attributes' ) || {};
 
 			$.post(
 				sugar_calendar_obj.ajax_url,
@@ -145,11 +355,28 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 					action: 'sugar_calendar_event_popover',
 					event_object_id: eventObjId,
 					event_id: $eventDataContainer.data( 'eventid' ),
+					occurrence_id: $eventDataContainer.attr( 'data-occurrenceid' ) || '',
+					showFeaturedImages: blockAttributes.showFeaturedImages !== false,
+					showDescriptions: blockAttributes.showDescriptions !== false,
+					showTags: blockAttributes.showTags !== false,
+					showSpeakers: blockAttributes.showSpeakers !== false,
+					showOrganizers: blockAttributes.showOrganizers !== false,
+					tags: blockAttributes.tags || [],
 					nonce: sugar_calendar_obj.nonce
 				},
 				function ( response ) {
 
-					if ( response.success && response.data ) {
+					if ( response.success && response.data && $popover.data( 'requestToken' ) === requestToken ) {
+						// The calendars row is drawn from the cell, so the rows from the answer go above it.
+						$popoverRows.prepend(
+							( response.data.rows || [] )
+								.map( ( row ) => buildRow( $popover, row.key, row.icon || '', row.parts || [] )[ 0 ] )
+								.filter( Boolean )
+						);
+						showPart( $popoverRows, 'scf:flex', $popoverRows.children().length > 0 );
+
+						drawPrice( $popover, $popoverPrice, response.data.price || [] );
+						drawTags( $popover, $popoverTags, response.data.tags || [], $mainContainer );
 
 						if ( response.data.image ) {
 							$popoverImageContainer.html( response.data.image );
@@ -161,6 +388,8 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 						if ( response.data.description ) {
 							$popoverDescContainer.html( response.data.description.trim() );
 						}
+
+						showPart( $popoverDescContainer, 'scf:line-clamp-4', Boolean( response.data.description ) );
 
 						setupEventPopoverCta( $popoverCta, response.data.cta, $eventDataContainer );
 					}
@@ -211,25 +440,26 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 			}
 		}
 
-		this.$popover.find( '.sugar-calendar-block__popover__event__container__content__date' ).text( eventDate );
-		this.$popover.find( '.sugar-calendar-block__popover__event__container__content__time' ).text( eventTime );
+		// The date alone on an all-day event, else "date at time".
+		const dateLine = ! eventTime || String( $eventDataContainer.data( 'allday' ) ) === '1'
+			? eventDate
+			: window.sugar_calendar_obj.strings.date_at_time.replace( '%1$s', eventDate ).replace( '%2$s', eventTime );
 
-		// Setup the calendar information if available.
-		let $calendarInfoContainer = this.$popover.find( '.sugar-calendar-block__popover__event__container__content__calendar' );
-		// Clear the calendar info container.
-		$calendarInfoContainer.empty();
+		this.$popover.find( '.sugar-calendar-block__popover__event__container__content__date' ).text( dateLine );
 
+		// The calendars row comes from the cell, so it is drawn without waiting for the request.
 		let calendarsInfo = $eventDataContainer.data( 'calendarsinfo' );
 
 		if ( calendarsInfo !== undefined && calendarsInfo.calendars !== undefined ) {
-			calendarsInfo.calendars.forEach( ( cal ) => {
-				const borderColor = cal.color ? cal.color : calendarsInfo.primary_event_color;
-				$( '<div/>', {
-					'class': 'sugar-calendar-block__popover__event__container__content__calendar__item',
-					css: { 'border-left': '2px solid ' + borderColor },
-					text: cal.name,
-				} ).appendTo( $calendarInfoContainer );
-			} );
+			$popoverRows.append(
+				buildRow(
+					$popover,
+					'calendars',
+					$popoverRows.data( 'calendar-icon' ) || '',
+					calendarsInfo.calendars.map( ( cal ) => ( { text: cal.name, url: cal.url || '' } ) )
+				)
+			);
+			showPart( $popoverRows, 'scf:flex', $popoverRows.children().length > 0 );
 		}
 
 		// Computer for the popover position.
@@ -490,6 +720,11 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 
 		// Initialize checkboxes listeners.
 		$sections.find( 'input[type="checkbox"]' ).on( 'change', this.updateSectionIndicator.bind( this ) );
+
+		// Show the full name on hover when the ellipsis cut it.
+		$sections.on( 'mouseenter', 'label', function() {
+			this.title = this.scrollWidth > this.clientWidth ? this.textContent.trim() : '';
+		} );
 
 		// Initialize indicator visibility.
 		this.updateIndicators();
@@ -824,6 +1059,7 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 			this.initPopovers();
 			this.initControls();
 			this.initDatePicker();
+			this.updateMobileNoEvents();
 		}
 
 		if ( parseInt( this.$formContainer.find( 'input[name="sc_visitor_tz_convert"]' ).val() ) === 1 ) {
@@ -895,6 +1131,7 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 	CalendarBlock.prototype.initPopovers = function() {
 
 		let $mainContainer = this.$mainContainer;
+		const block = this;
 
 		new SettingsPopoverEvents( this );
 
@@ -939,6 +1176,8 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 					$mainContainer
 						.find( `.sugar-calendar-block__calendar-week__time-grid__day-col-${$target.data( 'weekdaynum' )}` )
 						.addClass( 'sugar-calendar-block__calendar-week__time-grid__day-col--active' );
+
+					block.updateMobileNoEvents();
 				} );
 		}
 	}
@@ -987,6 +1226,15 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 		this.$mainContainer.find( '.sugar-calendar-block__popover__display_selector__container__body__option' )
 			.on( 'click', this.controlEvents.onChangeDisplay.bind( this.controlEvents ) );
 
+		// A tag chip on a Week/Day card filters the block, like the popup's chips.
+		this.$mainContainer.on( 'click', '.sugar-calendar-event-list-block__details [data-sc-tag-id]', ( e ) => {
+			const $checkbox = tagCheckbox( this.$mainContainer, $( e.currentTarget ).data( 'sc-tag-id' ) );
+
+			if ( $checkbox.length ) {
+				filterByTag( this.$mainContainer, $checkbox );
+			}
+		} );
+
 		if ( window.innerWidth < 768 ) {
 			this.$mainContainer
 				.on( 'click', '.sugar-calendar-block__calendar-month__body__day', this.showMobileEvents.bind( this ) );
@@ -995,12 +1243,27 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 				.on( 'click', '.sugar-calendar-block__mobile_event_list .sugar-calendar-block__event-cell', this.onMobileEventCellClicked.bind( this ) );
 
 			this.$mainContainer
-				.on( 'click', '.sugar-calendar-block__calendar-week__event-slot .sugar-calendar-block__event-cell', this.onMobileEventCellClicked.bind( this ) );
+				.on( 'click', '.sugar-calendar-block__calendar-week__event-slot .sugar-calendar-block__event-cell', this.onMobileCardClicked.bind( this ) );
 
 			this.$mainContainer
-				.on( 'click', '.sugar-calendar-block__calendar-day .sugar-calendar-block__event-cell', this.onMobileEventCellClicked.bind( this ) );
+				.on( 'click', '.sugar-calendar-block__calendar-day .sugar-calendar-block__event-cell', this.onMobileCardClicked.bind( this ) );
 		}
 	}
+
+	/**
+	 * Open the event from a tap anywhere on a Week or Day card, except on a link or button inside it.
+	 *
+	 * @since 3.20.0
+	 *
+	 * @param {Event} e The event object.
+	 */
+	CalendarBlock.prototype.onMobileCardClicked = function( e ) {
+		if ( $( e.target ).closest( 'a, button' ).length ) {
+			return;
+		}
+
+		this.onMobileEventCellClicked( e );
+	};
 
 	/**
 	 * Event fired when event cell is clicked on mobile.
@@ -1393,6 +1656,7 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 					$containerToPutBody.removeClass( 'sugar-calendar-block__loading-state' );
 
 					that.displayEvents();
+					that.updateMobileNoEvents();
 
 					// Re-init the datepicker if we updated the display mode.
 					if ( response.data.is_update_display ) {
@@ -1481,7 +1745,31 @@ var sugar_calendar = window.sugar_calendar || ( function ( document, window, $ )
 		$mobileEventsListContainer.html( $eventsContainer.clone() );
 
 		this.$mobileListContainer.show();
+		this.updateMobileNoEvents();
 	}
+
+	/**
+	 * Show the no-events message on phones when the day on screen has no events.
+	 *
+	 * @since 3.20.0
+	 */
+	CalendarBlock.prototype.updateMobileNoEvents = function() {
+		if ( window.innerWidth >= 768 ) {
+			return;
+		}
+
+		let isEmpty;
+
+		if ( this.getDisplay() === 'month' ) {
+			// Month view lists a day's events only after a day is tapped.
+			isEmpty = this.$mobileListContainer.find( '.sugar-calendar-block__mobile_event_list__date' ).text().trim() !== '' &&
+				this.$mobileListContainer.find( '.sugar-calendar-block__event-cell:visible' ).length === 0;
+		} else {
+			isEmpty = this.$mainContainer.find( '.sugar-calendar-block__base-container .sugar-calendar-block__event-cell:visible' ).length === 0;
+		}
+
+		this.$mainContainer.find( '.sugar-calendar-block__mobile-no-events' ).prop( 'hidden', ! isEmpty );
+	};
 
 	/**
 	 * Event callback for displaying the events.
